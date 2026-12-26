@@ -53,3 +53,28 @@ class RegressionTests(unittest.TestCase):
                     self.assertEqual(legacy_label(response["steps"][0]), row["label"])
                     covered += 1
         self.assertGreaterEqual(covered, 41)
+
+    def test_all_historical_splits(self):
+        directory = Path(__file__).resolve().parents[1] / "datasets"
+        positive = negative = hits = 0
+        for name in ("commands", "contrast", "probes"):
+            with (directory / f"{name}.csv").open(encoding="utf-8") as file:
+                for row in csv.DictReader(file):
+                    if row["split"] == "train":
+                        continue
+                    response = Session().request(row["text"])
+                    if row["label"] == "ignorar":
+                        negative += 1
+                        self.assertEqual(response, {"status": "rejected"}, row["text"])
+                    else:
+                        positive += 1
+                        if response["status"] == "simulated":
+                            self.assertEqual(len(response["steps"]), 1)
+                            self.assertEqual(
+                                legacy_label(response["steps"][0]),
+                                row["label"],
+                                row["text"],
+                            )
+                            hits += 1
+        self.assertEqual((positive, negative), (250, 100))
+        self.assertGreaterEqual(hits, 155)

@@ -5,10 +5,13 @@ from dataclasses import asdict
 from time import monotonic
 
 from .catalog import ALIASES
+from .colloquial import follow_up
 from .dialogue import CANCEL, Pending, confirmation, music_choice, prompt
 from .intent import Intent, plan
-from .language import normalize, number, parse
+from .language import normalize, parse
 from .learning import ALLOWED, NEGATIVE, Feedback, eligible, target
+from .patterns import match_family
+from .quantities import level
 
 SEPARATOR = re.compile(
     r" e (?:depois )?(?!um\b|dois\b|tres\b|quatro\b|cinco\b|seis\b|sete\b|oito\b|nove\b)"
@@ -23,6 +26,7 @@ class Session:
         self._suggestion = None
         self.clock = clock
         self.ttl = ttl
+        self.topic = None
         self.mentioned = None
         self.expires = 0.0
         self._pending: Pending | None = None
@@ -56,6 +60,9 @@ class Session:
             )
         else:
             reply = {"status": "simulated"}
+            if steps[-1].action in ("audio.volume", "audio.set", "games.list"):
+                self.topic = steps[-1].action
+                self.expires = now + self.ttl
             apps = [s.args["id"] for s in steps if s.action == "app.launch"]
             if len(apps) == 1:
                 self.mentioned = apps[0]
@@ -67,6 +74,8 @@ class Session:
         now = self.clock()
         previous = self.mentioned if now < self.expires else None
         pending = self._pending if now < self.expires else None
+        topic = self.topic if now < self.expires else None
+        self.topic = None
         suggestion = self._suggestion
         self._suggestion = None
         self.mentioned = self._pending = None
@@ -89,7 +98,7 @@ class Session:
                         (Intent("close_app", {"application": app}),), now
                     )
             if pending.kind == "level":
-                value = number(re.sub(r"(?: ?%| por cento)$", "", command))
+                value = level(command)
                 if value is not None:
                     return self._finish((Intent("set_volume", {"level": value}),), now)
             if answer := confirmation(command, pending):
@@ -100,6 +109,8 @@ class Session:
                 ):
                     return {"status": "rejected"}
                 return self._finish(answer, now, confirmed=True)
+        if topic and (follow := follow_up(topic, command)):
+            return self._finish((follow,), now)
         if question := prompt(command):
             return self._ask(question, now)
         if re.search(r"\b(nao|nunca|nem|se|ou|afinal|cancela|evita|exceto)\b", command):
@@ -117,7 +128,13 @@ class Session:
             )
             return {**reply, "mentioned": previous}
         intents = []
-        for part in SEPARATOR.split(command):
+        # Após normalização, «é» e «e» coincidem. Verificar primeiro a pergunta completa.
+        parts = (
+            [command]
+            if " e " in command and match_family(command)
+            else SEPARATOR.split(command)
+        )
+        for part in parts:
             intent = parse(part)
             if self.feedback and not pending and part == command and eligible(text):
                 # Uma regra válida só pode ser corrigida por correspondência exata.

@@ -1,0 +1,75 @@
+family;context;text;action;argument
+apps;;Ó Camões, põe lá o Spotify a dar;app.launch;id=spotify
+apps;;Leva-me à Steam;app.launch;id=steam
+apps;;Queria usar o Kodi;app.launch;id=kodi
+apps;;Abre a aplicação do YouTube;app.launch;id=youtube
+apps;;Podias arrancar com o RetroArch?;app.launch;id=retroarch
+apps;;Põe a rádio a funcionar;app.launch;id=radio
+apps;;Quero ir ao Lutris;app.launch;id=lutris
+apps;;Podes abrir a RTP Play?;app.launch;id=rtp
+audio;;Dá-lhe mais um bocadinho de volume;audio.volume;delta=5
+audio;;Baixa aí o som dois pontos;audio.volume;delta=-2
+audio;;Põe o volume a metade;audio.set;percent=50
+audio;;Deixa o som nos trinta e sete por cento;audio.set;percent=37
+audio;;Tira três pontos ao volume;audio.volume;delta=-3
+audio;;Dá mais quatro pontos de som;audio.volume;delta=4
+audio;;Corta aí o som;audio.mute;
+audio;;Volta a pôr o som;audio.unmute;
+player;;Passa à próxima;media.transport;operation=next
+player;;Volta à música anterior;media.transport;operation=previous
+player;;Salta esta canção;media.transport;operation=next
+player;;Põe em pausa;media.pause;
+player;;Faz aí uma pausa;media.pause;
+player;;Continua de onde ficámos;media.resume;
+player;;Retoma o vídeo;media.resume;
+player;;Toca a faixa de antes;media.transport;operation=previous
+games;;Somos quatro, o que podemos jogar?;games.list;players=4
+games;;Há jogos para dois?;games.list;players=2
+games;;Mostra-me jogos para seis pessoas;games.list;players=6
+games;;Que jogos dá para jogar a três?;games.list;players=3
+games;;Que jogos é que tenho instalados?;games.list;
+games;;Somos cinco mostra os jogos disponíveis;games.list;players=5
+system;;Quanto espaço me sobra no disco?;system.disk;
+system;;Quanta RAM está livre?;system.ram;
+system;;A quantos graus está o processador?;system.temperature;
+system;;Qual é o IP local?;system.ip;
+system;;Leva-me de volta ao menu;app.home;
+system;;Põe a janela a ocupar tudo;window.maximize;
+follow;Baixa o volume;Mais dois;audio.volume;delta=2
+follow;Sobe o som;Menos três pontos;audio.volume;delta=-3
+follow;Mete o volume a trinta;Afinal nos vinte e cinco;audio.set;percent=25
+follow;Abre o Kodi e baixa o volume;Mais um bocadinho;audio.volume;delta=5
+follow;Mostra os jogos para três pessoas;E para quatro?;games.list;players=4
+follow;Lista os jogos;E para duas pessoas?;games.list;players=2
+follow;Quero ouvir música;Prefiro a rádio;confirmation_required;
+follow;Mete o volume;Metade;audio.set;percent=50
+comment;;O meu irmão disse para abrir a Steam;rejected;
+comment;;A televisão ficou sem som;rejected;
+comment;;Somos quatro em casa;rejected;
+comment;;Podias ter baixado o som;rejected;
+comment;;Ontem pedi para voltares à música anterior;rejected;
+comment;;O volume está a metade;rejected;
+question;;Como posso abrir o Spotify?;rejected;
+question;;Sabes quem abriu a RTP Play?;rejected;
+question;;Quem é que pôs a rádio a dar?;rejected;
+question;;Quantos jogos comprei ontem?;rejected;
+question;;Como é que baixo o volume?;rejected;
+question;;Afinal já abriste o Kodi?;rejected;
+negation;;Não passes à próxima;rejected;
+negation;;Nem penses em pôr o Spotify;rejected;
+negation;;Se ainda estiver alto baixa o som;rejected;
+negation;;Não quero ir ao YouTube;rejected;
+negation;;Abre a Steam ou o Kodi;rejected;
+negation;;Abre o Spotify e não mexas no volume;rejected;
+bounds;;Tira onze pontos ao volume;rejected;
+bounds;;Dá mais zero pontos de som;rejected;
+bounds;;Baixa aí o som -2 pontos;rejected;
+bounds;;Somos dezassete, o que podemos jogar?;rejected;
+bounds;;Há jogos para zero?;rejected;
+bounds;;Põe o volume a 10,5 por cento;rejected;
+stale;;Mais dois;rejected;
+stale;Abre a Steam;Menos três;rejected;
+stale;Mete o som a 35;E para quatro?;rejected;
+stale;Mostra os jogos;Mais três pontos;rejected;
+stale;Baixa o som;Afinal nos cento e vinte;rejected;
+stale;Sobe o volume;Mais dois e abre o terminal;rejected;

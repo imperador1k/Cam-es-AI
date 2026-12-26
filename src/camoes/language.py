@@ -4,55 +4,12 @@ import re
 import unicodedata
 
 from .catalog import ALIASES
+from .colloquial import request
 from .intent import Intent
 from .patterns import match_family
+from .quantities import NUMBERS, level, number
 
-UNITS = [
-    "zero",
-    "um",
-    "dois",
-    "tres",
-    "quatro",
-    "cinco",
-    "seis",
-    "sete",
-    "oito",
-    "nove",
-    "dez",
-    "onze",
-    "doze",
-    "treze",
-    "catorze",
-    "quinze",
-    "dezasseis",
-    "dezassete",
-    "dezoito",
-    "dezanove",
-]
-NUMBERS = {word: i for i, word in enumerate(UNITS)}
-NUMBERS.update(uma=1, duas=2, cem=100, quatorze=14)
-for i, ten in enumerate(
-    [
-        "vinte",
-        "trinta",
-        "quarenta",
-        "cinquenta",
-        "sessenta",
-        "setenta",
-        "oitenta",
-        "noventa",
-    ],
-    2,
-):
-    NUMBERS[ten] = i * 10
-    for j in range(1, 10):
-        NUMBERS[f"{ten} e {UNITS[j]}"] = i * 10 + j
-
-
-def number(text: str) -> int | None:
-    if re.fullmatch("[0-9]{1,3}", text):
-        return int(text)
-    return NUMBERS.get(text)
+__all__ = ["NUMBERS", "normalize", "number", "parse"]
 
 
 def normalize(text: str) -> str:
@@ -120,6 +77,8 @@ for phrase, op in [
 
 
 def parse(text: str) -> Intent | None:
+    if colloquial := request(text):
+        return colloquial
     text = re.sub(
         r"^(?:faz o favor de|consegues|podes|queria|quero) (?:lancar|iniciar|abrir) ",
         "abre ",
@@ -153,6 +112,8 @@ def parse(text: str) -> Intent | None:
         lambda m: INFINITIVES[m[1]],
         text,
     )
+    if family := match_family(text):
+        return family
     if text in EXACT:
         step = EXACT[text]
         return Intent(step.name, step.entities.copy())
@@ -171,12 +132,12 @@ def parse(text: str) -> Intent | None:
     ):
         return Intent("find_games", {"players": number(m[1])})
     if m := re.fullmatch(
-        r"(?:mete|poe|define|ajusta|coloca|deixa|quero) (?:o |a )?(?:som|volume|musica|audio) (?:a|nos|para|em) (.+?)(?: ?%| por cento)?",
+        r"(?:mete|poe|define|ajusta|coloca|deixa|quero) (?:o |a )?(?:som|volume|musica|audio) (?:a|nos|para|em) (.+)",
         text,
     ):
-        return Intent("set_volume", {"level": number(m[1])})
+        return Intent("set_volume", {"level": level(m[1])})
     if m := re.fullmatch(
-        r"(sobe|aumenta|baixa|reduz|desce) (?:la )?(?:um bocadinho )?(?:o )?(?:som|volume|audio)(?: (?:em )?(.+?)(?: pontos?)?)?",
+        r"(sobe|aumenta|baixa|reduz|desce) (?:(?:la|ai) )?(?:(?:um bocadinho|um bocado|um pouco) )?(?:o )?(?:som|volume|audio)(?: (?:em )?(.+?)(?: pontos?)?)?",
         text,
     ):
         amount = number(m[2]) if m[2] else 5
@@ -185,4 +146,4 @@ def parse(text: str) -> Intent | None:
                 "change_volume",
                 {"points": amount if m[1] in ("sobe", "aumenta") else -amount},
             )
-    return match_family(text)
+    return None
