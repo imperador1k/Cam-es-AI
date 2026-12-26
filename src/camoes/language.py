@@ -62,6 +62,17 @@ def normalize(text: str) -> str:
     return re.sub(r"(?:,? por favor)?[.!?]?$", "", clean).strip()
 
 
+INFINITIVES = {
+    "abrir": "abre",
+    "iniciar": "inicia",
+    "aumentar": "aumenta",
+    "baixar": "baixa",
+    "reduzir": "reduz",
+    "subir": "sobe",
+    "silenciar": "silencia",
+    "retomar": "retoma",
+    "pausar": "pausa",
+}
 PHRASES = {
     "audio.mute": (
         "poe isto sem som",
@@ -109,6 +120,11 @@ def parse(text: str) -> Action | None:
     )
     text = re.sub(r"^arranca (?:ai )?com ", "abre ", text)
     text = re.sub(r" para mim$", "", text)
+    text = re.sub(
+        r"^(?:importas-te de|da para|sera que podes|podias|consegues|podes) (abrir|iniciar|aumentar|baixar|reduzir|subir|silenciar|retomar|pausar)\b",
+        lambda m: INFINITIVES[m[1]],
+        text,
+    )
     if text in EXACT:
         step = EXACT[text]
         return Action(step.action, step.args.copy())

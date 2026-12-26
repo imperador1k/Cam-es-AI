@@ -4,8 +4,9 @@ import re
 from dataclasses import asdict
 from time import monotonic
 
-from .catalog import Action, valid
+from .catalog import Action, conflicts, valid
 from .language import normalize, parse
+from .patterns import clarification
 
 
 class Session:
@@ -26,6 +27,8 @@ class Session:
             return {"status": "cancelled"}
         if command in ("abre o terminal", "abre terminal", "inicia o terminal"):
             return {"status": "maintenance_required"}
+        if question := clarification(command):
+            return {"status": "clarify", "question": question}
         if re.search(r"\b(nao|nunca|nem|se|ou|afinal|cancela|evita|exceto)\b", command):
             return {"status": "rejected"}
         if command in ("fecha isso", "agora fecha isso", "fecha essa aplicacao"):
@@ -41,7 +44,7 @@ class Session:
         plan: list[Action] = []
         for part in parts:
             step = parse(part)
-            if step is None or not valid(step) or step in plan:
+            if step is None or not valid(step) or conflicts(plan, step):
                 return {"status": "rejected"}
             plan.append(step)
         if len(plan) == 1 and plan[0].action == "app.launch":

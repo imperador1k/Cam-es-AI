@@ -50,3 +50,30 @@ def valid(step: Action) -> bool:
                 "media.pause",
                 "media.resume",
             )
+
+
+def conflicts(plan: list[Action], step: Action) -> bool:
+    """Uma só alteração por tipo de estado em cada pedido."""
+    groups = (
+        {"audio.mute", "audio.unmute", "audio.toggle"},
+        {"audio.set", "audio.volume"},
+        {"window.maximize", "window.minimize"},
+        {"media.pause", "media.resume"},
+    )
+    for earlier in plan:
+        if earlier == step or any(
+            {earlier.action, step.action} <= group for group in groups
+        ):
+            return True
+        if {earlier.action, step.action} == {
+            "app.launch",
+            "app.close",
+        } and earlier.args == step.args:
+            return True
+        if earlier.action == step.action == "media.transport":
+            return True
+        if {earlier.action, step.action} & {"media.pause", "media.resume"} and any(
+            s.args.get("operation") == "play_pause" for s in (step, earlier)
+        ):
+            return True
+    return False

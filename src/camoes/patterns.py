@@ -31,3 +31,21 @@ def match_family(text: str) -> Action | None:
         if re.fullmatch(pattern, text):
             return Action("media.transport", {"operation": operation})
     return None
+
+
+def clarification(command: str) -> str | None:
+    """Perguntas sem autorização implícita e sem ação pendente."""
+    if re.fullmatch(
+        r"(?:epa,? )?(?:isto|o som|o volume) esta (?:demasiado|muito) alto", command
+    ):
+        return "Queres baixar o volume?"
+    if re.fullmatch(
+        r"(?:quase nao se ouve nada|quase que nao se ouve nada|mal se ouve|(?:isto|o som) esta muito baixo)",
+        command,
+    ):
+        return "Queres aumentar o volume?"
+    if re.fullmatch(
+        r"(?:mete|poe) (?:ai )?(?:qualquer coisa para ouvir|musica)", command
+    ):
+        return "Em que aplicação queres ouvir música?"
+    return None
