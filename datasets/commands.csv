@@ -1,0 +1,1406 @@
+split,label,text
+train,spotify,abre spotify
+train,spotify,abre spotifai
+train,spotify,abre o spotify
+train,spotify,abre o spotifai
+train,spotify,abre a spotify
+train,spotify,abre a spotifai
+train,spotify,liga spotify
+train,spotify,liga spotifai
+train,spotify,inicia spotify
+train,spotify,inicia spotifai
+train,spotify,arranca com spotify
+train,spotify,arranca com spotifai
+train,spotify,quero abrir spotify
+train,spotify,quero abrir spotifai
+train,spotify,vai ao spotify
+train,spotify,vai ao spotifai
+train,spotify,mete spotify
+train,spotify,mete spotifai
+train,spotify,mostra spotify
+train,spotify,mostra spotifai
+train,spotify,lanca spotify
+train,spotify,lanca spotifai
+train,spotify,podes abrir spotify
+train,spotify,podes abrir spotifai
+train,spotify,abre a aplicacao spotify
+train,spotify,queria abrir spotify
+train,spotify,podes iniciar spotify
+train,spotify,inicia a aplicacao spotify
+train,spotify,podes abrir o spotify
+train,spotify,quero abrir o spotify
+train,spotify,consegues abrir spotify
+train,spotify,arranca o spotify
+train,spotify,lanca o spotify
+train,spotify,abre a aplicacao spotifai
+train,spotify,queria abrir spotifai
+train,spotify,podes iniciar spotifai
+train,spotify,inicia a aplicacao spotifai
+train,spotify,podes abrir o spotifai
+train,spotify,quero abrir o spotifai
+train,spotify,consegues abrir spotifai
+train,spotify,arranca o spotifai
+train,spotify,lanca o spotifai
+train,youtube,abre youtube
+train,youtube,abre you tube
+train,youtube,abre o youtube
+train,youtube,abre o you tube
+train,youtube,abre a youtube
+train,youtube,abre a you tube
+train,youtube,liga youtube
+train,youtube,liga you tube
+train,youtube,inicia youtube
+train,youtube,inicia you tube
+train,youtube,arranca com youtube
+train,youtube,arranca com you tube
+train,youtube,quero abrir youtube
+train,youtube,quero abrir you tube
+train,youtube,vai ao youtube
+train,youtube,vai ao you tube
+train,youtube,mete youtube
+train,youtube,mete you tube
+train,youtube,mostra youtube
+train,youtube,mostra you tube
+train,youtube,lanca youtube
+train,youtube,lanca you tube
+train,youtube,podes abrir youtube
+train,youtube,podes abrir you tube
+train,youtube,abre a aplicacao youtube
+train,youtube,queria abrir youtube
+train,youtube,podes iniciar youtube
+train,youtube,inicia a aplicacao youtube
+train,youtube,podes abrir o youtube
+train,youtube,quero abrir o youtube
+train,youtube,consegues abrir youtube
+train,youtube,arranca o youtube
+train,youtube,lanca o youtube
+train,youtube,abre a aplicacao you tube
+train,youtube,queria abrir you tube
+train,youtube,podes iniciar you tube
+train,youtube,inicia a aplicacao you tube
+train,youtube,podes abrir o you tube
+train,youtube,quero abrir o you tube
+train,youtube,consegues abrir you tube
+train,youtube,arranca o you tube
+train,youtube,lanca o you tube
+train,kodi,abre kodi
+train,kodi,abre o kodi
+train,kodi,abre a kodi
+train,kodi,liga kodi
+train,kodi,inicia kodi
+train,kodi,arranca com kodi
+train,kodi,quero abrir kodi
+train,kodi,vai ao kodi
+train,kodi,mete kodi
+train,kodi,mostra kodi
+train,kodi,lanca kodi
+train,kodi,podes abrir kodi
+train,kodi,abre a aplicacao kodi
+train,kodi,queria abrir kodi
+train,kodi,podes iniciar kodi
+train,kodi,inicia a aplicacao kodi
+train,kodi,podes abrir o kodi
+train,kodi,quero abrir o kodi
+train,kodi,consegues abrir kodi
+train,kodi,arranca o kodi
+train,kodi,lanca o kodi
+train,steam,abre steam
+train,steam,abre o steam
+train,steam,abre a steam
+train,steam,liga steam
+train,steam,inicia steam
+train,steam,arranca com steam
+train,steam,quero abrir steam
+train,steam,vai ao steam
+train,steam,mete steam
+train,steam,mostra steam
+train,steam,lanca steam
+train,steam,podes abrir steam
+train,steam,abre a aplicacao steam
+train,steam,queria abrir steam
+train,steam,podes iniciar steam
+train,steam,inicia a aplicacao steam
+train,steam,podes abrir o steam
+train,steam,quero abrir o steam
+train,steam,consegues abrir steam
+train,steam,arranca o steam
+train,steam,lanca o steam
+train,lutris,abre lutris
+train,lutris,abre o lutris
+train,lutris,abre a lutris
+train,lutris,liga lutris
+train,lutris,inicia lutris
+train,lutris,arranca com lutris
+train,lutris,quero abrir lutris
+train,lutris,vai ao lutris
+train,lutris,mete lutris
+train,lutris,mostra lutris
+train,lutris,lanca lutris
+train,lutris,podes abrir lutris
+train,lutris,abre a aplicacao lutris
+train,lutris,queria abrir lutris
+train,lutris,podes iniciar lutris
+train,lutris,inicia a aplicacao lutris
+train,lutris,podes abrir o lutris
+train,lutris,quero abrir o lutris
+train,lutris,consegues abrir lutris
+train,lutris,arranca o lutris
+train,lutris,lanca o lutris
+train,retroarch,abre retroarch
+train,retroarch,abre retro arch
+train,retroarch,abre o retroarch
+train,retroarch,abre o retro arch
+train,retroarch,abre a retroarch
+train,retroarch,abre a retro arch
+train,retroarch,liga retroarch
+train,retroarch,liga retro arch
+train,retroarch,inicia retroarch
+train,retroarch,inicia retro arch
+train,retroarch,arranca com retroarch
+train,retroarch,arranca com retro arch
+train,retroarch,quero abrir retroarch
+train,retroarch,quero abrir retro arch
+train,retroarch,vai ao retroarch
+train,retroarch,vai ao retro arch
+train,retroarch,mete retroarch
+train,retroarch,mete retro arch
+train,retroarch,mostra retroarch
+train,retroarch,mostra retro arch
+train,retroarch,lanca retroarch
+train,retroarch,lanca retro arch
+train,retroarch,podes abrir retroarch
+train,retroarch,podes abrir retro arch
+train,retroarch,abre a aplicacao retroarch
+train,retroarch,queria abrir retroarch
+train,retroarch,podes iniciar retroarch
+train,retroarch,inicia a aplicacao retroarch
+train,retroarch,podes abrir o retroarch
+train,retroarch,quero abrir o retroarch
+train,retroarch,consegues abrir retroarch
+train,retroarch,arranca o retroarch
+train,retroarch,lanca o retroarch
+train,retroarch,abre a aplicacao retro arch
+train,retroarch,queria abrir retro arch
+train,retroarch,podes iniciar retro arch
+train,retroarch,inicia a aplicacao retro arch
+train,retroarch,podes abrir o retro arch
+train,retroarch,quero abrir o retro arch
+train,retroarch,consegues abrir retro arch
+train,retroarch,arranca o retro arch
+train,retroarch,lanca o retro arch
+train,rtp,abre rtp play
+train,rtp,abre rtp
+train,rtp,abre o rtp play
+train,rtp,abre o rtp
+train,rtp,abre a rtp play
+train,rtp,abre a rtp
+train,rtp,liga rtp play
+train,rtp,liga rtp
+train,rtp,inicia rtp play
+train,rtp,inicia rtp
+train,rtp,arranca com rtp play
+train,rtp,arranca com rtp
+train,rtp,quero abrir rtp play
+train,rtp,quero abrir rtp
+train,rtp,vai ao rtp play
+train,rtp,vai ao rtp
+train,rtp,mete rtp play
+train,rtp,mete rtp
+train,rtp,mostra rtp play
+train,rtp,mostra rtp
+train,rtp,lanca rtp play
+train,rtp,lanca rtp
+train,rtp,podes abrir rtp play
+train,rtp,podes abrir rtp
+train,rtp,abre a aplicacao rtp play
+train,rtp,queria abrir rtp play
+train,rtp,podes iniciar rtp play
+train,rtp,inicia a aplicacao rtp play
+train,rtp,podes abrir o rtp play
+train,rtp,quero abrir o rtp play
+train,rtp,consegues abrir rtp play
+train,rtp,arranca o rtp play
+train,rtp,lanca o rtp play
+train,rtp,abre a aplicacao rtp
+train,rtp,queria abrir rtp
+train,rtp,podes iniciar rtp
+train,rtp,inicia a aplicacao rtp
+train,rtp,podes abrir o rtp
+train,rtp,quero abrir o rtp
+train,rtp,consegues abrir rtp
+train,rtp,arranca o rtp
+train,rtp,lanca o rtp
+train,radio,abre radio
+train,radio,abre antena um
+train,radio,abre antena numero
+train,radio,abre o radio
+train,radio,abre o antena um
+train,radio,abre o antena numero
+train,radio,abre a radio
+train,radio,abre a antena um
+train,radio,abre a antena numero
+train,radio,liga radio
+train,radio,liga antena um
+train,radio,liga antena numero
+train,radio,inicia radio
+train,radio,inicia antena um
+train,radio,inicia antena numero
+train,radio,arranca com radio
+train,radio,arranca com antena um
+train,radio,arranca com antena numero
+train,radio,quero abrir radio
+train,radio,quero abrir antena um
+train,radio,quero abrir antena numero
+train,radio,vai ao radio
+train,radio,vai ao antena um
+train,radio,vai ao antena numero
+train,radio,mete radio
+train,radio,mete antena um
+train,radio,mete antena numero
+train,radio,mostra radio
+train,radio,mostra antena um
+train,radio,mostra antena numero
+train,radio,lanca radio
+train,radio,lanca antena um
+train,radio,lanca antena numero
+train,radio,podes abrir radio
+train,radio,podes abrir antena um
+train,radio,podes abrir antena numero
+train,radio,abre a aplicacao radio
+train,radio,queria abrir radio
+train,radio,podes iniciar radio
+train,radio,inicia a aplicacao radio
+train,radio,podes abrir o radio
+train,radio,quero abrir o radio
+train,radio,consegues abrir radio
+train,radio,arranca o radio
+train,radio,lanca o radio
+train,radio,abre a aplicacao antena um
+train,radio,queria abrir antena um
+train,radio,podes iniciar antena um
+train,radio,inicia a aplicacao antena um
+train,radio,podes abrir o antena um
+train,radio,quero abrir o antena um
+train,radio,consegues abrir antena um
+train,radio,arranca o antena um
+train,radio,lanca o antena um
+train,radio,abre a aplicacao antena numero
+train,radio,queria abrir antena numero
+train,radio,podes iniciar antena numero
+train,radio,inicia a aplicacao antena numero
+train,radio,podes abrir o antena numero
+train,radio,quero abrir o antena numero
+train,radio,consegues abrir antena numero
+train,radio,arranca o antena numero
+train,radio,lanca o antena numero
+train,terminal,abre terminal
+train,terminal,abre consola linux
+train,terminal,abre o terminal
+train,terminal,abre o consola linux
+train,terminal,abre a terminal
+train,terminal,abre a consola linux
+train,terminal,liga terminal
+train,terminal,liga consola linux
+train,terminal,inicia terminal
+train,terminal,inicia consola linux
+train,terminal,arranca com terminal
+train,terminal,arranca com consola linux
+train,terminal,quero abrir terminal
+train,terminal,quero abrir consola linux
+train,terminal,vai ao terminal
+train,terminal,vai ao consola linux
+train,terminal,mete terminal
+train,terminal,mete consola linux
+train,terminal,mostra terminal
+train,terminal,mostra consola linux
+train,terminal,lanca terminal
+train,terminal,lanca consola linux
+train,terminal,podes abrir terminal
+train,terminal,podes abrir consola linux
+train,terminal,abre a aplicacao terminal
+train,terminal,queria abrir terminal
+train,terminal,podes iniciar terminal
+train,terminal,inicia a aplicacao terminal
+train,terminal,podes abrir o terminal
+train,terminal,quero abrir o terminal
+train,terminal,consegues abrir terminal
+train,terminal,arranca o terminal
+train,terminal,lanca o terminal
+train,terminal,abre a aplicacao consola linux
+train,terminal,queria abrir consola linux
+train,terminal,podes iniciar consola linux
+train,terminal,inicia a aplicacao consola linux
+train,terminal,podes abrir o consola linux
+train,terminal,quero abrir o consola linux
+train,terminal,consegues abrir consola linux
+train,terminal,arranca o consola linux
+train,terminal,lanca o consola linux
+train,pcsx2,abre pcsx2
+train,pcsx2,abre emulador de ps2
+train,pcsx2,abre playstation numero
+train,pcsx2,abre o pcsx2
+train,pcsx2,abre o emulador de ps2
+train,pcsx2,abre o playstation numero
+train,pcsx2,abre a pcsx2
+train,pcsx2,abre a emulador de ps2
+train,pcsx2,abre a playstation numero
+train,pcsx2,liga pcsx2
+train,pcsx2,liga emulador de ps2
+train,pcsx2,liga playstation numero
+train,pcsx2,inicia pcsx2
+train,pcsx2,inicia emulador de ps2
+train,pcsx2,inicia playstation numero
+train,pcsx2,arranca com pcsx2
+train,pcsx2,arranca com emulador de ps2
+train,pcsx2,arranca com playstation numero
+train,pcsx2,quero abrir pcsx2
+train,pcsx2,quero abrir emulador de ps2
+train,pcsx2,quero abrir playstation numero
+train,pcsx2,vai ao pcsx2
+train,pcsx2,vai ao emulador de ps2
+train,pcsx2,vai ao playstation numero
+train,pcsx2,mete pcsx2
+train,pcsx2,mete emulador de ps2
+train,pcsx2,mete playstation numero
+train,pcsx2,mostra pcsx2
+train,pcsx2,mostra emulador de ps2
+train,pcsx2,mostra playstation numero
+train,pcsx2,lanca pcsx2
+train,pcsx2,lanca emulador de ps2
+train,pcsx2,lanca playstation numero
+train,pcsx2,podes abrir pcsx2
+train,pcsx2,podes abrir emulador de ps2
+train,pcsx2,podes abrir playstation numero
+train,pcsx2,abre a aplicacao pcsx2
+train,pcsx2,queria abrir pcsx2
+train,pcsx2,podes iniciar pcsx2
+train,pcsx2,inicia a aplicacao pcsx2
+train,pcsx2,podes abrir o pcsx2
+train,pcsx2,quero abrir o pcsx2
+train,pcsx2,consegues abrir pcsx2
+train,pcsx2,arranca o pcsx2
+train,pcsx2,lanca o pcsx2
+train,pcsx2,abre a aplicacao emulador de ps2
+train,pcsx2,queria abrir emulador de ps2
+train,pcsx2,podes iniciar emulador de ps2
+train,pcsx2,inicia a aplicacao emulador de ps2
+train,pcsx2,podes abrir o emulador de ps2
+train,pcsx2,quero abrir o emulador de ps2
+train,pcsx2,consegues abrir emulador de ps2
+train,pcsx2,arranca o emulador de ps2
+train,pcsx2,lanca o emulador de ps2
+train,pcsx2,abre a aplicacao playstation numero
+train,pcsx2,queria abrir playstation numero
+train,pcsx2,podes iniciar playstation numero
+train,pcsx2,inicia a aplicacao playstation numero
+train,pcsx2,podes abrir o playstation numero
+train,pcsx2,quero abrir o playstation numero
+train,pcsx2,consegues abrir playstation numero
+train,pcsx2,arranca o playstation numero
+train,pcsx2,lanca o playstation numero
+train,gta,abre gta san andreas
+train,gta,abre gta
+train,gta,abre o gta san andreas
+train,gta,abre o gta
+train,gta,abre a gta san andreas
+train,gta,abre a gta
+train,gta,liga gta san andreas
+train,gta,liga gta
+train,gta,inicia gta san andreas
+train,gta,inicia gta
+train,gta,arranca com gta san andreas
+train,gta,arranca com gta
+train,gta,quero abrir gta san andreas
+train,gta,quero abrir gta
+train,gta,vai ao gta san andreas
+train,gta,vai ao gta
+train,gta,mete gta san andreas
+train,gta,mete gta
+train,gta,mostra gta san andreas
+train,gta,mostra gta
+train,gta,lanca gta san andreas
+train,gta,lanca gta
+train,gta,podes abrir gta san andreas
+train,gta,podes abrir gta
+train,gta,quero jogar gta san andreas
+train,gta,quero jogar ao gta san andreas
+train,gta,jogar gta san andreas
+train,gta,inicia o gta san andreas
+train,gta,mete o gta san andreas
+train,gta,arranca com o gta san andreas
+train,gta,vamos jogar gta san andreas
+train,gta,abre a aplicacao gta san andreas
+train,gta,queria abrir gta san andreas
+train,gta,podes iniciar gta san andreas
+train,gta,inicia a aplicacao gta san andreas
+train,gta,podes abrir o gta san andreas
+train,gta,quero abrir o gta san andreas
+train,gta,consegues abrir gta san andreas
+train,gta,arranca o gta san andreas
+train,gta,lanca o gta san andreas
+train,gta,quero jogar gta
+train,gta,quero jogar ao gta
+train,gta,jogar gta
+train,gta,inicia o gta
+train,gta,mete o gta
+train,gta,arranca com o gta
+train,gta,vamos jogar gta
+train,gta,abre a aplicacao gta
+train,gta,queria abrir gta
+train,gta,podes iniciar gta
+train,gta,inicia a aplicacao gta
+train,gta,podes abrir o gta
+train,gta,quero abrir o gta
+train,gta,consegues abrir gta
+train,gta,arranca o gta
+train,gta,lanca o gta
+train,remote,abre adega remote
+train,remote,abre comando remoto
+train,remote,abre o adega remote
+train,remote,abre o comando remoto
+train,remote,abre a adega remote
+train,remote,abre a comando remoto
+train,remote,liga adega remote
+train,remote,liga comando remoto
+train,remote,inicia adega remote
+train,remote,inicia comando remoto
+train,remote,arranca com adega remote
+train,remote,arranca com comando remoto
+train,remote,quero abrir adega remote
+train,remote,quero abrir comando remoto
+train,remote,vai ao adega remote
+train,remote,vai ao comando remoto
+train,remote,mete adega remote
+train,remote,mete comando remoto
+train,remote,mostra adega remote
+train,remote,mostra comando remoto
+train,remote,lanca adega remote
+train,remote,lanca comando remoto
+train,remote,podes abrir adega remote
+train,remote,podes abrir comando remoto
+train,remote,abre a aplicacao adega remote
+train,remote,queria abrir adega remote
+train,remote,podes iniciar adega remote
+train,remote,inicia a aplicacao adega remote
+train,remote,podes abrir o adega remote
+train,remote,quero abrir o adega remote
+train,remote,consegues abrir adega remote
+train,remote,arranca o adega remote
+train,remote,lanca o adega remote
+train,remote,abre a aplicacao comando remoto
+train,remote,queria abrir comando remoto
+train,remote,podes iniciar comando remoto
+train,remote,inicia a aplicacao comando remoto
+train,remote,podes abrir o comando remoto
+train,remote,quero abrir o comando remoto
+train,remote,consegues abrir comando remoto
+train,remote,arranca o comando remoto
+train,remote,lanca o comando remoto
+train,home,volta ao menu
+train,home,mostra o inicio
+train,home,volta a adega
+train,home,vai ao inicio
+train,home,menu principal
+train,home,abre o menu
+train,home,regressa ao menu
+train,home,voltar ao inicio
+train,home,regressa ao inicio da adega
+train,home,volta para o menu
+train,home,mostra o menu principal
+train,ip,mostra o ip
+train,ip,diz o ip local
+train,ip,quero ver o endereco ip
+train,ip,qual e o ip da adega
+train,ip,ver ip
+train,ip,que ip tenho
+train,ip,mostra o ip local
+train,ip,ver o meu ip
+train,ip,mostra o meu ip
+train,ip,qual e o endereco ip
+train,ip,diz o ip do acer
+train,ip,mostra o ip da rede
+train,sala,cria uma sala
+train,sala,nova sala
+train,sala,criar sala de convivio
+train,sala,abre uma sala
+train,sala,quero criar sala
+train,sala,prepara uma sala
+train,sala,cria uma sala de jogos
+train,sala,abre sala de convivio
+train,sala,nova sala para jogar
+train,fechar,fecha o spotify
+train,fechar,sai do spotify
+train,fechar,fecha a aplicacao
+train,fechar,fecha o steam
+train,fechar,encerra o spotify
+train,fechar,fecha o jogo
+train,fechar,fecha isso
+train,fechar,fecha o youtube
+train,fechar,quero fechar o spotify
+train,fechar,podes fechar o spotify
+train,fechar,sai de o spotify
+train,fechar,quero fechar o youtube
+train,fechar,podes fechar o youtube
+train,fechar,encerra o youtube
+train,fechar,sai de o youtube
+train,fechar,fecha o kodi
+train,fechar,quero fechar o kodi
+train,fechar,podes fechar o kodi
+train,fechar,encerra o kodi
+train,fechar,sai de o kodi
+train,fechar,fecha a steam
+train,fechar,quero fechar a steam
+train,fechar,podes fechar a steam
+train,fechar,encerra a steam
+train,fechar,sai de a steam
+train,fechar,fecha o lutris
+train,fechar,quero fechar o lutris
+train,fechar,podes fechar o lutris
+train,fechar,encerra o lutris
+train,fechar,sai de o lutris
+train,fechar,fecha a janela
+train,fechar,quero fechar a janela
+train,fechar,podes fechar a janela
+train,fechar,encerra a janela
+train,fechar,sai de a janela
+train,fechar,fecha o programa
+train,fechar,quero fechar o programa
+train,fechar,podes fechar o programa
+train,fechar,encerra o programa
+train,fechar,sai de o programa
+train,fechar,quero fechar a aplicacao
+train,fechar,encerra a aplicacao
+train,fechar,sai de a aplicacao
+train,maximizar,maximiza a janela
+train,maximizar,maximiza isto
+train,maximizar,maximiza a aplicacao
+train,maximizar,poe em ecra inteiro
+train,maximizar,aumenta a janela
+train,maximizar,maximiza a janela atual
+train,maximizar,maximiza o jogo
+train,maximizar,maximiza o programa ativo
+train,minimizar,minimiza a janela
+train,minimizar,minimiza isto
+train,minimizar,minimiza a aplicacao
+train,minimizar,esconde a janela
+train,minimizar,minimiza a janela atual
+train,minimizar,minimiza o jogo
+train,minimizar,minimiza o programa ativo
+train,subir,sobe o som
+train,subir,aumenta o volume
+train,subir,sobe o volume
+train,subir,aumenta o som
+train,subir,mais alto
+train,subir,da mais som
+train,subir,aumenta a musica
+train,subir,sobe a musica
+train,subir,sobe numero
+train,subir,aumenta numero pontos
+train,subir,sobe o som numero
+train,subir,sobe o som numero pontos
+train,subir,sobe o som em numero pontos
+train,subir,sobe o volume numero
+train,subir,sobe o volume numero pontos
+train,subir,sobe o volume em numero pontos
+train,subir,sobe a musica numero
+train,subir,sobe a musica numero pontos
+train,subir,sobe a musica em numero pontos
+train,subir,aumenta o som numero
+train,subir,aumenta o som numero pontos
+train,subir,aumenta o som em numero pontos
+train,subir,aumenta o volume numero
+train,subir,aumenta o volume numero pontos
+train,subir,aumenta o volume em numero pontos
+train,subir,aumenta a musica numero
+train,subir,aumenta a musica numero pontos
+train,subir,aumenta a musica em numero pontos
+train,baixar,desce o volume
+train,baixar,baixa o som
+train,baixar,reduz o volume
+train,baixar,baixa o volume
+train,baixar,baixa a musica
+train,baixar,mais baixo
+train,baixar,menos som
+train,baixar,reduz o som
+train,baixar,baixa numero
+train,baixar,baixa numero pontos
+train,baixar,baixa o som numero
+train,baixar,baixa o som numero pontos
+train,baixar,baixa o som em numero pontos
+train,baixar,baixa o volume numero
+train,baixar,baixa o volume numero pontos
+train,baixar,baixa o volume em numero pontos
+train,baixar,baixa a musica numero
+train,baixar,baixa a musica numero pontos
+train,baixar,baixa a musica em numero pontos
+train,baixar,reduz o som numero
+train,baixar,reduz o som numero pontos
+train,baixar,reduz o som em numero pontos
+train,baixar,reduz o volume numero
+train,baixar,reduz o volume numero pontos
+train,baixar,reduz o volume em numero pontos
+train,baixar,reduz a musica numero
+train,baixar,reduz a musica numero pontos
+train,baixar,reduz a musica em numero pontos
+train,fixar,mete o som nos numero
+train,fixar,mete o som a numero
+train,fixar,mete o som para numero
+train,fixar,mete o volume nos numero
+train,fixar,mete o volume a numero
+train,fixar,mete o volume para numero
+train,fixar,poe o som nos numero
+train,fixar,poe o som a numero
+train,fixar,poe o som para numero
+train,fixar,poe o volume nos numero
+train,fixar,poe o volume a numero
+train,fixar,poe o volume para numero
+train,fixar,define o som nos numero
+train,fixar,define o som a numero
+train,fixar,define o som para numero
+train,fixar,define o volume nos numero
+train,fixar,define o volume a numero
+train,fixar,define o volume para numero
+train,fixar,ajusta o som nos numero
+train,fixar,ajusta o som a numero
+train,fixar,ajusta o som para numero
+train,fixar,ajusta o volume nos numero
+train,fixar,ajusta o volume a numero
+train,fixar,ajusta o volume para numero
+train,fixar,coloca o som nos numero
+train,fixar,coloca o som a numero
+train,fixar,coloca o som para numero
+train,fixar,coloca o volume nos numero
+train,fixar,coloca o volume a numero
+train,fixar,coloca o volume para numero
+train,fixar,ajusta o som em numero
+train,fixar,ajusta o volume em numero
+train,fixar,define o som em numero
+train,fixar,define o volume em numero
+train,fixar,coloca o som em numero
+train,fixar,coloca o volume em numero
+train,fixar,poe o som em numero
+train,fixar,mete o som em numero
+train,fixar,mete o volume em numero
+train,mudo,silencia
+train,mudo,tira o som
+train,mudo,corta o som
+train,mudo,silencia o som
+train,mudo,quero silencio
+train,mudo,desliga o som
+train,repor,repoe o som
+train,repor,ativa o som
+train,repor,volta a ligar o som
+train,repor,liga o som
+train,repor,devolve o som
+train,alternar,alterna o silencio
+train,alternar,alterna o mute
+train,alternar,alterna o som
+train,alternar,mute
+train,pausa,pausa a musica
+train,pausa,faz pausa
+train,pausa,pausa
+train,pausa,para a musica
+train,pausa,pausa o video
+train,pausa,suspende a reproducao
+train,pausa,faz uma pausa
+train,pausa,pausa o som
+train,pausa,interrompe a musica
+train,retomar,continua a musica
+train,retomar,retoma o video
+train,retomar,retoma
+train,retomar,retoma a musica
+train,retomar,continua a reproducao
+train,retomar,continua a tocar
+train,retomar,continua o som
+train,retomar,retoma a reproducao
+train,playpause,play pause
+train,playpause,alterna a reproducao
+train,playpause,alterna pausa e reproducao
+train,next,proxima musica
+train,next,passa a frente
+train,next,seguinte
+train,next,salta esta musica
+train,next,passa a proxima
+train,next,musica seguinte
+train,next,proxima faixa
+train,next,passa para a seguinte
+train,next,avanca para a proxima
+train,next,salta a faixa
+train,next,passa esta musica
+train,next,muda de musica
+train,previous,musica anterior
+train,previous,volta atras
+train,previous,volta a musica anterior
+train,previous,faixa anterior
+train,previous,anterior
+train,previous,toca a anterior
+train,previous,recua uma faixa
+train,previous,volta a anterior
+train,previous,toca a musica anterior
+train,previous,mete a musica anterior
+train,ignorar,bom dia
+train,ignorar,que horas sao
+train,ignorar,ola
+train,ignorar,qual e a temperatura
+train,ignorar,o spotify esta aberto
+train,ignorar,que musica e esta
+train,ignorar,como estas
+train,ignorar,a sala esta fria
+train,ignorar,reinicia o sistema
+train,ignorar,apaga tudo
+train,ignorar,liga as luzes
+train,ignorar,desliga o pc
+train,ignorar,qual e o volume
+train,ignorar,abre a porta
+train,ignorar,abre o navegador
+train,ignorar,diz uma piada
+train,ignorar,ja tenho spotify
+train,ignorar,nao ligues spotify
+train,ignorar,nao abras spotify
+train,ignorar,onde fica spotify
+train,ignorar,conheces spotify
+train,ignorar,ja abri spotify
+train,ignorar,como funciona spotify
+train,ignorar,instala spotify
+train,ignorar,desinstala spotify
+train,ignorar,ja tenho spotifai
+train,ignorar,nao ligues spotifai
+train,ignorar,nao abras spotifai
+train,ignorar,onde fica spotifai
+train,ignorar,conheces spotifai
+train,ignorar,ja abri spotifai
+train,ignorar,como funciona spotifai
+train,ignorar,instala spotifai
+train,ignorar,desinstala spotifai
+train,ignorar,ja tenho youtube
+train,ignorar,nao ligues youtube
+train,ignorar,nao abras youtube
+train,ignorar,onde fica youtube
+train,ignorar,conheces youtube
+train,ignorar,ja abri youtube
+train,ignorar,como funciona youtube
+train,ignorar,instala youtube
+train,ignorar,desinstala youtube
+train,ignorar,ja tenho you tube
+train,ignorar,nao ligues you tube
+train,ignorar,nao abras you tube
+train,ignorar,onde fica you tube
+train,ignorar,conheces you tube
+train,ignorar,ja abri you tube
+train,ignorar,como funciona you tube
+train,ignorar,instala you tube
+train,ignorar,desinstala you tube
+train,ignorar,ja tenho kodi
+train,ignorar,nao ligues kodi
+train,ignorar,nao abras kodi
+train,ignorar,onde fica kodi
+train,ignorar,conheces kodi
+train,ignorar,ja abri kodi
+train,ignorar,como funciona kodi
+train,ignorar,instala kodi
+train,ignorar,desinstala kodi
+train,ignorar,ja tenho steam
+train,ignorar,nao ligues steam
+train,ignorar,nao abras steam
+train,ignorar,onde fica steam
+train,ignorar,conheces steam
+train,ignorar,ja abri steam
+train,ignorar,como funciona steam
+train,ignorar,instala steam
+train,ignorar,desinstala steam
+train,ignorar,ja tenho lutris
+train,ignorar,nao ligues lutris
+train,ignorar,nao abras lutris
+train,ignorar,onde fica lutris
+train,ignorar,conheces lutris
+train,ignorar,ja abri lutris
+train,ignorar,como funciona lutris
+train,ignorar,instala lutris
+train,ignorar,desinstala lutris
+train,ignorar,ja tenho retroarch
+train,ignorar,nao ligues retroarch
+train,ignorar,nao abras retroarch
+train,ignorar,onde fica retroarch
+train,ignorar,conheces retroarch
+train,ignorar,ja abri retroarch
+train,ignorar,como funciona retroarch
+train,ignorar,instala retroarch
+train,ignorar,desinstala retroarch
+train,ignorar,ja tenho retro arch
+train,ignorar,nao ligues retro arch
+train,ignorar,nao abras retro arch
+train,ignorar,onde fica retro arch
+train,ignorar,conheces retro arch
+train,ignorar,ja abri retro arch
+train,ignorar,como funciona retro arch
+train,ignorar,instala retro arch
+train,ignorar,desinstala retro arch
+train,ignorar,ja tenho rtp play
+train,ignorar,nao ligues rtp play
+train,ignorar,nao abras rtp play
+train,ignorar,onde fica rtp play
+train,ignorar,conheces rtp play
+train,ignorar,ja abri rtp play
+train,ignorar,como funciona rtp play
+train,ignorar,instala rtp play
+train,ignorar,desinstala rtp play
+train,ignorar,ja tenho rtp
+train,ignorar,nao ligues rtp
+train,ignorar,nao abras rtp
+train,ignorar,onde fica rtp
+train,ignorar,conheces rtp
+train,ignorar,ja abri rtp
+train,ignorar,como funciona rtp
+train,ignorar,instala rtp
+train,ignorar,desinstala rtp
+train,ignorar,ja tenho radio
+train,ignorar,nao ligues radio
+train,ignorar,nao abras radio
+train,ignorar,onde fica radio
+train,ignorar,conheces radio
+train,ignorar,ja abri radio
+train,ignorar,como funciona radio
+train,ignorar,instala radio
+train,ignorar,desinstala radio
+train,ignorar,ja tenho antena um
+train,ignorar,nao ligues antena um
+train,ignorar,nao abras antena um
+train,ignorar,onde fica antena um
+train,ignorar,conheces antena um
+train,ignorar,ja abri antena um
+train,ignorar,como funciona antena um
+train,ignorar,instala antena um
+train,ignorar,desinstala antena um
+train,ignorar,ja tenho antena numero
+train,ignorar,nao ligues antena numero
+train,ignorar,nao abras antena numero
+train,ignorar,onde fica antena numero
+train,ignorar,conheces antena numero
+train,ignorar,ja abri antena numero
+train,ignorar,como funciona antena numero
+train,ignorar,instala antena numero
+train,ignorar,desinstala antena numero
+train,ignorar,ja tenho terminal
+train,ignorar,nao ligues terminal
+train,ignorar,nao abras terminal
+train,ignorar,onde fica terminal
+train,ignorar,conheces terminal
+train,ignorar,ja abri terminal
+train,ignorar,como funciona terminal
+train,ignorar,instala terminal
+train,ignorar,desinstala terminal
+train,ignorar,ja tenho consola linux
+train,ignorar,nao ligues consola linux
+train,ignorar,nao abras consola linux
+train,ignorar,onde fica consola linux
+train,ignorar,conheces consola linux
+train,ignorar,ja abri consola linux
+train,ignorar,como funciona consola linux
+train,ignorar,instala consola linux
+train,ignorar,desinstala consola linux
+train,ignorar,ja tenho pcsx2
+train,ignorar,nao ligues pcsx2
+train,ignorar,nao abras pcsx2
+train,ignorar,onde fica pcsx2
+train,ignorar,conheces pcsx2
+train,ignorar,ja abri pcsx2
+train,ignorar,como funciona pcsx2
+train,ignorar,instala pcsx2
+train,ignorar,desinstala pcsx2
+train,ignorar,ja tenho emulador de ps2
+train,ignorar,nao ligues emulador de ps2
+train,ignorar,nao abras emulador de ps2
+train,ignorar,onde fica emulador de ps2
+train,ignorar,conheces emulador de ps2
+train,ignorar,ja abri emulador de ps2
+train,ignorar,como funciona emulador de ps2
+train,ignorar,instala emulador de ps2
+train,ignorar,desinstala emulador de ps2
+train,ignorar,ja tenho playstation numero
+train,ignorar,nao ligues playstation numero
+train,ignorar,nao abras playstation numero
+train,ignorar,onde fica playstation numero
+train,ignorar,conheces playstation numero
+train,ignorar,ja abri playstation numero
+train,ignorar,como funciona playstation numero
+train,ignorar,instala playstation numero
+train,ignorar,desinstala playstation numero
+train,ignorar,ja tenho gta san andreas
+train,ignorar,nao ligues gta san andreas
+train,ignorar,nao abras gta san andreas
+train,ignorar,onde fica gta san andreas
+train,ignorar,conheces gta san andreas
+train,ignorar,ja abri gta san andreas
+train,ignorar,como funciona gta san andreas
+train,ignorar,instala gta san andreas
+train,ignorar,desinstala gta san andreas
+train,ignorar,ja tenho gta
+train,ignorar,nao ligues gta
+train,ignorar,nao abras gta
+train,ignorar,onde fica gta
+train,ignorar,conheces gta
+train,ignorar,ja abri gta
+train,ignorar,como funciona gta
+train,ignorar,instala gta
+train,ignorar,desinstala gta
+train,ignorar,ja tenho adega remote
+train,ignorar,nao ligues adega remote
+train,ignorar,nao abras adega remote
+train,ignorar,onde fica adega remote
+train,ignorar,conheces adega remote
+train,ignorar,ja abri adega remote
+train,ignorar,como funciona adega remote
+train,ignorar,instala adega remote
+train,ignorar,desinstala adega remote
+train,ignorar,ja tenho comando remoto
+train,ignorar,nao ligues comando remoto
+train,ignorar,nao abras comando remoto
+train,ignorar,onde fica comando remoto
+train,ignorar,conheces comando remoto
+train,ignorar,ja abri comando remoto
+train,ignorar,como funciona comando remoto
+train,ignorar,instala comando remoto
+train,ignorar,desinstala comando remoto
+train,ignorar,ja tenho sonic riders
+train,ignorar,nao ligues sonic riders
+train,ignorar,nao abras sonic riders
+train,ignorar,onde fica sonic riders
+train,ignorar,conheces sonic riders
+train,ignorar,ja abri sonic riders
+train,ignorar,como funciona sonic riders
+train,ignorar,instala sonic riders
+train,ignorar,desinstala sonic riders
+train,ignorar,ja tenho sonic
+train,ignorar,nao ligues sonic
+train,ignorar,nao abras sonic
+train,ignorar,onde fica sonic
+train,ignorar,conheces sonic
+train,ignorar,ja abri sonic
+train,ignorar,como funciona sonic
+train,ignorar,instala sonic
+train,ignorar,desinstala sonic
+train,ignorar,ja tenho pes numero
+train,ignorar,nao ligues pes numero
+train,ignorar,nao abras pes numero
+train,ignorar,onde fica pes numero
+train,ignorar,conheces pes numero
+train,ignorar,ja abri pes numero
+train,ignorar,como funciona pes numero
+train,ignorar,instala pes numero
+train,ignorar,desinstala pes numero
+train,ignorar,ja tenho pes dois mil e dez
+train,ignorar,nao ligues pes dois mil e dez
+train,ignorar,nao abras pes dois mil e dez
+train,ignorar,onde fica pes dois mil e dez
+train,ignorar,conheces pes dois mil e dez
+train,ignorar,ja abri pes dois mil e dez
+train,ignorar,como funciona pes dois mil e dez
+train,ignorar,instala pes dois mil e dez
+train,ignorar,desinstala pes dois mil e dez
+train,ignorar,abre as janelas
+train,ignorar,fecha a janela do carro
+train,ignorar,o volume esta bom
+train,ignorar,que musica esta a tocar
+train,ignorar,desliga o computador
+train,ignorar,apaga a pasta
+train,ignorar,qual e o ip publico
+train,ignorar,toca uma musica qualquer
+train,ignorar,nao abre spotify
+train,ignorar,nao abre spotifai
+train,ignorar,nao abre o spotify
+train,ignorar,nao abre o spotifai
+train,ignorar,nao abre youtube
+train,ignorar,nao abre you tube
+train,ignorar,nao abre o youtube
+train,ignorar,nao abre o you tube
+train,ignorar,nao abre kodi
+train,ignorar,nao abre o kodi
+train,ignorar,nao abre a kodi
+train,ignorar,nao liga kodi
+train,ignorar,nao abre steam
+train,ignorar,nao abre o steam
+train,ignorar,nao abre a steam
+train,ignorar,nao liga steam
+train,ignorar,nao abre lutris
+train,ignorar,nao abre o lutris
+train,ignorar,nao abre a lutris
+train,ignorar,nao liga lutris
+train,ignorar,nao abre retroarch
+train,ignorar,nao abre retro arch
+train,ignorar,nao abre o retroarch
+train,ignorar,nao abre o retro arch
+train,ignorar,nao abre rtp play
+train,ignorar,nao abre rtp
+train,ignorar,nao abre o rtp play
+train,ignorar,nao abre o rtp
+train,ignorar,nao abre radio
+train,ignorar,nao abre antena um
+train,ignorar,nao abre antena numero
+train,ignorar,nao abre o radio
+train,ignorar,nao abre terminal
+train,ignorar,nao abre consola linux
+train,ignorar,nao abre o terminal
+train,ignorar,nao abre o consola linux
+train,ignorar,nao abre pcsx2
+train,ignorar,nao abre emulador de ps2
+train,ignorar,nao abre playstation numero
+train,ignorar,nao abre o pcsx2
+train,ignorar,nao abre gta san andreas
+train,ignorar,nao abre gta
+train,ignorar,nao abre o gta san andreas
+train,ignorar,nao abre o gta
+train,ignorar,nao abre adega remote
+train,ignorar,nao abre comando remoto
+train,ignorar,nao abre o adega remote
+train,ignorar,nao abre o comando remoto
+train,ignorar,nao volta ao menu
+train,ignorar,nao mostra o inicio
+train,ignorar,nao volta a adega
+train,ignorar,nao vai ao inicio
+train,ignorar,nao mostra o ip
+train,ignorar,nao diz o ip local
+train,ignorar,nao quero ver o endereco ip
+train,ignorar,nao qual e o ip da adega
+train,ignorar,nao cria uma sala
+train,ignorar,nao nova sala
+train,ignorar,nao criar sala de convivio
+train,ignorar,nao abre uma sala
+train,ignorar,nao fecha o spotify
+train,ignorar,nao sai do spotify
+train,ignorar,nao fecha a aplicacao
+train,ignorar,nao fecha o steam
+train,ignorar,nao maximiza a janela
+train,ignorar,nao maximiza isto
+train,ignorar,nao maximiza a aplicacao
+train,ignorar,nao poe em ecra inteiro
+train,ignorar,nao minimiza a janela
+train,ignorar,nao minimiza isto
+train,ignorar,nao minimiza a aplicacao
+train,ignorar,nao esconde a janela
+train,ignorar,nao sobe o som
+train,ignorar,nao aumenta o volume
+train,ignorar,nao sobe o volume
+train,ignorar,nao aumenta o som
+train,ignorar,nao desce o volume
+train,ignorar,nao baixa o som
+train,ignorar,nao reduz o volume
+train,ignorar,nao baixa o volume
+train,ignorar,nao mete o som nos numero
+train,ignorar,nao mete o som a numero
+train,ignorar,nao mete o som para numero
+train,ignorar,nao mete o volume nos numero
+train,ignorar,nao silencia
+train,ignorar,nao tira o som
+train,ignorar,nao corta o som
+train,ignorar,nao silencia o som
+train,ignorar,nao repoe o som
+train,ignorar,nao ativa o som
+train,ignorar,nao volta a ligar o som
+train,ignorar,nao liga o som
+train,ignorar,nao alterna o silencio
+train,ignorar,nao alterna o mute
+train,ignorar,nao alterna o som
+train,ignorar,nao mute
+train,ignorar,nao pausa a musica
+train,ignorar,nao faz pausa
+train,ignorar,nao pausa
+train,ignorar,nao para a musica
+train,ignorar,nao continua a musica
+train,ignorar,nao retoma o video
+train,ignorar,nao retoma
+train,ignorar,nao retoma a musica
+train,ignorar,nao play pause
+train,ignorar,nao alterna a reproducao
+train,ignorar,nao alterna pausa e reproducao
+train,ignorar,nao proxima musica
+train,ignorar,nao passa a frente
+train,ignorar,nao seguinte
+train,ignorar,nao salta esta musica
+train,ignorar,nao musica anterior
+train,ignorar,nao volta atras
+train,ignorar,nao volta a musica anterior
+train,ignorar,nao faixa anterior
+train,ignorar,nao abre sonic riders
+train,ignorar,nao abre o sonic riders
+train,ignorar,nao quero jogar sonic riders
+train,ignorar,nao quero jogar ao sonic riders
+train,ignorar,nao abre pes numero
+train,ignorar,nao abre o pes numero
+train,ignorar,nao quero jogar pes numero
+train,ignorar,nao quero jogar ao pes numero
+train,ignorar,nao mostra a temperatura
+train,ignorar,nao como esta a temperatura
+train,ignorar,nao qual a temperatura do processador
+train,ignorar,nao quanto marca o cpu
+train,ignorar,nao quanto espaco livre tenho
+train,ignorar,nao mostra o espaco livre
+train,ignorar,nao quanto espaco tenho no disco
+train,ignorar,nao ver armazenamento
+train,ignorar,nao quanta memoria tenho
+train,ignorar,nao mostra a ram
+train,ignorar,nao ver memoria disponivel
+train,ignorar,nao quanta ram esta livre
+train,ignorar,nao mostra a lista de jogos
+train,ignorar,nao ver os jogos
+train,ignorar,nao quero ver os jogos instalados
+train,ignorar,nao abre a biblioteca de jogos
+train,sonic,abre sonic riders
+train,sonic,abre o sonic riders
+train,sonic,quero jogar sonic riders
+train,sonic,quero jogar ao sonic riders
+train,sonic,jogar sonic riders
+train,sonic,inicia o sonic riders
+train,sonic,mete o sonic riders
+train,sonic,arranca com o sonic riders
+train,sonic,lanca sonic riders
+train,sonic,vamos jogar sonic riders
+train,sonic,abre a aplicacao sonic riders
+train,sonic,queria abrir sonic riders
+train,sonic,podes iniciar sonic riders
+train,sonic,inicia a aplicacao sonic riders
+train,sonic,podes abrir o sonic riders
+train,sonic,quero abrir o sonic riders
+train,sonic,consegues abrir sonic riders
+train,sonic,arranca o sonic riders
+train,sonic,lanca o sonic riders
+train,sonic,abre sonic
+train,sonic,abre o sonic
+train,sonic,quero jogar sonic
+train,sonic,quero jogar ao sonic
+train,sonic,jogar sonic
+train,sonic,inicia o sonic
+train,sonic,mete o sonic
+train,sonic,arranca com o sonic
+train,sonic,lanca sonic
+train,sonic,vamos jogar sonic
+train,sonic,abre a aplicacao sonic
+train,sonic,queria abrir sonic
+train,sonic,podes iniciar sonic
+train,sonic,inicia a aplicacao sonic
+train,sonic,podes abrir o sonic
+train,sonic,quero abrir o sonic
+train,sonic,consegues abrir sonic
+train,sonic,arranca o sonic
+train,sonic,lanca o sonic
+train,pes,abre pes numero
+train,pes,abre o pes numero
+train,pes,quero jogar pes numero
+train,pes,quero jogar ao pes numero
+train,pes,jogar pes numero
+train,pes,inicia o pes numero
+train,pes,mete o pes numero
+train,pes,arranca com o pes numero
+train,pes,lanca pes numero
+train,pes,vamos jogar pes numero
+train,pes,abre a aplicacao pes numero
+train,pes,queria abrir pes numero
+train,pes,podes iniciar pes numero
+train,pes,inicia a aplicacao pes numero
+train,pes,podes abrir o pes numero
+train,pes,quero abrir o pes numero
+train,pes,consegues abrir pes numero
+train,pes,arranca o pes numero
+train,pes,lanca o pes numero
+train,pes,abre pes dois mil e dez
+train,pes,abre o pes dois mil e dez
+train,pes,quero jogar pes dois mil e dez
+train,pes,quero jogar ao pes dois mil e dez
+train,pes,jogar pes dois mil e dez
+train,pes,inicia o pes dois mil e dez
+train,pes,mete o pes dois mil e dez
+train,pes,arranca com o pes dois mil e dez
+train,pes,lanca pes dois mil e dez
+train,pes,vamos jogar pes dois mil e dez
+train,pes,abre a aplicacao pes dois mil e dez
+train,pes,queria abrir pes dois mil e dez
+train,pes,podes iniciar pes dois mil e dez
+train,pes,inicia a aplicacao pes dois mil e dez
+train,pes,podes abrir o pes dois mil e dez
+train,pes,quero abrir o pes dois mil e dez
+train,pes,consegues abrir pes dois mil e dez
+train,pes,arranca o pes dois mil e dez
+train,pes,lanca o pes dois mil e dez
+train,temperatura,mostra a temperatura
+train,temperatura,como esta a temperatura
+train,temperatura,qual a temperatura do processador
+train,temperatura,quanto marca o cpu
+train,temperatura,a que temperatura esta o acer
+train,temperatura,quantos graus esta o processador
+train,disco,quanto espaco livre tenho
+train,disco,mostra o espaco livre
+train,disco,quanto espaco tenho no disco
+train,disco,ver armazenamento
+train,disco,quanto disco resta
+train,disco,mostra o armazenamento
+train,ram,quanta memoria tenho
+train,ram,mostra a ram
+train,ram,ver memoria disponivel
+train,ram,quanta ram esta livre
+train,ram,mostra memoria ram
+train,ram,quanto tenho de ram
+train,jogos,mostra a lista de jogos
+train,jogos,ver os jogos
+train,jogos,quero ver os jogos instalados
+train,jogos,abre a biblioteca de jogos
+train,jogos,que jogos tenho
+train,jogos,mostra os jogos de ps2
+validation,home,regressa ao ecrã principal
+validation,home,sai para o menu da adega
+validation,ip,qual o endereço do acer na rede
+validation,ip,diz o ip desta máquina
+validation,sala,faz uma sala de convívio
+validation,sala,inicia uma sala nova
+validation,fechar,encerra a aplicação atual
+validation,fechar,sai do programa
+validation,maximizar,maximiza a janela em foco
+validation,maximizar,põe isto em ecrã inteiro
+validation,minimizar,minimiza a janela ativa
+validation,minimizar,esconde o programa
+validation,subir,aumenta um bocado o som
+validation,subir,sobe mais o volume
+validation,baixar,reduz um bocado o som
+validation,baixar,põe a música mais baixa
+validation,fixar,define o nível do som em 26
+validation,fixar,ajusta para 15 o volume
+validation,mudo,fica em silêncio
+validation,mudo,corta o áudio todo
+validation,repor,quero o som de volta
+validation,repor,ativa novamente o áudio
+validation,alternar,alterna o modo de silêncio
+validation,alternar,troca o estado do mute
+validation,pausa,faz pausa nesta faixa
+validation,pausa,para a reprodução
+validation,retomar,continua a ouvir a música
+validation,retomar,retoma o que estava a tocar
+validation,playpause,alterna entre pausa e reprodução
+validation,playpause,carrega no play pause
+validation,next,avança uma canção
+validation,next,passa para a música seguinte
+validation,previous,recua uma música
+validation,previous,repete a faixa anterior
+validation,temperatura,a que temperatura está o processador
+validation,temperatura,o cpu está a quantos graus
+validation,disco,quanto resta de armazenamento
+validation,disco,vê o espaço no disco
+validation,ram,mostra o uso de memória
+validation,ram,quanta ram tenho disponível
+validation,jogos,mostra os jogos disponíveis
+validation,jogos,abre o catálogo dos jogos
+validation,spotify,queria entrar no spotify
+validation,spotify,consegues iniciar spotify
+validation,youtube,queria entrar no youtube
+validation,youtube,consegues iniciar youtube
+validation,kodi,queria entrar no kodi
+validation,kodi,consegues iniciar kodi
+validation,steam,queria entrar no steam
+validation,steam,consegues iniciar steam
+validation,lutris,queria entrar no lutris
+validation,lutris,consegues iniciar lutris
+validation,retroarch,queria entrar no retroarch
+validation,retroarch,consegues iniciar retroarch
+validation,rtp,queria entrar no rtp play
+validation,rtp,consegues iniciar rtp play
+validation,radio,queria entrar no radio
+validation,radio,consegues iniciar radio
+validation,terminal,queria entrar no terminal
+validation,terminal,consegues iniciar terminal
+validation,pcsx2,queria entrar no pcsx2
+validation,pcsx2,consegues iniciar pcsx2
+validation,gta,queria entrar no gta san andreas
+validation,gta,consegues iniciar gta san andreas
+validation,remote,queria entrar no adega remote
+validation,remote,consegues iniciar adega remote
+validation,sonic,queria entrar no sonic riders
+validation,sonic,consegues iniciar sonic riders
+validation,pes,queria entrar no pes 2010
+validation,pes,consegues iniciar pes 2010
+validation,ignorar,não me abras a steam
+validation,ignorar,não desligues o áudio
+validation,ignorar,abre o carro
+validation,ignorar,há pão
+validation,ignorar,não aumentes nada
+validation,ignorar,o que é o ip
+validation,ignorar,não cries salas
+validation,ignorar,já vi youtube
+validation,ignorar,a televisão está ligada
+validation,ignorar,imprime isto
+regression,home,mostra a página inicial
+regression,home,quero voltar ao menu principal
+regression,ip,preciso do ip da rede local
+regression,ip,em que ip está a adega
+regression,sala,abre uma sala para os amigos
+regression,sala,vamos criar uma sala privada
+regression,fechar,fecha a janela ativa
+regression,fechar,fecha o que tenho aberto
+regression,maximizar,ocupa o ecrã todo
+regression,maximizar,maximiza a app aberta
+regression,minimizar,minimiza o que está aberto
+regression,minimizar,mete a janela na barra
+regression,subir,dá mais volume à música
+regression,subir,mal se ouve sobe isso
+regression,baixar,baixa lá isso que está alto
+regression,baixar,menos volume na televisão
+regression,fixar,deixa a música a 25
+regression,fixar,quero o volume a 60
+regression,mudo,desativa o áudio
+regression,mudo,põe isto sem som
+regression,repor,sai do silêncio
+regression,repor,volta a dar som
+regression,alternar,inverte o mute
+regression,alternar,muda o estado do silêncio
+regression,pausa,interrompe o vídeo por agora
+regression,pausa,põe a música em pausa
+regression,retomar,volta a reproduzir o vídeo
+regression,retomar,tira da pausa
+regression,playpause,alterna entre tocar e pausar
+regression,playpause,prime play pause
+regression,next,salta esta canção
+regression,next,põe a faixa seguinte
+regression,previous,toca o tema anterior
+regression,previous,volta à canção de antes
+regression,temperatura,diz os graus do acer
+regression,temperatura,quanto marca a temperatura da máquina
+regression,disco,tenho quantos gigas livres no disco
+regression,disco,quanto espaço sobra para jogos
+regression,ram,quanto resta de memória ram
+regression,ram,verifica a memória do sistema
+regression,jogos,o que tenho para jogar
+regression,jogos,lista os jogos instalados
+regression,spotify,faz o favor de lançar spotify
+regression,spotify,arranca aí com spotify para mim
+regression,youtube,faz o favor de lançar youtube
+regression,youtube,arranca aí com youtube para mim
+regression,kodi,faz o favor de lançar kodi
+regression,kodi,arranca aí com kodi para mim
+regression,steam,faz o favor de lançar steam
+regression,steam,arranca aí com steam para mim
+regression,lutris,faz o favor de lançar lutris
+regression,lutris,arranca aí com lutris para mim
+regression,retroarch,faz o favor de lançar retroarch
+regression,retroarch,arranca aí com retroarch para mim
+regression,rtp,faz o favor de lançar rtp play
+regression,rtp,arranca aí com rtp play para mim
+regression,radio,faz o favor de lançar radio
+regression,radio,arranca aí com radio para mim
+regression,terminal,faz o favor de lançar terminal
+regression,terminal,arranca aí com terminal para mim
+regression,pcsx2,faz o favor de lançar pcsx2
+regression,pcsx2,arranca aí com pcsx2 para mim
+regression,gta,faz o favor de lançar gta san andreas
+regression,gta,arranca aí com gta san andreas para mim
+regression,remote,faz o favor de lançar adega remote
+regression,remote,arranca aí com adega remote para mim
+regression,sonic,faz o favor de lançar sonic riders
+regression,sonic,arranca aí com sonic riders para mim
+regression,pes,faz o favor de lançar pes 2010
+regression,pes,arranca aí com pes 2010 para mim
+regression,ignorar,o meu irmão joga gta
+regression,ignorar,não quero que abras o terminal
+regression,ignorar,a rádio dá notícias
+regression,ignorar,apaga o disco
+regression,ignorar,não mexas no volume
+regression,ignorar,se eu disser abre o terminal
+regression,ignorar,estou a estudar
+regression,ignorar,fecha a porta da rua
+regression,ignorar,nunca inicies um jogo
+regression,ignorar,será que o spotify está aberto

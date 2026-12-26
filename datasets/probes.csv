@@ -1,0 +1,46 @@
+split,label,text
+probe,spotify,Põe o Spotify a funcionar
+probe,youtube,Podias arrancar com o YouTube
+probe,kodi,Queria usar o Kodi
+probe,steam,Leva-me à Steam
+probe,lutris,Vamos entrar no Lutris
+probe,retroarch,Queria que iniciasses o RetroArch
+probe,rtp,Abrias a RTP Play
+probe,radio,Quero ouvir rádio
+probe,terminal,Preciso de abrir a consola Linux
+probe,pcsx2,Carrega o emulador PCSX2
+probe,gta,Vamos jogar uma partida de GTA
+probe,remote,Abre lá o comando remoto
+probe,sonic,Inicia o jogo Sonic Riders
+probe,pes,Queria jogar uma partida de PES 2010
+probe,home,Leva-me de volta ao menu da Adega
+probe,ip,Que endereço IP foi atribuído a este portátil
+probe,sala,Cria um espaço de convívio para o grupo
+probe,fechar,Encerra a janela que está à frente
+probe,maximizar,Expande a janela para ocupar o monitor
+probe,minimizar,Esconde esta janela na barra de tarefas
+probe,subir,Preciso que ponhas isto mais alto
+probe,baixar,Consegues diminuir um pouco a intensidade do som
+probe,fixar,Deixa o nível de áudio nos quarenta por cento
+probe,mudo,Quero silêncio absoluto
+probe,repor,Desfaz o mute
+probe,alternar,Inverte o estado do som
+probe,pausa,Suspende a reprodução um instante
+probe,retomar,Continua a tocar de onde paraste
+probe,playpause,Carrega no botão de tocar ou pausar
+probe,next,Passa ao tema que vem a seguir
+probe,previous,Vamos ouvir a faixa que tocou antes desta
+probe,temperatura,Quantos graus está a marcar o CPU
+probe,disco,Ainda há quantos gigabytes disponíveis no disco
+probe,ram,Diz-me o consumo atual de RAM
+probe,jogos,Que títulos posso jogar neste portátil
+probe,ignorar,A Steam já está aberta
+probe,ignorar,Se abrisse a rádio o que acontecia
+probe,ignorar,Nem penses em iniciar o Kodi
+probe,ignorar,Ontem não consegui entrar no Spotify
+probe,ignorar,O vídeo está em pausa
+probe,ignorar,Qual é a temperatura em Lisboa
+probe,ignorar,Fecha a porta da varanda
+probe,ignorar,Estou a estudar memória RAM
+probe,ignorar,O meu irmão pediu para baixar o som
+probe,ignorar,Evita mexer no volume

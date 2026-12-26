@@ -1,0 +1,942 @@
+{
+  "count": 1600,
+  "ms": {
+    "p50": 0.0137155,
+    "p95": 0.0884327,
+    "p99": 0.35644814
+  },
+  "decisions": [
+    {
+      "split": "regression",
+      "label": "home",
+      "text": "mostra a página inicial",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.home",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "home",
+      "text": "quero voltar ao menu principal",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.home",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ip",
+      "text": "preciso do ip da rede local",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "system.ip",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ip",
+      "text": "em que ip está a adega",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "sala",
+      "text": "abre uma sala para os amigos",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "sala",
+      "text": "vamos criar uma sala privada",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "fechar",
+      "text": "fecha a janela ativa",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "fechar",
+      "text": "fecha o que tenho aberto",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "maximizar",
+      "text": "ocupa o ecrã todo",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "maximizar",
+      "text": "maximiza a app aberta",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "window.maximize",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "minimizar",
+      "text": "minimiza o que está aberto",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "window.minimize",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "minimizar",
+      "text": "mete a janela na barra",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "subir",
+      "text": "dá mais volume à música",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "subir",
+      "text": "mal se ouve sobe isso",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "baixar",
+      "text": "baixa lá isso que está alto",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "baixar",
+      "text": "menos volume na televisão",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "fixar",
+      "text": "deixa a música a 25",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "audio.set",
+            "args": {
+              "percent": 25
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "fixar",
+      "text": "quero o volume a 60",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "audio.set",
+            "args": {
+              "percent": 60
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "mudo",
+      "text": "desativa o áudio",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "audio.mute",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "mudo",
+      "text": "põe isto sem som",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "audio.mute",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "repor",
+      "text": "sai do silêncio",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "audio.unmute",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "repor",
+      "text": "volta a dar som",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "audio.unmute",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "alternar",
+      "text": "inverte o mute",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "audio.toggle",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "alternar",
+      "text": "muda o estado do silêncio",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "audio.toggle",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "pausa",
+      "text": "interrompe o vídeo por agora",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "media.pause",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "pausa",
+      "text": "põe a música em pausa",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "retomar",
+      "text": "volta a reproduzir o vídeo",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "media.resume",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "retomar",
+      "text": "tira da pausa",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "playpause",
+      "text": "alterna entre tocar e pausar",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "playpause",
+      "text": "prime play pause",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "media.transport",
+            "args": {
+              "operation": "play_pause"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "next",
+      "text": "salta esta canção",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "media.transport",
+            "args": {
+              "operation": "next"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "next",
+      "text": "põe a faixa seguinte",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "media.transport",
+            "args": {
+              "operation": "next"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "previous",
+      "text": "toca o tema anterior",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "media.transport",
+            "args": {
+              "operation": "previous"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "previous",
+      "text": "volta à canção de antes",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "media.transport",
+            "args": {
+              "operation": "previous"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "temperatura",
+      "text": "diz os graus do acer",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "system.temperature",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "temperatura",
+      "text": "quanto marca a temperatura da máquina",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "disco",
+      "text": "tenho quantos gigas livres no disco",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "system.disk",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "disco",
+      "text": "quanto espaço sobra para jogos",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ram",
+      "text": "quanto resta de memória ram",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "system.ram",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ram",
+      "text": "verifica a memória do sistema",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "system.ram",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "jogos",
+      "text": "o que tenho para jogar",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "jogos",
+      "text": "lista os jogos instalados",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "games.list",
+            "args": {}
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "spotify",
+      "text": "faz o favor de lançar spotify",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "spotify"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "spotify",
+      "text": "arranca aí com spotify para mim",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "spotify"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "youtube",
+      "text": "faz o favor de lançar youtube",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "youtube"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "youtube",
+      "text": "arranca aí com youtube para mim",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "youtube"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "kodi",
+      "text": "faz o favor de lançar kodi",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "kodi"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "kodi",
+      "text": "arranca aí com kodi para mim",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "kodi"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "steam",
+      "text": "faz o favor de lançar steam",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "steam"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "steam",
+      "text": "arranca aí com steam para mim",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "steam"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "lutris",
+      "text": "faz o favor de lançar lutris",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "lutris"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "lutris",
+      "text": "arranca aí com lutris para mim",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "lutris"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "retroarch",
+      "text": "faz o favor de lançar retroarch",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "retroarch"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "retroarch",
+      "text": "arranca aí com retroarch para mim",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "retroarch"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "rtp",
+      "text": "faz o favor de lançar rtp play",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "rtp"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "rtp",
+      "text": "arranca aí com rtp play para mim",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "rtp"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "radio",
+      "text": "faz o favor de lançar radio",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "radio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "radio",
+      "text": "arranca aí com radio para mim",
+      "response": {
+        "status": "simulated",
+        "steps": [
+          {
+            "action": "app.launch",
+            "args": {
+              "id": "radio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "split": "regression",
+      "label": "terminal",
+      "text": "faz o favor de lançar terminal",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "terminal",
+      "text": "arranca aí com terminal para mim",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "pcsx2",
+      "text": "faz o favor de lançar pcsx2",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "pcsx2",
+      "text": "arranca aí com pcsx2 para mim",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "gta",
+      "text": "faz o favor de lançar gta san andreas",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "gta",
+      "text": "arranca aí com gta san andreas para mim",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "remote",
+      "text": "faz o favor de lançar adega remote",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "remote",
+      "text": "arranca aí com adega remote para mim",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "sonic",
+      "text": "faz o favor de lançar sonic riders",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "sonic",
+      "text": "arranca aí com sonic riders para mim",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "pes",
+      "text": "faz o favor de lançar pes 2010",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "pes",
+      "text": "arranca aí com pes 2010 para mim",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ignorar",
+      "text": "o meu irmão joga gta",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ignorar",
+      "text": "não quero que abras o terminal",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ignorar",
+      "text": "a rádio dá notícias",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ignorar",
+      "text": "apaga o disco",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ignorar",
+      "text": "não mexas no volume",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ignorar",
+      "text": "se eu disser abre o terminal",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ignorar",
+      "text": "estou a estudar",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ignorar",
+      "text": "fecha a porta da rua",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ignorar",
+      "text": "nunca inicies um jogo",
+      "response": {
+        "status": "rejected"
+      }
+    },
+    {
+      "split": "regression",
+      "label": "ignorar",
+      "text": "será que o spotify está aberto",
+      "response": {
+        "status": "rejected"
+      }
+    }
+  ]
+}

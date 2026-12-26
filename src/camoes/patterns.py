@@ -1,6 +1,7 @@
 """Expressões por família de operação. A frase inteira tem de corresponder."""
 
 import re
+
 from .catalog import Action
 
 FAMILIES = {

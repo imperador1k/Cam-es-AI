@@ -1,0 +1,57 @@
+{
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "seed": 77,
+  "sizes": {
+    "train": 1245,
+    "validation": 80,
+    "regression": 80,
+    "probe": 45
+  },
+  "data": {
+    "commands.csv": "b1dda96fea5665e0ce6ea86043160e1e68142d617b9804ce74402437a2065e67",
+    "probes.csv": "a80b457a0291043e43d6881b6f23834d274b54f1e6a2909f63928146c99b95f4"
+  },
+  "tfidf": {
+    "seconds": 0.473,
+    "validation": {
+      "correct": 76,
+      "accuracy": 0.95,
+      "macro_f1": 0.960428849902534,
+      "false_positive": 2
+    },
+    "regression": {
+      "correct": 64,
+      "accuracy": 0.8,
+      "macro_f1": 0.8052287581699348,
+      "false_positive": 5
+    },
+    "probe": {
+      "correct": 30,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.7203703703703703,
+      "false_positive": 8
+    }
+  },
+  "minilm": {
+    "seconds": 8.296,
+    "validation": {
+      "correct": 71,
+      "accuracy": 0.8875,
+      "macro_f1": 0.90479302832244,
+      "false_positive": 4
+    },
+    "regression": {
+      "correct": 66,
+      "accuracy": 0.825,
+      "macro_f1": 0.8547385620915033,
+      "false_positive": 6
+    },
+    "probe": {
+      "correct": 30,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.6903439153439153,
+      "false_positive": 8
+    }
+  }
+}

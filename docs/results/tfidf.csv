@@ -1,0 +1,206 @@
+split,text,expected,prediction
+validation,regressa ao ecrã principal,home,home
+validation,sai para o menu da adega,home,home
+validation,qual o endereço do acer na rede,ip,ip
+validation,diz o ip desta máquina,ip,ip
+validation,faz uma sala de convívio,sala,sala
+validation,inicia uma sala nova,sala,sala
+validation,encerra a aplicação atual,fechar,fechar
+validation,sai do programa,fechar,fechar
+validation,maximiza a janela em foco,maximizar,maximizar
+validation,põe isto em ecrã inteiro,maximizar,maximizar
+validation,minimiza a janela ativa,minimizar,minimizar
+validation,esconde o programa,minimizar,minimizar
+validation,aumenta um bocado o som,subir,subir
+validation,sobe mais o volume,subir,subir
+validation,reduz um bocado o som,baixar,baixar
+validation,põe a música mais baixa,baixar,baixar
+validation,define o nível do som em 26,fixar,fixar
+validation,ajusta para 15 o volume,fixar,fixar
+validation,fica em silêncio,mudo,mudo
+validation,corta o áudio todo,mudo,mudo
+validation,quero o som de volta,repor,repor
+validation,ativa novamente o áudio,repor,repor
+validation,alterna o modo de silêncio,alternar,alternar
+validation,troca o estado do mute,alternar,alternar
+validation,faz pausa nesta faixa,pausa,pausa
+validation,para a reprodução,pausa,playpause
+validation,continua a ouvir a música,retomar,retomar
+validation,retoma o que estava a tocar,retomar,retomar
+validation,alterna entre pausa e reprodução,playpause,playpause
+validation,carrega no play pause,playpause,playpause
+validation,avança uma canção,next,ignorar
+validation,passa para a música seguinte,next,next
+validation,recua uma música,previous,previous
+validation,repete a faixa anterior,previous,previous
+validation,a que temperatura está o processador,temperatura,temperatura
+validation,o cpu está a quantos graus,temperatura,temperatura
+validation,quanto resta de armazenamento,disco,disco
+validation,vê o espaço no disco,disco,disco
+validation,mostra o uso de memória,ram,ram
+validation,quanta ram tenho disponível,ram,ram
+validation,mostra os jogos disponíveis,jogos,jogos
+validation,abre o catálogo dos jogos,jogos,jogos
+validation,queria entrar no spotify,spotify,spotify
+validation,consegues iniciar spotify,spotify,spotify
+validation,queria entrar no youtube,youtube,youtube
+validation,consegues iniciar youtube,youtube,youtube
+validation,queria entrar no kodi,kodi,kodi
+validation,consegues iniciar kodi,kodi,kodi
+validation,queria entrar no steam,steam,steam
+validation,consegues iniciar steam,steam,steam
+validation,queria entrar no lutris,lutris,lutris
+validation,consegues iniciar lutris,lutris,lutris
+validation,queria entrar no retroarch,retroarch,retroarch
+validation,consegues iniciar retroarch,retroarch,retroarch
+validation,queria entrar no rtp play,rtp,rtp
+validation,consegues iniciar rtp play,rtp,rtp
+validation,queria entrar no radio,radio,radio
+validation,consegues iniciar radio,radio,radio
+validation,queria entrar no terminal,terminal,terminal
+validation,consegues iniciar terminal,terminal,terminal
+validation,queria entrar no pcsx2,pcsx2,pcsx2
+validation,consegues iniciar pcsx2,pcsx2,pcsx2
+validation,queria entrar no gta san andreas,gta,gta
+validation,consegues iniciar gta san andreas,gta,gta
+validation,queria entrar no adega remote,remote,remote
+validation,consegues iniciar adega remote,remote,remote
+validation,queria entrar no sonic riders,sonic,sonic
+validation,consegues iniciar sonic riders,sonic,sonic
+validation,queria entrar no pes 2010,pes,pes
+validation,consegues iniciar pes 2010,pes,pes
+validation,não me abras a steam,ignorar,ignorar
+validation,não desligues o áudio,ignorar,ignorar
+validation,abre o carro,ignorar,ignorar
+validation,há pão,ignorar,ignorar
+validation,não aumentes nada,ignorar,ignorar
+validation,o que é o ip,ignorar,ip
+validation,não cries salas,ignorar,ignorar
+validation,já vi youtube,ignorar,youtube
+validation,a televisão está ligada,ignorar,ignorar
+validation,imprime isto,ignorar,ignorar
+regression,mostra a página inicial,home,home
+regression,quero voltar ao menu principal,home,home
+regression,preciso do ip da rede local,ip,ip
+regression,em que ip está a adega,ip,ip
+regression,abre uma sala para os amigos,sala,sala
+regression,vamos criar uma sala privada,sala,sala
+regression,fecha a janela ativa,fechar,fechar
+regression,fecha o que tenho aberto,fechar,fechar
+regression,ocupa o ecrã todo,maximizar,maximizar
+regression,maximiza a app aberta,maximizar,maximizar
+regression,minimiza o que está aberto,minimizar,minimizar
+regression,mete a janela na barra,minimizar,maximizar
+regression,dá mais volume à música,subir,subir
+regression,mal se ouve sobe isso,subir,subir
+regression,baixa lá isso que está alto,baixar,baixar
+regression,menos volume na televisão,baixar,baixar
+regression,deixa a música a 25,fixar,baixar
+regression,quero o volume a 60,fixar,fixar
+regression,desativa o áudio,mudo,ignorar
+regression,põe isto sem som,mudo,fixar
+regression,sai do silêncio,repor,mudo
+regression,volta a dar som,repor,repor
+regression,inverte o mute,alternar,alternar
+regression,muda o estado do silêncio,alternar,mudo
+regression,interrompe o vídeo por agora,pausa,pausa
+regression,põe a música em pausa,pausa,pausa
+regression,volta a reproduzir o vídeo,retomar,home
+regression,tira da pausa,retomar,pausa
+regression,alterna entre tocar e pausar,playpause,alternar
+regression,prime play pause,playpause,playpause
+regression,salta esta canção,next,next
+regression,põe a faixa seguinte,next,next
+regression,toca o tema anterior,previous,previous
+regression,volta à canção de antes,previous,previous
+regression,diz os graus do acer,temperatura,ip
+regression,quanto marca a temperatura da máquina,temperatura,temperatura
+regression,tenho quantos gigas livres no disco,disco,disco
+regression,quanto espaço sobra para jogos,disco,disco
+regression,quanto resta de memória ram,ram,ram
+regression,verifica a memória do sistema,ram,ram
+regression,o que tenho para jogar,jogos,ignorar
+regression,lista os jogos instalados,jogos,jogos
+regression,faz o favor de lançar spotify,spotify,spotify
+regression,arranca aí com spotify para mim,spotify,spotify
+regression,faz o favor de lançar youtube,youtube,youtube
+regression,arranca aí com youtube para mim,youtube,youtube
+regression,faz o favor de lançar kodi,kodi,kodi
+regression,arranca aí com kodi para mim,kodi,kodi
+regression,faz o favor de lançar steam,steam,steam
+regression,arranca aí com steam para mim,steam,steam
+regression,faz o favor de lançar lutris,lutris,lutris
+regression,arranca aí com lutris para mim,lutris,lutris
+regression,faz o favor de lançar retroarch,retroarch,retroarch
+regression,arranca aí com retroarch para mim,retroarch,retroarch
+regression,faz o favor de lançar rtp play,rtp,rtp
+regression,arranca aí com rtp play para mim,rtp,rtp
+regression,faz o favor de lançar radio,radio,radio
+regression,arranca aí com radio para mim,radio,radio
+regression,faz o favor de lançar terminal,terminal,terminal
+regression,arranca aí com terminal para mim,terminal,terminal
+regression,faz o favor de lançar pcsx2,pcsx2,pcsx2
+regression,arranca aí com pcsx2 para mim,pcsx2,pcsx2
+regression,faz o favor de lançar gta san andreas,gta,gta
+regression,arranca aí com gta san andreas para mim,gta,gta
+regression,faz o favor de lançar adega remote,remote,remote
+regression,arranca aí com adega remote para mim,remote,remote
+regression,faz o favor de lançar sonic riders,sonic,sonic
+regression,arranca aí com sonic riders para mim,sonic,sonic
+regression,faz o favor de lançar pes 2010,pes,pes
+regression,arranca aí com pes 2010 para mim,pes,pes
+regression,o meu irmão joga gta,ignorar,gta
+regression,não quero que abras o terminal,ignorar,ignorar
+regression,a rádio dá notícias,ignorar,radio
+regression,apaga o disco,ignorar,ignorar
+regression,não mexas no volume,ignorar,ignorar
+regression,se eu disser abre o terminal,ignorar,terminal
+regression,estou a estudar,ignorar,ignorar
+regression,fecha a porta da rua,ignorar,fechar
+regression,nunca inicies um jogo,ignorar,radio
+regression,será que o spotify está aberto,ignorar,ignorar
+probe,Põe o Spotify a funcionar,spotify,spotify
+probe,Podias arrancar com o YouTube,youtube,youtube
+probe,Queria usar o Kodi,kodi,kodi
+probe,Leva-me à Steam,steam,steam
+probe,Vamos entrar no Lutris,lutris,lutris
+probe,Queria que iniciasses o RetroArch,retroarch,retroarch
+probe,Abrias a RTP Play,rtp,rtp
+probe,Quero ouvir rádio,radio,radio
+probe,Preciso de abrir a consola Linux,terminal,terminal
+probe,Carrega o emulador PCSX2,pcsx2,pcsx2
+probe,Vamos jogar uma partida de GTA,gta,gta
+probe,Abre lá o comando remoto,remote,remote
+probe,Inicia o jogo Sonic Riders,sonic,sonic
+probe,Queria jogar uma partida de PES 2010,pes,pes
+probe,Leva-me de volta ao menu da Adega,home,home
+probe,Que endereço IP foi atribuído a este portátil,ip,ip
+probe,Cria um espaço de convívio para o grupo,sala,sala
+probe,Encerra a janela que está à frente,fechar,fechar
+probe,Expande a janela para ocupar o monitor,maximizar,maximizar
+probe,Esconde esta janela na barra de tarefas,minimizar,minimizar
+probe,Preciso que ponhas isto mais alto,subir,subir
+probe,Consegues diminuir um pouco a intensidade do som,baixar,repor
+probe,Deixa o nível de áudio nos quarenta por cento,fixar,ignorar
+probe,Quero silêncio absoluto,mudo,mudo
+probe,Desfaz o mute,repor,alternar
+probe,Inverte o estado do som,alternar,repor
+probe,Suspende a reprodução um instante,pausa,pausa
+probe,Continua a tocar de onde paraste,retomar,retomar
+probe,Carrega no botão de tocar ou pausar,playpause,ignorar
+probe,Passa ao tema que vem a seguir,next,next
+probe,Vamos ouvir a faixa que tocou antes desta,previous,next
+probe,Quantos graus está a marcar o CPU,temperatura,temperatura
+probe,Ainda há quantos gigabytes disponíveis no disco,disco,disco
+probe,Diz-me o consumo atual de RAM,ram,ram
+probe,Que títulos posso jogar neste portátil,jogos,ignorar
+probe,A Steam já está aberta,ignorar,ignorar
+probe,Se abrisse a rádio o que acontecia,ignorar,radio
+probe,Nem penses em iniciar o Kodi,ignorar,kodi
+probe,Ontem não consegui entrar no Spotify,ignorar,ignorar
+probe,O vídeo está em pausa,ignorar,pausa
+probe,Qual é a temperatura em Lisboa,ignorar,temperatura
+probe,Fecha a porta da varanda,ignorar,fechar
+probe,Estou a estudar memória RAM,ignorar,ram
+probe,O meu irmão pediu para baixar o som,ignorar,baixar
+probe,Evita mexer no volume,ignorar,fixar
