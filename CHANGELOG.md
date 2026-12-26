@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.8.0a10
+
+- Diagnóstico por SSH da sessão ADEGA, áudio e memória.
+- Guia X11 temporário com arranque opcional pela sessão do quiosque.
+
 ## 0.8.0a9
 
 - Ajuste neuronal para quatro tipos de enunciado com verificação independente dos pesos em CPU.

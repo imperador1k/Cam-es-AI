@@ -1,0 +1,36 @@
+--- a/session.py
++++ b/session.py
+@@ -52,6 +52,17 @@
+         run(base + ['-p', '/xfwm4/custom/' + key, '-n', '-t', 'string', '-s', action], check=True)
+ 
+ 
++def guide(action):
++    app = Path.home() / '.local/bin/camoes-sala'
++    try:
++        if app.is_file():
++            return subprocess.run([str(app), '--guide', action], check=False,
++                                  timeout=14).returncode == 0
++    except (OSError, subprocess.TimeoutExpired):
++        print('CAMÕES guide unavailable.', file=sys.stderr)
++    return False
++
++
+ def main():
+     if pwd.getpwuid(os.getuid()).pw_name != 'adega-kiosk' or not os.environ.get('DISPLAY'):
+         print('Only run from the ADEGA kiosk account in an X11 session.', file=sys.stderr)
+@@ -63,10 +74,15 @@
+         return 1
+     # Keep the new session separate from XFCE's panel and desktop processes.
+     with subprocess.Popen(['/usr/bin/xfwm4', '--compositor=off']) as wm:
++        started = False
+         try:
+             time.sleep(1)
++            if (Path.home() / '.config/camoes/guia-ativo').is_file():
++                started = guide('start')
+             return supervise(wm, lambda: subprocess.Popen(['/usr/bin/python', str(LAUNCHER)]))
+         finally:
++            if started:
++                guide('stop')
+             if wm.poll() is None:
+                 wm.terminate()
+                 try:

@@ -239,3 +239,7 @@ No ensaio de sala, a rede confundiu «Ó Camões, abre aí o Spotify para a malt
 O detetor binário com TF-IDF escolheu o limiar 0,99 na calibração. Em `holdout`, acertou 10 de 35 pedidos, rejeitou 23, trocou a intenção de dois e aceitou 2 dos 30 negativos. Em `challenge`, acertou 2 de 20 e rejeitou os outros 18 e todos os 20 negativos.
 
 O [verificador](../training/README.md#verificar-o-zip-rápido) reproduziu em CPU as 350 previsões TF-IDF, as 350 decisões do detetor e as 96 + 32 classificações de enunciados do ZIP. Os conjuntos já eram conhecidos e as versões de PyTorch diferem. Esta comparação não permite atribuir as diferenças à GPU. Mantemos as regras no painel e reservamos a avaliação seguinte para frases espontâneas e voz no Acer.
+
+## Alpha 10 · Guia X11
+
+Com Xvfb a 1280 × 720, a instalação temporária de `camoes-sala --overlay-service` ocupou 25 980 KiB de RSS numa leitura de `ps -o rss` após um segundo em espera. O sinal USR1 mostrou o guia. Os testes em `tests/test_overlay.py` verificam também a ocultação com temporizador reduzido e a notificação de prontidão num socket temporário. Esta medição exclui voz e modelos. Ainda falta validar o gestor systemd de utilizador e a sessão gráfica real no Acer.

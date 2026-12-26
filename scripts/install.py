@@ -18,6 +18,13 @@ from pathlib import Path
 from camoes.voice import run
 
 args=sys.argv[1:]
+if args[:1] == ["--guide"]:
+    from camoes.guide_service import main
+    main(args[1:])
+if args in (["--overlay"], ["--overlay-service"]):
+    from camoes.overlay import run as overlay
+    overlay(persistent=args == ["--overlay-service"])
+    sys.exit(0)
 model=Path.home()/".local/share/camoes/models/ggml-base-q5_1.bin"
 if model.is_file() and not os.getenv("CAMOES_MODEL") and "--model" not in args:
     args+=["--model",str(model),"--context","--fast"]

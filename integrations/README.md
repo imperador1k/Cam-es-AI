@@ -1,6 +1,6 @@
 # Ligação ao ADEGA
 
-Estas alterações são opcionais. O repositório CAMÕES contém os dois patches. A sua instalação no painel não modifica os projetos externos.
+Estas alterações são opcionais. O repositório CAMÕES contém os dois patches de menu e um [guia opcional para a sessão X11](../docs/acer.md). A sua instalação no painel não modifica os projetos externos.
 
 | Projeto e revisão testada | Alteração |
 |---|---|
