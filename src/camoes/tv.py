@@ -4,12 +4,14 @@ import queue
 import sqlite3
 import subprocess
 import threading
+import time
 import tkinter as tk
 
 from .adega import BUTTONS
 from .assistant import Assistant, message
 from .guide import PAGES
 from .learning import Feedback
+from .room_test import RoomTest
 from .voice import listen
 from .wake import Detector, wait_for_call
 
@@ -23,6 +25,13 @@ DIM = "#a7bed3"
 
 class Panel:
     def __init__(self, root, args, *, remote=None):
+        self.shared = getattr(args, "shared", False)
+        if self.shared and (remote or getattr(args, "wake", None)):
+            raise ValueError(
+                "O painel partilhado não permite escuta nem controlos diretos."
+            )
+        self.pages = [name for name in PAGES if not self.shared or name != "Pessoal"]
+        self.test = None
         self.remote = remote
         self.wake = bool(getattr(args, "wake", None))
         self.detector = None
@@ -32,7 +41,7 @@ class Panel:
         self.inbox = queue.Queue()
         self.root = root
         self.args = args
-        self.store = Feedback()
+        self.store = None if self.shared else Feedback()
         self.bot = Assistant(self.store)
         self.results = queue.Queue()
         self.busy = False
@@ -63,7 +72,9 @@ class Panel:
         )
         self.entry.place(relx=0.05, rely=0.835, relwidth=0.9, relheight=0.063)
         self.label(
-            "Esquerda e direita   Categorias      Cima e baixo   Escolher      OK   Enviar      Voltar   Cancelar      Tab   Falar",
+            "Esquerda e direita   Categorias      Cima e baixo   Escolher      OK   Enviar      Voltar   Cancelar      Tab   Falar"
+            if not self.shared
+            else "Setas   Navegar       OK   Enviar       Voltar   Cancelar       Modo partilhado",
             0.05,
             0.91,
             0.9,
@@ -113,6 +124,7 @@ class Panel:
                 self.wake
                 and not self.entry.get()
                 and not self.reply.get("controls")
+                and self.test is None
                 and (not self.reader or self.reader.poll() is not None)
             ):
                 self.stop.clear()
@@ -147,6 +159,10 @@ class Panel:
     def display(self, reply):
         self.stop.set()
         self.manual = False
+        if self.shared and reply.get("page") == "Pessoal":
+            reply = self.bot.guide("Início")
+        if not reply.get("testing"):
+            self.test = None
         self.reply = reply
         self.status.configure(
             text="ADEGA · CONTROLO MANUAL"
@@ -155,7 +171,7 @@ class Panel:
         )
         page = reply.get("page")
         self.title.configure(
-            text=f"{page}    ·    {list(PAGES).index(page) + 1} / {len(PAGES)}"
+            text=f"{page}    ·    {self.pages.index(page) + 1} / {len(self.pages)}"
             if page
             else "CAMÕES"
         )
@@ -178,6 +194,10 @@ class Panel:
             button.destroy()
         self.buttons = []
         side_actions = ["Falar", "Comandos", "Corrigir", "Sair"]
+        if not self.shared:
+            side_actions.append("Testar voz")
+        if self.shared:
+            side_actions = ["Início", "Comandos", "Som", "Sair"]
         if getattr(self.args, "wake", None):
             side_actions.append("Pausar escuta" if self.wake else "Ativar escuta")
         if self.remote:
@@ -222,7 +242,7 @@ class Panel:
                 spoken += " " + " ".join(
                     f"{n}. {x}." for n, x in enumerate(reply["choices"], 1)
                 )
-            elif "«" in spoken or "→" in spoken:
+            elif not self.test and ("«" in spoken or "→" in spoken):
                 spoken = "Consulta o ecrã para confirmar."
             self.stop_reader()
             try:
@@ -242,7 +262,8 @@ class Panel:
     def close(self):
         self.stop.set()
         self.stop_reader()
-        self.store.close()
+        if self.store:
+            self.store.close()
 
     def select(self, index):
         self.index = index % len(self.buttons)
@@ -265,7 +286,7 @@ class Panel:
         if k in ("Up", "Down"):
             self.select(self.index + (1 if k == "Down" else -1))
         elif k in ("Left", "Right") and not self.entry.get():
-            pages = list(PAGES)
+            pages = self.pages
             index = (pages.index(self.bot.page) + (1 if k == "Right" else -1)) % len(
                 pages
             )
@@ -289,7 +310,16 @@ class Panel:
         if self.busy:
             return
         self.entry.focus_set()
+        if self.shared and i in (0, 2):
+            self.display(self.bot.guide("Som" if i == 2 else "Início"))
+            return
         action = self.actions[i]
+        if action == "Testar voz":
+            self.entry.delete(0, "end")
+            self.bot.request("cancelar")
+            self.test = RoomTest()
+            self.display(self.test.prompt())
+            return
         if i == 0 and self.watching:
             self.stop.set()
             self.manual = True
@@ -318,11 +348,14 @@ class Panel:
             )
             return
         if i == 0:
+            self.started = time.monotonic()
             self.busy = True
             self.discard = False
             self.stop_reader()
             self.answer.configure(
-                text="Fala agora. Até 7 segundos, depois aguarda a transcrição."
+                text=f"Fala agora · «{self.test.phrase}»"
+                if self.test
+                else "Fala agora. Até 7 segundos, depois aguarda a transcrição."
             )
             threading.Thread(target=self.capture, daemon=True).start()
             self.root.after(100, self.poll)
@@ -362,5 +395,7 @@ class Panel:
             reply = self.bot.guide("Início")
             reply["message"] = error
             self.display(reply)
+        elif self.test:
+            self.display(self.test.score(text, time.monotonic() - self.started))
         else:
             self.send(text, voice=True)

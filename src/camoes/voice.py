@@ -98,14 +98,14 @@ def read_wav(path, threshold):
         return speech(iter(lambda: wav.readframes(FRAME // 2), b""), threshold)
 
 
-def transcribe(audio, model, *, context=False):
+def transcribe(audio, model, *, context=False, fast=False):
     if not hasattr(os, "memfd_create"):
         raise ValueError("A transcrição requer Linux com memfd.")
     with os.fdopen(os.memfd_create("camoes"), "w+b") as stream:
-        return decode(audio, model, stream, context)
+        return decode(audio, model, stream, context, fast)
 
 
-def decode(audio, model, stream, context):
+def decode(audio, model, stream, context, fast):
     hints = (
         [
             "--prompt",
@@ -129,6 +129,7 @@ def decode(audio, model, stream, context):
             "2",
             "-nt",
             "-np",
+            *(["-bs", "1", "-bo", "1", "-nf"] if fast else []),
             *hints,
             "-f",
             "/dev/stdin",
@@ -156,7 +157,7 @@ def listen(args):
         if args.audio
         else record(args.device, args.threshold)
     )
-    return transcribe(audio, args.model, context=args.context)
+    return transcribe(audio, args.model, context=args.context, fast=args.fast)
 
 
 def run(argv):
@@ -177,8 +178,18 @@ def run(argv):
     parser.add_argument(
         "--context", action="store_true", help="fornecer vocabulário de sala ao Whisper"
     )
+    parser.add_argument(
+        "--shared",
+        action="store_true",
+        help="painel de sala sem microfone nem memória pessoal",
+    )
+    parser.add_argument(
+        "--fast", action="store_true", help="descodificação rápida experimental"
+    )
     parser.add_argument("--windowed", action="store_true")
     args = parser.parse_args(argv)
+    if args.shared and (not args.tv or args.wake):
+        parser.error("--shared requer --tv sem --wake")
     if args.wake and not args.tv:
         parser.error("--wake requer --tv")
     if args.wake and (

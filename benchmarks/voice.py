@@ -40,7 +40,12 @@ for phrase in (
     audio = speech(pcm[i : i + FRAME] for i in range(0, len(pcm), FRAME))
     start = time.perf_counter()
     try:
-        text = transcribe(audio, sys.argv[1], context="--context" in sys.argv)
+        text = transcribe(
+            audio,
+            sys.argv[1],
+            context="--context" in sys.argv,
+            fast="--fast" in sys.argv,
+        )
     except ValueError:
         text = ""
     times.append(time.perf_counter() - start)
