@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import sklearn
+from selective import evaluate, extend
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score
@@ -43,6 +44,7 @@ def load():
         {y for _, y in group} != classes for group in groups.values()
     ):
         raise ValueError("Cobertura de etiquetas inválida")
+    extend(groups, normalize, ROOT / "datasets/contrast.csv")
     return groups
 
 
@@ -108,6 +110,11 @@ def run(out, encoder):
             )
             files.append(path)
         metrics = report[name] = {"seconds": round(time.perf_counter() - start, 3)}
+        selection = out / f"{name}_selection.csv"
+        metrics["selection"] = evaluate(
+            groups, pred, clf.predict_proba(x).max(axis=1), selection
+        )
+        files.append(selection)
         offset = 0
         path = out / f"{name}.csv"
         files.append(path)
@@ -136,6 +143,11 @@ def run(out, encoder):
     path = out / "metrics.json"
     path.write_text(json.dumps(report, indent=2))
     files.append(path)
+    package(out, files)
+    print(json.dumps(report, indent=2))
+
+
+def package(out, files):
     manifest = out / "manifest.json"
     manifest.write_text(
         json.dumps(
@@ -146,7 +158,6 @@ def run(out, encoder):
     with zipfile.ZipFile(out / "results.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for path in [*files, manifest]:
             archive.write(path, path.name)
-    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":

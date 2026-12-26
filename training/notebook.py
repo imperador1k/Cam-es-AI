@@ -20,24 +20,27 @@ def add(kind, source):
 
 add(
     "markdown",
-    """# CAMÕES AI · Laboratório 0.8
-### Português europeu • 36 etiquetas • CPU
+    """# CAMÕES AI · Laboratório 0.8 Alpha 2
+### Português europeu • 36 etiquetas • CPU ou uma T4
 
-Executar **Run All** no Kaggle com Internet ativa. A experiência compara TF-IDF e MiniLM quantizado com o mesmo classificador linear. Os dados sintéticos e o código seguem no notebook. Não são precisas chaves. A primeira execução transfere cerca de 122 MiB para a experiência semântica.
+Executar **Run All** no Kaggle com Internet ativa. A experiência compara TF-IDF e MiniLM quantizado com o mesmo classificador linear. Os dados sintéticos e o código seguem no notebook. Não são precisas chaves. O ajuste do último bloco usa uma GPU se disponível. Reservar cerca de 600 MiB para os pesos e o tokenizador, além das dependências. O PyTorch vem instalado no Kaggle.
 """,
 )
 add(
     "code",
-    '''%pip install -q "scikit-learn>=1.4,<1.9" "onnxruntime>=1.20,<2" "tokenizers==0.21.4"''',
+    '''%pip install -q "scikit-learn>=1.4,<1.9" "onnxruntime>=1.20,<2" "tokenizers==0.21.4" "transformers==4.53.3" "safetensors>=0.5"''',
 )
 add(
     "markdown",
-    "## 1 · Preparar a experiência\nO conteúdo desta célula é gerado a partir dos módulos de treino e dos dois CSV.",
+    "## 1 · Preparar a experiência\nO conteúdo desta célula é gerado a partir dos módulos de treino e dos três CSV.",
 )
 files = {
     f: f"{(ROOT / f).read_text(encoding='utf8')}"
     for f in [
         "training/train.py",
+        "training/selective.py",
+        "training/finetune.py",
+        "datasets/contrast.csv",
         "training/predict.py",
         "training/encoder.py",
         "training/verify.py",
@@ -63,7 +66,7 @@ for name, data in files.items():
 )
 add(
     "markdown",
-    "## 2 · Treinar e comparar\nO encoder fica congelado. As métricas de regressão referem-se a exemplos já estudados.",
+    "## 2 · Treinar e comparar as referências\nO encoder fica congelado. As métricas de regressão referem-se a exemplos já estudados.",
 )
 add(
     "code",
@@ -73,13 +76,22 @@ print((out / "metrics.json").read_text())""",
 )
 add(
     "markdown",
-    "## 3 · Verificar e exportar\nGuardar o ZIP de resultados. Os pesos externos do encoder ficam fora deste arquivo.",
+    "## 3 · Afinar o detetor de pedidos\nQuatro épocas com os primeiros onze blocos congelados. O limiar é escolhido apenas na calibração.",
+)
+add(
+    "code",
+    """subprocess.run([sys.executable, "training/finetune.py"], cwd=lab, env=env, check=True)
+print((out / "detector.json").read_text())""",
+)
+add(
+    "markdown",
+    "## 4 · Verificar e exportar\nGuardar o ZIP de resultados. Os pesos externos do encoder ficam fora deste arquivo.",
 )
 add(
     "code",
     """import shutil
 subprocess.run([sys.executable, "training/verify.py", str(out)], cwd=lab, check=True)
-print(shutil.copyfile(out / "results.zip", root / "CAMOES_08_resultados.zip"))""",
+print(shutil.copyfile(out / "results.zip", root / "CAMOES_08a2_resultados.zip"))""",
 )
 notebook = {
     "nbformat": 4,
