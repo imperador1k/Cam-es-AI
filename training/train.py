@@ -143,6 +143,9 @@ def run(out, encoder):
     path = out / "metrics.json"
     path.write_text(json.dumps(report, indent=2))
     files.append(path)
+    from speech import compare
+
+    files.extend(compare(ROOT, out, encoder))
     package(out, files)
     print(json.dumps(report, indent=2))
 

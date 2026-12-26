@@ -1,0 +1,55 @@
+split;family;command;question;conversation;negation
+train;player;Põe a dar a faixa seguinte;Que faixa está a tocar;A música acabou mesmo agora;Não passes à faixa seguinte
+train;player;Volta ao tema anterior;Qual é o título do tema anterior;Adorei o tema anterior;Deixa tocar até ao fim sem mudar de faixa
+train;player;Podes interromper a reprodução;É possível fazer pausa no direto;O vídeo ficou em pausa sozinho;Não faças pausa agora
+train;player;Continua de onde ficámos;Quanto falta para o filme acabar;Ainda ontem vi este filme;Não retomes a reprodução
+train;player;Pára por um instante;Porque parou a música;O meu irmão pediu para parar a música;Nem penses em parar o vídeo
+train;player;Avança uma canção por favor;Sabes quem canta isto;A canção seguinte é boa;Evita saltar esta canção
+train;volume;Reduz o áudio em dois pontos;Em que nível está o volume;Este volume chega para todos;Não baixes o áudio
+train;volume;Consegues subir um pouco o som;Porque é que o som aumentou;O João disse para aumentar o som;Não mexas no volume
+train;volume;Ajusta o volume para metade;Qual é o volume atual;A música está a metade do volume;Não alteres o nível do som
+train;volume;Põe o volume nos trinta e dois;Quantos pontos de volume tenho;Antes o som estava nos trinta;Cancela a alteração do volume
+train;volume;Silencia isto por favor;O som está desligado;O filme começa em silêncio;Não quero que tires o som
+train;volume;Ativa o som outra vez;Como se ativa o som;Já voltámos a ter som;Deixa o som desligado
+train;apps;Abre a aplicação do Spotify;O Spotify já abriu;A minha irmã usa o Spotify;Não abras o Spotify
+train;apps;Podes lançar a Steam;Quanto espaço ocupa a Steam;Ouvi falar de uma promoção da Steam;Esquece o pedido para abrir a Steam
+train;apps;Inicia o Kodi;Em que versão está o Kodi;Instalei o Kodi ontem;Não inicies o Kodi
+train;apps;Queria que abrisses o YouTube;Sabes se o YouTube está disponível;A seguir vou ver o YouTube;Nem abras o YouTube
+train;apps;Entra na RTP Play;O que está a dar na RTP;A RTP Play está a funcionar;Dispenso abrir a RTP Play
+train;apps;Importas-te de ligar a rádio;Qual é a frequência da rádio;A rádio passou a minha música;Não ligues a rádio
+train;windows;Fecha a janela atual;Que janela está ativa;Fui eu que fechei a janela;Não feches essa janela
+train;windows;Minimiza a aplicação;Porque ficou a aplicação minimizada;A aplicação já está minimizada;Não escondas a aplicação
+train;windows;Maximiza o programa;Há algum programa aberto;Ele prefere o programa maximizado;Deixa a janela como está
+train;windows;Regressa ao menu;Onde fica o menu;Estava a pensar voltar ao menu;Ainda não voltes ao menu
+train;windows;Mostra o ecrã inicial;Qual é a resolução do ecrã;O ecrã ficou preto;Não saias deste ecrã
+train;windows;Põe a janela a ocupar tudo;O monitor está ligado;A janela ocupa o monitor todo;Não passes a ecrã inteiro
+train;hardware;Mostra a utilização de RAM;Quanta RAM está livre;A minha máquina tem pouca RAM;Não mostres a memória
+train;hardware;Diz-me os graus do processador;Qual é a temperatura do processador;O processador aqueceu;Esquece a temperatura
+train;hardware;Verifica o armazenamento;Quanto espaço resta no disco;O disco está quase cheio;Não verifiques o disco
+train;hardware;Consulta o IP local;Que endereço IP tenho;O IP mudou de manhã;Não reveles o IP
+train;hardware;Lista os dispositivos de áudio;Quantos dispositivos há;Liguei os auscultadores;Evita mudar de dispositivo
+train;hardware;Mostra a bateria;Ainda tenho bateria;Já carreguei a bateria;Não abras o painel da bateria
+train;games;Arranca com o RetroArch;Que consolas suporta o RetroArch;Amanhã experimento o RetroArch;Não abras o emulador
+train;games;Corre o Lutris;Onde está instalado o Lutris;Andei a explorar o Lutris;Não lances o Lutris
+train;games;Quero jogar PES agora;Dá para jogar PES a dois;Joguei PES no domingo;Não quero jogar PES
+train;games;Mostra os jogos para duas pessoas;Há jogos para quatro jogadores;Em casa jogamos em grupo;Não abras jogos
+train;games;Cria uma sala para os amigos;Quem está nesta sala;O Rui disse para criar uma sala;Cancela a criação da sala
+train;games;Abre a biblioteca dos jogos;Quantos jogos estão instalados;Já vi a lista de jogos;Não preciso de ver o catálogo
+train;polite;Faz-me o favor de pôr música;Que música tocou ontem;Por acaso gosto desta música;Não ponhas música por mim
+train;polite;Consegues abrir o terminal;Quem abriu o terminal;Ele escreveu abre o terminal;Proíbo que abras o terminal
+train;polite;Por gentileza liga a televisão;O que dá na televisão;A televisão está na sala;Nem sequer ligues a televisão
+train;polite;Põe isto sem som;Estamos sem som;Fiquei sem som no portátil;Nunca silencies o computador
+train;polite;Dá para baixares a música;Porque está tão alta a música;A vizinha pediu menos música;Não te pedi para baixar a música
+train;polite;Se faz favor abre o comando remoto;O comando tem pilhas;Já encontrei o comando;Desiste de abrir o comando
+test;cinema;Prepara uma sessão de cinema;Quanto tempo dura a sessão;No sábado fui ao cinema;Prefiro que não inicies a sessão
+test;cinema;Ativa as legendas em português;Em que língua estão as legendas;Esqueci-me das legendas;Mantém as legendas desativadas
+test;cinema;Tira cinco minutos ao temporizador;Quando acaba o temporizador;O temporizador tocou há pouco;Não encurtes o temporizador
+test;cinema;Podes selecionar a faixa em inglês;Existe uma faixa em inglês;A faixa inglesa tem ruído;Deixa ficar a faixa portuguesa
+test;cinema;Salta a introdução do episódio;Qual é o número do episódio;Ele sugeriu saltar a introdução;Não saltes a introdução
+test;cinema;Muda para o modo de noite;Já está no modo de noite;Costumo ver séries à noite;Esquece o modo de noite
+test;network;Desliga a rede sem fios;A rede sem fios está ligada;A rede voltou a cair;Não desligues a rede
+test;network;Liga o Bluetooth;Quantos aparelhos estão emparelhados;A coluna usa Bluetooth;Não atives o Bluetooth
+test;network;Procura uma coluna por perto;Será que a coluna está acessível;Ouvi alguém falar na coluna;Cancela a procura da coluna
+test;network;Emparelha o meu telefone;Como se emparelha um telefone;Vou comprar um telefone novo;Nem penses em emparelhar isso
+test;network;Mostra a velocidade da ligação;A ligação está lenta;A ligação melhorou bastante;Dispenso o teste da ligação
+test;network;Verifica se há atualizações;Quando foi a última atualização;O Pedro fez uma atualização;Não instales atualizações

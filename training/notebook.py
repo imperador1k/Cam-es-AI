@@ -20,7 +20,7 @@ def add(kind, source):
 
 add(
     "markdown",
-    """# CAMÕES AI · Laboratório 0.8 Alpha 3
+    """# CAMÕES AI · Laboratório 0.8 Alpha 4
 ### Português europeu • 36 etiquetas • CPU ou uma T4
 
 Executar **Run All** no Kaggle com Internet ativa. A experiência compara TF-IDF e MiniLM quantizado com o mesmo classificador linear. Os dados sintéticos e o código seguem no notebook. Não são precisas chaves. O ajuste dos últimos blocos usa uma GPU se disponível. Reservar cerca de 600 MiB para os pesos e o tokenizador, além das dependências. O PyTorch vem instalado no Kaggle.
@@ -32,12 +32,14 @@ add(
 )
 add(
     "markdown",
-    "## 1 · Preparar a experiência\nO conteúdo desta célula é gerado a partir dos módulos de treino e dos três CSV.",
+    "## 1 · Preparar a experiência\nO conteúdo desta célula é gerado a partir dos módulos de treino e dos quatro CSV.",
 )
 files = {
     f: f"{(ROOT / f).read_text(encoding='utf8')}"
     for f in [
         "training/train.py",
+        "training/speech.py",
+        "datasets/speech.csv",
         "training/selective.py",
         "training/finetune.py",
         "datasets/contrast.csv",
@@ -72,17 +74,29 @@ add(
     "code",
     """env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
 subprocess.run([sys.executable, "training/train.py", "--encoder", "artifacts/cache"], cwd=lab, env=env, check=True)
-print((out / "metrics.json").read_text())""",
+print((out / "metrics.json").read_text())
+print((out / "speech.json").read_text())""",
 )
 add(
     "markdown",
-    "## 3 · Afinar o detetor de pedidos\nQuatro épocas com dois blocos ajustáveis por defeito. Para uma experiência maior numa T4, definir DEPTH = 4 antes de executar esta célula. O limiar é escolhido apenas na calibração.",
+    "## 3 · Afinar o detetor de pedidos\nQuatro épocas por experiência. Em CUDA, comparar um, dois e quatro blocos na mesma GPU. Em CPU, executar apenas dois. Cada pasta conserva o seu próprio ZIP.",
 )
 add(
     "code",
-    """DEPTH = 2
-subprocess.run([sys.executable, "training/finetune.py","--depth",str(DEPTH)], cwd=lab, env=env, check=True)
-print((out / "detector.json").read_text())""",
+    """import torch, shutil
+depths = [1, 2, 4] if torch.cuda.is_available() else [2]
+for depth in depths:
+    trial = lab / f"depth_{depth}"
+    trial.mkdir(exist_ok=True)
+    import json
+    manifest = json.loads((out / "manifest.json").read_text())
+    for name in [*manifest, "manifest.json"]:
+        shutil.copyfile(out / name, trial / name)
+    subprocess.run([sys.executable, "training/finetune.py", "--out", str(trial), "--depth", str(depth)], cwd=lab, env=env, check=True)
+    subprocess.run([sys.executable, "training/verify.py", str(trial)], cwd=lab, check=True)
+    report = json.loads((trial / "detector.json").read_text())
+    print(depth, report["seconds"], report["peak_cuda_bytes"], report["calibration"]["selected"])
+    shutil.copyfile(trial / "results.zip", root / f"CAMOES_08a4_depth_{depth}.zip")""",
 )
 add(
     "markdown",
@@ -92,7 +106,7 @@ add(
     "code",
     """import shutil
 subprocess.run([sys.executable, "training/verify.py", str(out)], cwd=lab, check=True)
-print(shutil.copyfile(out / "results.zip", root / "CAMOES_08a3_resultados.zip"))""",
+print(shutil.copyfile(lab / "depth_2/results.zip", root / "CAMOES_08a4_resultados.zip"))""",
 )
 notebook = {
     "nbformat": 4,
