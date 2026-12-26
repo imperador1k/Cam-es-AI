@@ -6,7 +6,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_1-c48227)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_2-c48227)
 ![Modo](https://img.shields.io/badge/modo-simulação-6553a3)
 
 [Começar](#começar) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
@@ -59,6 +59,8 @@ Em Windows, ativa o ambiente com `.venv\Scripts\Activate.ps1`. Uma linha vazia t
 
 | Pedido | Resultado esperado |
 |---|---|
+| «Epá, isto está demasiado alto.» | Pergunta se deve baixar o volume |
+| «Silencia e repõe o som.» | Recusa as instruções incompatíveis |
 | «Mete o volume nos trinta e sete por cento.» | Volume absoluto de 37% |
 | «Mostra-me os jogos para duas pessoas.» | Consulta com dois jogadores |
 | «Põe isto sem som.» | Silenciar |
@@ -82,14 +84,17 @@ flowchart LR
 
 A sessão conserva uma referência durante o turno seguinte, até 60 segundos. Uma aplicação mencionada pode estar fechada. O assistente pede esclarecimento antes de assumir o alvo.
 
-## Resultados experimentais
+## Resultados da Alpha 2
 
-| Classificador | Regressão histórica | Sondagens novas | Falsos positivos nas sondagens |
-|---|---:|---:|---:|
-| TF-IDF + regressão logística | 64/80 | 30/45 | 8/10 |
-| MiniLM quantizado + regressão logística | 66/80 | 30/45 | 8/10 |
+O laboratório testa dois problemas distintos. Que intenção sugere a frase? É realmente um pedido dirigido ao assistente? A nova avaliação reservou 35 pedidos e 30 frases que devem ser ignoradas.
 
-Os dois classificadores confundiram oito das dez frases que deviam ignorar nas sondagens. Por isso, as previsões ficam no laboratório. O simulador usa uma gramática explícita. Os resultados medem classificação em dados sintéticos e não permitem prever a taxa de sucesso com voz ou em utilização diária.
+| Experiência | Pedidos corretamente classificados ↑ | Falsos positivos ↓ |
+|---|---:|---:|
+| TF-IDF | 28/35 | 26/30 |
+| MiniLM quantizado | 29/35 | 23/30 |
+| TF-IDF com detetor MiniLM afinado | 3/35 | 2/30 |
+
+O detetor reduziu os falsos positivos à custa de rejeitar 31 pedidos válidos. O simulador continua a usar regras explícitas. A avaliação é sintética e mede classificação textual. O [relatório](docs/evaluation.md) inclui os limiares, as limitações e os resultados anteriores.
 
 ## Explorar o projeto
 

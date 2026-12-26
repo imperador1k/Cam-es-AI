@@ -7,13 +7,13 @@
 1. A interface cria uma sessão por conversa. A sessão limita a entrada a 240 caracteres e usa um relógio monotónico para a referência temporária.
 2. A normalização remove acentos e fórmulas de cortesia reconhecidas. Conserva sinais, vírgulas decimais e unidades até à análise numérica. A conjunção em «trinta e sete» pertence ao número.
 3. A gramática exige correspondência completa. O catálogo identifica oito aplicações e aceita até três passos distintos. Um valor relativo tem magnitude entre 1 e 10. Um valor absoluto pertence ao intervalo de 0 a 100. A pesquisa de jogos aceita 1 a 16 jogadores como limite experimental.
-4. Cada passo passa pela validação de argumentos. Um passo desconhecido, inválido ou duplicado invalida o conjunto. Não há deteção geral de contradições semânticas.
+4. Cada passo passa pela validação de argumentos. Um passo desconhecido, inválido ou duplicado invalida o conjunto. A sessão recusa alterações repetidas ao volume, modos de silêncio incompatíveis, conflitos de reprodução, maximizar e minimizar, ou abrir e fechar o mesmo alvo. A política é conservadora e também recusa sequências intencionais com duas alterações do mesmo tipo. Não há deteção geral de contradições semânticas.
 5. O resultado é uma estrutura de dados. A sessão só recorda o alvo de uma proposta simples de abertura durante o turno seguinte. O contexto expira em 60 segundos e pode ser limpo com «cancela».
 
 | Estado | Significado |
 |---|---|
 | `simulated` | Plano interno válido, sem efeitos |
-| `clarify` | Referência ambígua, eventualmente com alvo mencionado |
+| `clarify` | Referência ambígua ou pedido indireto. A resposta pode incluir uma pergunta. O utilizador deve reformular o comando completo, pois «sim» isolado não ativa ações. |
 | `confirmation_required` | Fecho explícito que exigiria confirmação |
 | `maintenance_required` | Pedido de manutenção, sem autorização concedida |
 | `cancelled` | Contexto local limpo |

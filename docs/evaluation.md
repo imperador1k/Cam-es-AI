@@ -2,7 +2,37 @@
 
 [Documentação](README.md) / Resultados
 
-## Classificação em CPU
+## Alpha 2 · O custo da rejeição
+
+O objetivo foi reduzir os falsos positivos sem perder a capacidade de compreender pedidos válidos. O novo [conjunto de contrastes](../datasets/README.md) ficou registado antes do treino. A calibração usou 40 exemplos distintos dos 65 reservados. Os classificadores e a gramática local foram medidos separadamente.
+
+| Método | Limiar | Corretos em 35 pedidos | Recusados em 35 | Intenção errada em 35 | FP em 30 negativos |
+|---|---:|---:|---:|---:|---:|
+| TF-IDF | sem filtro | 28 | 5 | 2 | 26 |
+| TF-IDF | 0,87 | 6 | 29 | 0 | 10 |
+| MiniLM ONNX | sem filtro | 29 | 3 | 3 | 23 |
+| MiniLM ONNX | 0,78 | 9 | 25 | 1 | 6 |
+| TF-IDF + detetor afinado | 0,99 | 3 | 31 | 1 | 2 |
+
+Os dois classificadores usam 1 330 exemplos e as mesmas 36 classes. Para os filtros simples, a pontuação é a maior probabilidade estimada pela regressão logística. O detetor binário recebe o texto original e pode vetar a classe TF-IDF. Nenhum filtro recupera uma intenção já classificada como ignorar.
+
+A política experimental maximiza o número de intenções positivas corretas menos duas vezes o número de falsos positivos na calibração. Percorre limiares de 0 a 1 em passos de 0,01 e desempata por menos falsos positivos e depois pelo menor limiar. A penalização é uma escolha experimental. A pontuação não representa uma garantia de segurança.
+
+### Interpretação
+
+Na regressão histórica o TF-IDF passou de 64 para 69 acertos em 80 e o MiniLM de 66 para 67. Nas 45 sondagens o TF-IDF passou de 30 para 33 e o MiniLM manteve 30. A dificuldade das famílias reservadas torna imprudente usar estas melhorias para prever o desempenho real.
+
+Na avaliação reservada o detetor elimina 24 dos 26 falsos positivos do TF-IDF e perde 25 dos 28 pedidos bem classificados. Uma análise exploratória posterior com limiar fixo de 0,50 preservou 20 intenções corretas, mas deixou passar 14 negativos. Esta análise não serviu para mudar o limiar publicado. A sessão por regras não gerou planos para nenhum dos 35 pedidos reservados e rejeitou os 30 negativos. A cobertura de frases indiretas e abreviadas continua limitada.
+
+### Reprodução
+
+O ajuste atualiza 1 775 234 parâmetros no último bloco do MiniLM e na camada de decisão. Usa AdamW, lotes de 32, quatro épocas, semente 77 e taxas de aprendizagem de 0,00005 para o bloco e 0,001 para a cabeça. Limita as entradas a 32 tokens e guarda estados dos onze blocos congelados em memória. Os pesos de base e o tokenizador têm revisão e resumos fixos em [encoder.py](../training/encoder.py).
+
+Duas execuções em CPU com PyTorch 2.8.0 produziram o mesmo CSV do detetor. A etapa de ajuste do notebook demorou 68 segundos com pesos em cache. As células Python correram localmente com dependências já disponíveis. Não há medições no Kaggle, na T4 ou no Acer.
+
+[Métricas das referências](results/alpha2/metrics.json) · [Ajuste do detetor](results/alpha2/detector.json) · [Previsões do detetor](results/alpha2/detector.csv) · [TF-IDF](results/alpha2/tfidf_selection.csv) · [MiniLM](results/alpha2/minilm_selection.csv)
+
+## Alpha 1 · Classificação em CPU
 
 Treino com 1 245 exemplos base e 36 classes. A validação e a regressão incluem dez negativos cada. As 45 sondagens também incluem dez negativos. FP conta negativos classificados como uma intenção positiva.
 

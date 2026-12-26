@@ -25,12 +25,25 @@ python training/verify.py artifacts
 
 A primeira execução com encoder requer Internet. O modelo e o tokenizador ocupam cerca de 122 MiB em disco. Para evitar substituir métricas de uma experiência anterior, indica outra pasta com `--out` e passa essa pasta ao verificador.
 
+## Afinar o detetor de pedidos
+
+Depois do treino TF-IDF, usa Python 3.12 num ambiente de laboratório com PyTorch e executa os comandos seguintes. A primeira execução transfere os pesos de base. A deteção usa uma GPU CUDA disponível ou CPU. O ajuste de quatro épocas atualiza o último bloco e a cabeça binária. Os outros onze blocos ficam congelados.
+
+```bash
+python -m pip install -e '.[training,encoder,finetune]'
+python training/finetune.py
+python training/verify.py artifacts
+python training/finetune.py --text "A rádio está a funcionar"
+```
+
+O último comando reabre os pesos ajustados e mostra a previsão bruta, pontuação do detetor, limiar e classe final. Nunca executa ações. O ZIP atualizado inclui detector.safetensors, detector.json e detector.csv. O modelo base é necessário para inferência. A cache fica em artifacts/cache. O encoder deriva de [MiniLM multilingue](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2), sob Apache 2.0. O primeiro arranque requer Internet. Uma nova execução de train.py substitui o ZIP, pelo que o ajuste deve ser o último passo.
+
 ## Executar no Kaggle
 
 1. Importar [CAMOES_KAGGLE.ipynb](../notebooks/CAMOES_KAGGLE.ipynb) num notebook Python.
-2. Escolher CPU, ativar Internet e executar **Run All**. Os dados e o código seguem no notebook.
-3. Confirmar a verificação de 205 previsões e descarregar `/kaggle/working/CAMOES_08_resultados.zip`.
-4. Se a transferência for interrompida, remover apenas o ficheiro de cache identificado pelo erro de integridade e repetir a célula de treino. A regressão logística reinicia integralmente.
+2. Escolher CPU ou uma T4, ativar Internet e executar **Run All**. Os dados e o código seguem no notebook.
+3. Confirmar a verificação de 310 previsões e descarregar `/kaggle/working/CAMOES_08a2_resultados.zip`.
+4. Se a transferência for interrompida, remover apenas o ficheiro de cache identificado pelo erro de integridade e repetir a célula de treino. Cada etapa reinicia integralmente se for interrompida. Reservar cerca de 600 MiB para a cache de modelos e espaço adicional para as dependências.
 
 As células Python foram executadas localmente com dependências já instaladas. A instalação e os tempos na infraestrutura Kaggle continuam por validar. Para regenerar depois de modificar dados ou módulos, executar `python training/notebook.py` na raiz.
 

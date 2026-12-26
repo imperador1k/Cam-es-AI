@@ -10,12 +10,12 @@
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a1
+## Estado da versão 0.8.0a2
 
 | Área | Estado | Próxima verificação |
 |---|---|---|
 | Interpretação textual e contexto | Testados em simulação | Pedidos espontâneos de vários falantes |
-| TF-IDF e MiniLM | Executados em CPU | Calibração e rejeição de pedidos desconhecidos |
+| TF-IDF, MiniLM e detetor afinado | Executados em CPU | Reduzir as rejeições de pedidos válidos |
 | Notebook | Células Python executadas localmente | Run All no Kaggle |
 | Integração ADEGA | Contrato estudado | Testes de contrato com sessão autorizada |
 | Voz e desempenho no Acer | Por medir | Botão de voz, ruído ambiente, RAM e latências com jogos |

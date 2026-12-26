@@ -1,0 +1,105 @@
+{
+  "threshold": 0.99,
+  "validation": {
+    "raw": {
+      "positive": 70,
+      "negative": 10,
+      "correct_positive": 68,
+      "false_positive": 2,
+      "rejected_positive": 2,
+      "wrong_positive": 0
+    },
+    "selected": {
+      "positive": 70,
+      "negative": 10,
+      "correct_positive": 9,
+      "false_positive": 0,
+      "rejected_positive": 61,
+      "wrong_positive": 0
+    }
+  },
+  "regression": {
+    "raw": {
+      "positive": 70,
+      "negative": 10,
+      "correct_positive": 62,
+      "false_positive": 3,
+      "rejected_positive": 3,
+      "wrong_positive": 5
+    },
+    "selected": {
+      "positive": 70,
+      "negative": 10,
+      "correct_positive": 6,
+      "false_positive": 0,
+      "rejected_positive": 64,
+      "wrong_positive": 0
+    }
+  },
+  "probe": {
+    "raw": {
+      "positive": 35,
+      "negative": 10,
+      "correct_positive": 29,
+      "false_positive": 6,
+      "rejected_positive": 3,
+      "wrong_positive": 3
+    },
+    "selected": {
+      "positive": 35,
+      "negative": 10,
+      "correct_positive": 4,
+      "false_positive": 0,
+      "rejected_positive": 29,
+      "wrong_positive": 2
+    }
+  },
+  "calibration": {
+    "raw": {
+      "positive": 20,
+      "negative": 20,
+      "correct_positive": 17,
+      "false_positive": 17,
+      "rejected_positive": 1,
+      "wrong_positive": 2
+    },
+    "selected": {
+      "positive": 20,
+      "negative": 20,
+      "correct_positive": 9,
+      "false_positive": 0,
+      "rejected_positive": 10,
+      "wrong_positive": 1
+    }
+  },
+  "holdout": {
+    "raw": {
+      "positive": 35,
+      "negative": 30,
+      "correct_positive": 28,
+      "false_positive": 26,
+      "rejected_positive": 5,
+      "wrong_positive": 2
+    },
+    "selected": {
+      "positive": 35,
+      "negative": 30,
+      "correct_positive": 3,
+      "false_positive": 2,
+      "rejected_positive": 31,
+      "wrong_positive": 1
+    }
+  },
+  "device": "cpu",
+  "torch": "2.8.0+cpu",
+  "seed": 77,
+  "epochs": 4,
+  "training_loss": [
+    0.5256941248599748,
+    0.32455481588840485,
+    0.2065309881267691,
+    0.1407548457608187
+  ],
+  "parameters": 1775234,
+  "seconds": 68.0
+}

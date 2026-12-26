@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## 0.8.0a1 · Em desenvolvimento
+## 0.8.0a2 · Em desenvolvimento
+
+- Mais 190 exemplos sintéticos com separação entre treino, calibração e avaliação por família.
+- Fine-tuning parcial de MiniLM e comparação do custo de rejeição em CPU.
+- Perguntas de esclarecimento para pedidos indiretos e validação de ações incompatíveis.
+- Testes de calibração, integridade dos dados e reprodução do TF-IDF na integração contínua.
+
+## 0.8.0a1
 
 - Introdução do pacote Python, interface de terminal e catálogo de ações simuladas.
 - Preservação de sinais numéricos em planos compostos. Separação entre silêncio, reposição de som e alternância.

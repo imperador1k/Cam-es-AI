@@ -1,0 +1,270 @@
+{
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "seed": 77,
+  "sizes": {
+    "train": 1330,
+    "validation": 80,
+    "regression": 80,
+    "probe": 45,
+    "calibration": 40,
+    "holdout": 65
+  },
+  "data": {
+    "commands.csv": "b1dda96fea5665e0ce6ea86043160e1e68142d617b9804ce74402437a2065e67",
+    "probes.csv": "a80b457a0291043e43d6881b6f23834d274b54f1e6a2909f63928146c99b95f4",
+    "contrast.csv": "e9c010a438ff6cddaee6334fa84768d6e7227f47e9ae790040d2867590cc26bd"
+  },
+  "tfidf": {
+    "seconds": 1.701,
+    "selection": {
+      "threshold": 0.87,
+      "validation": {
+        "raw": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 68,
+          "false_positive": 2,
+          "rejected_positive": 2,
+          "wrong_positive": 0
+        },
+        "selected": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 32,
+          "false_positive": 1,
+          "rejected_positive": 38,
+          "wrong_positive": 0
+        }
+      },
+      "regression": {
+        "raw": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 62,
+          "false_positive": 3,
+          "rejected_positive": 3,
+          "wrong_positive": 5
+        },
+        "selected": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 17,
+          "false_positive": 0,
+          "rejected_positive": 53,
+          "wrong_positive": 0
+        }
+      },
+      "probe": {
+        "raw": {
+          "positive": 35,
+          "negative": 10,
+          "correct_positive": 29,
+          "false_positive": 6,
+          "rejected_positive": 3,
+          "wrong_positive": 3
+        },
+        "selected": {
+          "positive": 35,
+          "negative": 10,
+          "correct_positive": 9,
+          "false_positive": 1,
+          "rejected_positive": 25,
+          "wrong_positive": 1
+        }
+      },
+      "calibration": {
+        "raw": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 17,
+          "false_positive": 17,
+          "rejected_positive": 1,
+          "wrong_positive": 2
+        },
+        "selected": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 5,
+          "false_positive": 1,
+          "rejected_positive": 15,
+          "wrong_positive": 0
+        }
+      },
+      "holdout": {
+        "raw": {
+          "positive": 35,
+          "negative": 30,
+          "correct_positive": 28,
+          "false_positive": 26,
+          "rejected_positive": 5,
+          "wrong_positive": 2
+        },
+        "selected": {
+          "positive": 35,
+          "negative": 30,
+          "correct_positive": 6,
+          "false_positive": 10,
+          "rejected_positive": 29,
+          "wrong_positive": 0
+        }
+      }
+    },
+    "validation": {
+      "correct": 76,
+      "accuracy": 0.95,
+      "macro_f1": 0.9648148148148148,
+      "false_positive": 2
+    },
+    "regression": {
+      "correct": 69,
+      "accuracy": 0.8625,
+      "macro_f1": 0.8657407407407408,
+      "false_positive": 3
+    },
+    "probe": {
+      "correct": 33,
+      "accuracy": 0.7333333333333333,
+      "macro_f1": 0.7538126361655774,
+      "false_positive": 6
+    },
+    "calibration": {
+      "correct": 20,
+      "accuracy": 0.5,
+      "macro_f1": 0.5299999999999999,
+      "false_positive": 17
+    },
+    "holdout": {
+      "correct": 32,
+      "accuracy": 0.49230769230769234,
+      "macro_f1": 0.5797720797720798,
+      "false_positive": 26
+    }
+  },
+  "minilm": {
+    "seconds": 20.654,
+    "selection": {
+      "threshold": 0.78,
+      "validation": {
+        "raw": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 65,
+          "false_positive": 4,
+          "rejected_positive": 1,
+          "wrong_positive": 4
+        },
+        "selected": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 46,
+          "false_positive": 1,
+          "rejected_positive": 24,
+          "wrong_positive": 0
+        }
+      },
+      "regression": {
+        "raw": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 62,
+          "false_positive": 5,
+          "rejected_positive": 3,
+          "wrong_positive": 5
+        },
+        "selected": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 25,
+          "false_positive": 1,
+          "rejected_positive": 44,
+          "wrong_positive": 1
+        }
+      },
+      "probe": {
+        "raw": {
+          "positive": 35,
+          "negative": 10,
+          "correct_positive": 27,
+          "false_positive": 7,
+          "rejected_positive": 3,
+          "wrong_positive": 5
+        },
+        "selected": {
+          "positive": 35,
+          "negative": 10,
+          "correct_positive": 17,
+          "false_positive": 4,
+          "rejected_positive": 18,
+          "wrong_positive": 0
+        }
+      },
+      "calibration": {
+        "raw": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 18,
+          "false_positive": 15,
+          "rejected_positive": 1,
+          "wrong_positive": 1
+        },
+        "selected": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 10,
+          "false_positive": 2,
+          "rejected_positive": 10,
+          "wrong_positive": 0
+        }
+      },
+      "holdout": {
+        "raw": {
+          "positive": 35,
+          "negative": 30,
+          "correct_positive": 29,
+          "false_positive": 23,
+          "rejected_positive": 3,
+          "wrong_positive": 3
+        },
+        "selected": {
+          "positive": 35,
+          "negative": 30,
+          "correct_positive": 9,
+          "false_positive": 6,
+          "rejected_positive": 25,
+          "wrong_positive": 1
+        }
+      }
+    },
+    "validation": {
+      "correct": 71,
+      "accuracy": 0.8875,
+      "macro_f1": 0.90479302832244,
+      "false_positive": 4
+    },
+    "regression": {
+      "correct": 67,
+      "accuracy": 0.8375,
+      "macro_f1": 0.8626543209876543,
+      "false_positive": 5
+    },
+    "probe": {
+      "correct": 30,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.6678240740740741,
+      "false_positive": 7
+    },
+    "calibration": {
+      "correct": 23,
+      "accuracy": 0.575,
+      "macro_f1": 0.6201923076923076,
+      "false_positive": 15
+    },
+    "holdout": {
+      "correct": 36,
+      "accuracy": 0.5538461538461539,
+      "macro_f1": 0.6458333333333334,
+      "false_positive": 23
+    }
+  }
+}

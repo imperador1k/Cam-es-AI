@@ -14,3 +14,11 @@ Cada linha representa um exemplo sintético. Os campos são `split` (divisão), 
 As primeiras três divisões estão em [commands.csv](commands.csv). As sondagens estão em [probes.csv](probes.csv). O carregamento verifica etiquetas, cobertura das classes e repetições após normalização. Um número isolado é substituído por «numero» para classificar a intenção. O simulador preserva o valor original.
 
 Os exemplos partilham vocabulário e construções. Não há separação garantida por família linguística nem amostras humanas independentes. As etiquetas medem intenção e não disponibilidade de aplicações ou autorização. Para o próximo conjunto, registar família, proveniência, entidades, contexto e decisão esperada antes de separar as divisões.
+
+## Alpha 2 · Contrastes e separação por família
+
+[contrast.csv](contrast.csv) acrescenta 190 frases sintéticas com um quarto campo, `family`. As 85 frases de treino incluem 35 pedidos e 50 negativos. A calibração recebe 20 pedidos e 20 negativos. A avaliação reservada recebe 35 pedidos e 30 negativos. No total, há 1 330 exemplos de treino e 310 de avaliação, incluindo as divisões anteriores.
+
+O carregador recusa textos repetidos após normalização em qualquer ficheiro e impede que uma família declarada no novo CSV apareça em duas divisões. As famílias do material histórico não foram anotadas retroativamente. A separação por família aplica-se apenas ao novo ficheiro.
+
+O conjunto reservado inclui convites, elipses, perguntas sobre o sistema, citações, proibições e pedidos de aconselhamento. As etiquetas seguem uma interpretação assumida e algumas frases são ambíguas. Depois da publicação, estes exemplos passam a integrar o histórico de regressão. Uma nova decisão de produto requer dados inéditos.
