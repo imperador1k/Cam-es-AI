@@ -42,10 +42,10 @@ O último comando reabre os pesos ajustados e mostra a previsão bruta, pontuaç
 
 1. Importar [CAMOES_KAGGLE.ipynb](../notebooks/CAMOES_KAGGLE.ipynb) num notebook Python.
 2. Escolher CPU ou uma T4, ativar Internet e executar **Run All**. Os dados e o código seguem no notebook.
-3. Confirmar a verificação de 350 previsões e descarregar `/kaggle/working/CAMOES_08a4_resultados.zip`.
+3. Confirmar a verificação de 350 previsões e descarregar `/kaggle/working/CAMOES_08a9_resultados.zip`.
 4. Se a transferência for interrompida, remover apenas o ficheiro de cache identificado pelo erro de integridade e repetir a célula de treino. Cada etapa reinicia integralmente se for interrompida. Reservar cerca de 600 MiB para a cache de modelos e espaço adicional para as dependências.
 
-Em CPU corre a experiência de dois blocos. Quando CUDA está disponível, a terceira etapa executa sequencialmente 1, 2 e 4 blocos na mesma GPU, com diretórios separados. Descarregar os três ficheiros `CAMOES_08a4_depth_N.zip` para comparar profundidades. O ficheiro `CAMOES_08a4_resultados.zip` replica a configuração de dois blocos. A métrica de memória CUDA corresponde às alocações PyTorch e exclui memória do sistema e do controlador.
+Em CPU corre a experiência de dois blocos. Quando CUDA está disponível, a terceira etapa executa sequencialmente 1, 2 e 4 blocos na mesma GPU, com diretórios separados. Descarregar os três ficheiros `CAMOES_08a9_depth_N.zip` para comparar profundidades. O ficheiro `CAMOES_08a9_resultados.zip` replica a configuração de dois blocos. A métrica de memória CUDA corresponde às alocações PyTorch e exclui memória do sistema e do controlador.
 
 O treino das referências também gera `speech.json` e `speech.csv` para o ensaio de quatro classes. Nenhum comando do laboratório lê a base SQLite de aprendizagem pessoal.
 
@@ -62,3 +62,17 @@ O treino usa regressão logística com pesos de classe equilibrados e C igual a 
 ### Alpha 8
 
 O classificador de enunciados acrescenta ao TF-IDF de caracteres um segundo vetor com palavras e pares das duas primeiras palavras. O ficheiro `speech.json` separa as métricas de `test` e `unseen` dentro de cada método. A coluna `consensus` de `speech.csv` mostra se todos os métodos executados previram uma ordem. Confirma `consensus.methods` antes de comparar experiências. Sem `--encoder`, apenas os dois métodos TF-IDF participam. A verificação de 350 previsões em `verify.py` corresponde à tarefa histórica de 36 etiquetas.
+
+## Alpha 9 · Classificação neuronal de enunciados
+
+Com as dependências de treino e de ajuste instaladas, executa na raiz do projeto os comandos seguintes. A primeira execução precisa da cache do MiniLM indicada em `encoder.py` ou de acesso à Internet para obter os ficheiros verificados.
+
+```bash
+python training/neural.py --depth 2
+python training/pilot.py
+python training/neural.py --text "Não abras o Spotify"
+```
+
+O primeiro comando grava pesos parciais e métricas em `artifacts/neural`. O segundo recarrega os pesos em CPU, exige a reprodução das 96 previsões e junta o ensaio posterior de 32 frases ao ZIP. Se houver divergência, verifica a versão das bibliotecas e o dispositivo antes de interpretar os resultados. O terceiro comando mostra a classe e pontuações softmax sem executar a frase.
+
+No Kaggle guarda também `CAMOES_08a9_enunciados.zip`. Este arquivo contém os dois blocos ajustados, a camada final, as previsões, os resultados e o manifesto. Para reutilizá-lo, extrai-o para uma pasta dedicada e passa essa pasta em `--out` ao comando com `--text`. É necessário o modelo base da revisão indicada no código. As quatro classes são `command`, `question`, `conversation` e `negation`. A pontuação não representa uma autorização ou uma probabilidade calibrada de acerto.

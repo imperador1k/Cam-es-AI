@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.8.0a9
+
+- Ajuste neuronal para quatro tipos de enunciado com verificação independente dos pesos em CPU.
+- Ensaio posterior com 32 exemplos de sala e exportação no notebook Kaggle.
+- Esclarecimento de pedidos de volume aproximado.
+- Botões manuais de som e reprodução associados à geração de controlo do ADEGA.
+
 ## 0.8.0a8
 
 - Respostas curtas com contexto de jogos e volume durante um turno.

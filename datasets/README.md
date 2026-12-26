@@ -40,3 +40,7 @@ Há 168 exemplos de treino em sete famílias e 48 de teste em duas famílias res
 [room.csv](room.csv) contém 74 casos sintéticos de regressão com campos separados por ponto e vírgula. Cada linha começa numa sessão nova. Quando existe, o campo `context` é o pedido anterior. O campo `action` identifica uma operação ou um estado da sessão e `argument` especifica o valor esperado. As 44 situações de pedido e 30 situações de recusa servem para testar regras. Não entram no treino.
 
 Acrescentámos 24 grupos de quatro frases a `speech.csv` para treino e 12 para a divisão `unseen`. O laboratório usa 264 frases de treino, 48 de regressão histórica e 48 de novos temas. As famílias ficam separadas entre divisões deste CSV. A comparação de duplicados ignora acentos e pontuação. Nenhum exemplo provém de gravações ou correções pessoais.
+
+## Alpha 9 · Ensaio posterior
+
+[pilot.csv](pilot.csv) contém oito grupos sintéticos de sala com quatro enunciados cada. Foi criado após o ajuste neuronal da Alpha 9. O carregador verifica repetições face a todas as divisões de speech.csv após normalização. As frases usam temas próximos do treino. A etiqueta descreve o tipo de enunciado. Por exemplo, «Põe o volume nos vinte e tal» é uma ordem incompleta que exige esclarecimento. O ensaio não mede a precisão da transcrição nem a capacidade de executar a ordem.

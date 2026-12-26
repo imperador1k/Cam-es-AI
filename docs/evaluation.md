@@ -203,3 +203,23 @@ Treinámos com 264 exemplos de quatro classes. No conjunto histórico de cinema 
 Numa comparação exploratória posterior, exigir unanimidade dos três classificadores identificou apenas 5 das 12 ordens e ainda classificou uma frase comum como ordem. Houve 42 abstenções em 48 exemplos. O consenso não é usado para tomar decisões no painel. Os temas publicados passam a ser material de regressão.
 
 [Previsões por frase](results/alpha8/speech.csv) · [Matrizes de confusão e métodos](results/alpha8/speech.json)
+
+## Alpha 9 · Treino neuronal
+
+Com PyTorch 2.8.0 em CPU, ajustámos os dois últimos blocos do MiniLM e uma camada de quatro saídas durante oito épocas. O conjunto de treino contém 264 frases sintéticas. O modelo tem 3 550 468 parâmetros ajustáveis. Os blocos iniciais permanecem congelados. O ensaio identifica a função de cada frase escrita. Não transcreve áudio nem extrai argumentos.
+
+| Conjunto | Classe certa | Ordens reconhecidas | Outras frases classificadas como ordens |
+|---|---:|---:|---:|
+| Cinema e rede | 40/48 | 10/12 | 2/36 |
+| Meteorologia e cozinha | 41/48 | 9/12 | 2/36 |
+| Ensaio posterior de sala | 26/32 | 7/8 | 0/24 |
+
+Nos primeiros dois conjuntos, o modelo acertou nas 24 negações. Classificou «Como se emparelha um telefone» e «Apetece-me arroz de forno» como ordens. A referência TF-IDF com as primeiras palavras da Alpha 8 acertou em 82/96 e o modelo neuronal em 81/96. Ambos produziram quatro falsos pedidos. O classificador neuronal permanece no laboratório.
+
+As 32 frases do [ensaio posterior](../datasets/pilot.csv) foram escritas depois de gravar os pesos. As oito negações foram reconhecidas. A frase «Põe lá a televisão a dar a rádio» foi confundida com uma pergunta. O ensaio é pequeno e sintético. Depois de o consultar, acrescentámos à gramática uma pergunta sobre valores de volume imprecisos. Os pesos ficaram inalterados.
+
+O detetor binário anterior também foi treinado em CPU durante quatro épocas com 1 406 exemplos. Com o limiar de 0,96 escolhido na calibração, a cadeia com TF-IDF identificou corretamente 10 dos 35 pedidos em `holdout` e aceitou quatro dos 30 negativos. Em `challenge`, acertou três dos 20 pedidos e recusou todos os negativos. Estes resultados não justificam ligar esta cadeia ao comando do computador.
+
+A verificação recarregou os pesos de quatro classes e reproduziu as 96 previsões na CPU. A verificação separada da referência histórica reproduziu 350 previsões. Não houve execução no Kaggle, na T4 ou no Acer.
+
+[Classificação](results/alpha9/neural.json) · [Previsões](results/alpha9/neural.csv) · [Ensaio de sala](results/alpha9/pilot.csv) · [Detetor binário](results/alpha9/detector.json)

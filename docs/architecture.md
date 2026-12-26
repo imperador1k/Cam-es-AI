@@ -73,9 +73,11 @@ O painel autónomo não recebe credenciais. Um anfitrião Python que já disponh
 from camoes.adega import Remote
 from camoes.tv import Panel
 
-panel = Panel(root, args, remote=Remote(engine, current_session))
+panel = Panel(root, args, remote=Remote.bind(engine, token))
 ```
 
-O anfitrião fornece `current_session()`, que devolve o par token e geração atual em cada pressão. Só o menu manual **ADEGA** expõe os cinco botões fixos de volume relativo, reprodução e mudança de faixa. O motor valida o controlo e o perfil. Nunca há repetição automática após um erro. A confirmação de envio não comprova o efeito no dispositivo.
+O anfitrião mantém o token em memória e já tem de possuir o controlo. A ligação verifica o perfil OWNER ou ADMIN e fixa a geração atual. Antes de cada pressão volta a consultar o controlo. Se a sessão mudar, o painel precisa de uma nova ligação. O próprio motor confirma a autorização ao processar a ação. A ligação não adquire nem renova o controlo.
 
-Verificámos os cinco pedidos com o RemoteEngine da revisão indicada acima, adaptador de simulação e controlo de sessão sintético. O motor aceitou ADMIN e recusou GUEST. A instalação desta ligação no anfitrião e o teste de uma sessão real continuam pendentes. Não alterámos o servidor nem a aplicação Android.
+O menu **ADEGA** mostra todos os botões manuais. Depois de uma simulação de volume relativo ou mudança de faixa com um único passo, o painel apresenta apenas os botões da categoria. As opções de volume são sempre três pontos para cima ou para baixo, mesmo que o pedido tenha outro valor. O utilizador escolhe explicitamente o botão. O painel não interpreta «sim» como autorização. Ao fim de 15 segundos as opções expiram. Não há repetição automática após um erro.
+
+O teste com os dois projetos em cópias locais autenticou uma conta de teste e passou pelo motor, pelo socket Unix e pelo adaptador Linux. A janela e os efeitos de pactl e xdotool foram simulados. A transferência do controlo invalida a ligação anterior. O painel autónomo e o modo partilhado do Android continuam sem token. A integração da ligação pessoal no anfitrião, a compilação Android e o teste no Acer permanecem pendentes.

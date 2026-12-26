@@ -6,7 +6,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_8-c48227)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_9-c48227)
 ![Modo](https://img.shields.io/badge/modo-simulação-6553a3)
 
 [Sala e voz](docs/sala.md) · [Começar](#começar) · [Ensinar](docs/learning.md) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
@@ -19,7 +19,17 @@ O CAMÕES divide o pedido em duas operações, identifica a aplicação e valida
 
 O projeto nasceu para o [ADEGA OS](https://github.com/imperador1k/ADEGA-OS), um centro multimédia sobre Arch Linux. O equipamento de destino tem um Intel Core i3-6006U e 4 GB de RAM. A interpretação por regras funciona offline com a biblioteca padrão de Python. O laboratório de aprendizagem automática instala-se em separado.
 
-## Alpha 8 · Pedidos em português corrente
+## Alpha 9 · Confirmar o que importa
+
+**«Põe o volume nos vinte e tal.»** O CAMÕES pede a percentagem exata. Podes responder «vinte e sete» ou escolher uma das sugestões.
+
+No painel pessoal ligado a uma sessão autorizada do ADEGA, os pedidos de som e reprodução podem mostrar botões manuais durante 15 segundos. O painel autónomo continua em simulação. [Condições de integração](docs/architecture.md#botões-manuais-do-adega).
+
+![Botões manuais de volume no painel com uma sessão de teste](docs/controlos.png)
+
+O novo classificador neuronal obteve 26/32 no ensaio posterior com texto sintético. Identificou sete das oito ordens. O modelo permanece experimental. [Resultados e limitações](docs/evaluation.md#alpha-9--treino-neuronal) · [Notebook Kaggle](notebooks/CAMOES_KAGGLE.ipynb)
+
+## Pedidos em português corrente
 
 | Tu | O CAMÕES simula |
 |---|---|
