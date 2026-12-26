@@ -34,3 +34,32 @@ class LanguageTests(unittest.TestCase):
             "quero o volume a menos cinco",
         ]:
             self.assertEqual(Session().request(phrase), {"status": "rejected"})
+
+    def test_courtesy(self):
+        for phrase in [
+            "Ó Camões, por gentileza abre a Steam",
+            "Se não te importas, abre a Steam",
+            "Quando puderes inicia a Steam",
+            "Bora lá abrir a Steam",
+        ]:
+            self.assertEqual(
+                Session().request(phrase)["steps"],
+                [{"action": "app.launch", "args": {"id": "steam"}}],
+            )
+        for phrase in [
+            "Se não te importas não abras a Steam",
+            "Se abrires a Steam",
+            "Quando puderes não faças pausa",
+            "O João pediu para abrir a Steam",
+            "Amanhã abro a Steam",
+            "Camões, quem abriu a Steam?",
+        ]:
+            self.assertEqual(Session().request(phrase), {"status": "rejected"})
+
+    def test_short_volume(self):
+        for phrase, expected in [
+            ("Mais um ponto no som", {"delta": 1}),
+            ("Menos quatro pontos de volume", {"delta": -4}),
+            ("Volume nos vinte e sete", {"percent": 27}),
+        ]:
+            self.assertEqual(Session().request(phrase)["steps"][0]["args"], expected)

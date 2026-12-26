@@ -59,7 +59,13 @@ def normalize(text: str) -> str:
     # Preservar sinais e separadores numéricos mesmo nos planos compostos.
     folded = unicodedata.normalize("NFD", text.casefold())
     clean = " ".join("".join(c for c in folded if not unicodedata.combining(c)).split())
-    clean = re.sub(r"^(?:(?:o |ola |ei )?camoes|se faz favor|por favor),? ", "", clean)
+    clean = re.sub(r"^(?:o |ola |ei )?camoes,? ", "", clean)
+    # Só remover fórmulas completas. Um «se» condicional continua a bloquear o plano.
+    clean = re.sub(
+        r"^(?:se faz favor|por favor|por gentileza|se (?:for possivel|puder ser|nao (?:te importas|for incomodo))|quando (?:puderes|tiveres um instante|der)),? ",
+        "",
+        clean,
+    )
     return re.sub(r"(?:,? por favor)?[.!?]?$", "", clean).strip()
 
 
@@ -119,7 +125,28 @@ def parse(text: str) -> Intent | None:
         "abre ",
         text,
     )
-    text = re.sub(r"^arranca (?:ai )?com ", "abre ", text)
+    text = re.sub(
+        r"^(?:arranca (?:ai )?com|entra (?:na|no)|vamos (?:ao|a)|(?:bora|vamos)(?: la)? (?:abrir|iniciar|correr|arrancar com)) ",
+        "abre ",
+        text,
+    )
+    if m := re.fullmatch(
+        r"(?:poe|mete|liga|quero ouvir|apetece-me ouvir musica (?:no|na)) (?:a |o )?(.+?)(?: a tocar| a dar)?",
+        text,
+    ):
+        app = ALIASES.get(m[1])
+        if app in ("spotify", "youtube", "radio"):
+            return Intent("open_app", {"application": app})
+    if m := re.fullmatch(
+        r"(mais|menos) (.+?) pontos? (?:de |no )?(?:som|volume|audio)", text
+    ):
+        amount = number(m[2])
+        if amount is not None:
+            return Intent(
+                "change_volume", {"points": amount if m[1] == "mais" else -amount}
+            )
+    if re.fullmatch(r"(?:som|volume|audio) (?:a|nos|em) .+", text):
+        text = "mete " + text
     text = re.sub(r" para mim$", "", text)
     text = re.sub(
         r"^(?:importas-te de|da para|sera que podes|podias|consegues|podes) (abrir|iniciar|aumentar|baixar|reduzir|subir|silenciar|retomar|pausar)\b",
