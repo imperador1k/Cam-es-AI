@@ -1,0 +1,42 @@
+diff --git a/app/src/main/java/pt/adega/mobile/ui/Remote.kt b/app/src/main/java/pt/adega/mobile/ui/Remote.kt
+index cd33ca6..7ffcfe9 100644
+--- a/app/src/main/java/pt/adega/mobile/ui/Remote.kt
++++ b/app/src/main/java/pt/adega/mobile/ui/Remote.kt
+@@ -92,4 +92,16 @@ internal fun RemoteScreen(state: MobileState, model: AdegaViewModel) {
+                     AudioKeys(state.canSend, true, true) { name, args -> model.action(name, args) }
+                 }
++                if (state.identity?.role in listOf("OWNER", "ADMIN")) {
++                    TextButton(
++                        onClick = {
++                            model.action("app.launch", JSONObject().put("id", "camoes"))
++                        },
++                        enabled = state.canSend,
++                        modifier = Modifier.fillMaxWidth(),
++                    ) {
++                        Text("Abrir CAMÕES na TV")
++                    }
++                    Notice("No painel, usa as setas e OK. Voltar abre a lista inicial.")
++                }
+                 Kicker("Navegação")
+                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+diff --git a/backend/core_v2/linux_adapter.py b/backend/core_v2/linux_adapter.py
+index 6136b9f..2e9bac7 100644
+--- a/backend/core_v2/linux_adapter.py
++++ b/backend/core_v2/linux_adapter.py
+@@ -12,4 +12,5 @@ from .remote import validate_action
+ 
+ APPS = {
++    'camoes': (str(Path.home() / '.local/bin/camoes-sala'), '--shared'),
+     'spotify': ('flatpak', 'run', 'com.spotify.Client'),
+     'kodi': ('kodi',), 'steam': ('steam', '-bigpicture'),
+diff --git a/backend/core_v2/remote.py b/backend/core_v2/remote.py
+index 443c507..e6dbfea 100644
+--- a/backend/core_v2/remote.py
++++ b/backend/core_v2/remote.py
+@@ -2,5 +2,5 @@
+ from .identity import ApiError
+ 
+-APPLICATIONS = frozenset({'spotify','youtube','kodi','steam','lutris','retroarch','rtp','radio'})
++APPLICATIONS = frozenset({'spotify','youtube','kodi','steam','lutris','retroarch','rtp','radio','camoes'})
+ KEYS = frozenset({'Up','Down','Left','Right','Return','Escape','BackSpace','Tab','space'})
+ 

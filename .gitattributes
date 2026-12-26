@@ -3,3 +3,6 @@
 *.csv text eol=lf whitespace=cr-at-eol
 *.md text eol=lf
 *.ipynb text eol=lf
+
+# Unified diffs preserve blank context lines with a space prefix.
+integrations/*.patch text eol=lf -whitespace

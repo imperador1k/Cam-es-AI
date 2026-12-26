@@ -1,0 +1,37 @@
+diff --git a/backend/core_v2/linux_adapter.py b/backend/core_v2/linux_adapter.py
+index 6136b9f..2e9bac7 100644
+--- a/backend/core_v2/linux_adapter.py
++++ b/backend/core_v2/linux_adapter.py
+@@ -12,4 +12,5 @@ from .remote import validate_action
+ 
+ APPS = {
++    'camoes': (str(Path.home() / '.local/bin/camoes-sala'), '--shared'),
+     'spotify': ('flatpak', 'run', 'com.spotify.Client'),
+     'kodi': ('kodi',), 'steam': ('steam', '-bigpicture'),
+diff --git a/backend/core_v2/remote.py b/backend/core_v2/remote.py
+index b93f2fb..eb7da44 100644
+--- a/backend/core_v2/remote.py
++++ b/backend/core_v2/remote.py
+@@ -2,5 +2,5 @@
+ from .identity import ApiError
+ 
+-APPLICATIONS = frozenset({'spotify','youtube','kodi','steam','lutris','retroarch','rtp','radio'})
++APPLICATIONS = frozenset({'spotify','youtube','kodi','steam','lutris','retroarch','rtp','radio','camoes'})
+ KEYS = frozenset({'Up','Down','Left','Right','Return','Escape','BackSpace','Tab','space'})
+ 
+diff --git a/launcher.py b/launcher.py
+index b3f129b..7abb72c 100644
+--- a/launcher.py
++++ b/launcher.py
+@@ -20,4 +20,5 @@ RESTRICTED_FIREFOX = '/opt/adega-kiosk-pilot/firefox-restricted/firefox'
+ # Each application has a title, subtitle, icon, colour palette and argv list.
+ APPS = {
++    'camoes': ('CAMÕES', 'Comandos da sala', 'radio', '#164f34', '#112c25', '#54ee96', [str(Path.home() / '.local/bin/camoes-sala'), '--shared']),
+     'kodi': ('Kodi', 'Media centre', 'film', '#153c59', '#102333', '#8adfff', ['kodi']),
+     'spotify': ('Spotify', 'Music & playlists', 'spotify', '#164f34', '#112c25', '#54ee96', ['flatpak', 'run', 'com.spotify.Client']),
+@@ -38,4 +39,5 @@ PAGES = {
+     'Television': ('THE BIG SCREEN', 'Tonight is yours.', 'Live television, videos and your own media.', 'Watch something', ['rtp','sic','tvi','youtube','kodi','vlc']),
+     'Music': ('FIND YOUR SOUND', 'Set the mood.', 'Your favourite playlists, radio and local music.', 'Listen now', ['spotify','radio','antena','kodi_music']),
++    'Assistente': ('CAMÕES', 'Comandos da sala', 'Usa as setas e OK.', 'Assistente', ['camoes']),
+     'Gaming': ('GAME ON', 'Good times start here.', 'PC classics, Steam and retro gaming.', 'Choose your platform', ['steam','lutris','retroarch']),
+ }
