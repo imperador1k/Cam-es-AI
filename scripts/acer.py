@@ -12,6 +12,7 @@ def query(*args):
     try:
         proc = subprocess.run(
             args,
+            check=False,
             stdin=subprocess.DEVNULL,
             capture_output=True,
             timeout=4,
