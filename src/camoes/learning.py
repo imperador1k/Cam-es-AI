@@ -250,6 +250,7 @@ class Feedback:
             "new": new,
             "tests": len(tests),
             "size": len(candidate.examples),
+            "changed": current.examples != candidate.examples,
             "allowed": new[0] >= old[0] and new[1] <= old[1],
             "ids": [(r.id, r.state, r.active) for r in rows],
         }
@@ -260,7 +261,10 @@ class Feedback:
             db.execute("BEGIN IMMEDIATE")
             if not report["allowed"] or self.compare() != report:
                 raise ValueError("Regressão ou revisão alterada. Repete a comparação.")
-            db.execute("UPDATE samples SET previous=active,active=(state='approved')")
+            if report["changed"]:
+                db.execute(
+                    "UPDATE samples SET previous=active,active=(state='approved')"
+                )
 
     def clear(self):
         if self.path.exists():

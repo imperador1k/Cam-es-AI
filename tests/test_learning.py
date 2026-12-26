@@ -191,3 +191,28 @@ class LearningTests(unittest.TestCase):
             main()
         self.assertIn("Queres dizer «abre o spotify»?", out.getvalue())
         self.assertIn("Simulação — abrir Spotify.", out.getvalue())
+
+    def test_identical_retraining_keeps_previous_model(self):
+        self.add()
+        self.activate()
+        self.add("hora das partidas", "abre a steam")
+        self.activate()
+        self.assertFalse(self.store.compare()["changed"])
+        self.activate()
+        self.store.rollback()
+        self.assertEqual(self.store.suggest(PHRASE), COMMAND)
+        self.assertEqual(self.store.suggest("hora das partidas"), NEGATIVE)
+
+    def test_approval_is_not_consent_to_execute(self):
+        self.add()
+        self.activate()
+        self.ask(PHRASE)
+        self.assertEqual(self.ask("sim e abre o terminal"), {"status": "rejected"})
+        self.assertEqual(self.ask("sim"), {"status": "rejected"})
+
+    def test_new_examples_do_not_override_older_ones_without_activation(self):
+        self.add()
+        self.activate()
+        self.add("hora das partidas", "abre a steam")
+        self.assertEqual(self.store.suggest("hora das partidas"), NEGATIVE)
+        self.assertEqual(self.store.suggest(PHRASE), COMMAND)

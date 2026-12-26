@@ -73,7 +73,9 @@ def manage(store, command, last):
             )
         else:
             print("Sem exemplos de avaliação. A qualidade não foi medida.")
-        if not result["allowed"]:
+        if not result["changed"]:
+            print("Os exemplos aprovados já estão ativos.")
+        elif not result["allowed"]:
             print("Foi detetada uma regressão. A versão atual foi mantida.")
         elif yes("Ativar o candidato apenas para sugestões?"):
             store.activate(result)
