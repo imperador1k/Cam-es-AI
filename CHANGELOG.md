@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.8.0a7
+
+- Instalação por utilizador, modelo Base Q5_1 verificado e descodificação rápida opcional.
+- Ensaio guiado com cinco pedidos e medição de tempo no painel.
+- Modo partilhado sem acesso à memória pessoal ou ao microfone.
+- Patches para Android, serviço e lançador com ensaio local do protocolo.
+
 ## 0.8.0a6
 
 - Chamada opcional «Ó Camões» com Vosk, pausa no painel e vocabulário opcional para o Whisper.

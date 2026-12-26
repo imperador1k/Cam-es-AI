@@ -158,3 +158,19 @@ Repetimos as cinco frases sintéticas da Alpha 5 com `PYTHONPATH=src python benc
 Para a chamada, usa `OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python benchmarks/wake.py "$HOME/.local/share/camoes/models/vosk-model-small-pt-0.3"`. O Vosk 0.3.45 com gramática limitada ativou em «Ó Camões» isolado. Não ativou em «Camões» sozinho, em duas frases com nome e pedido juntos, nem nas seis frases de controlo. A mediana de 104 ms mede a decisão após o áudio, excluindo gravação e carregamento inicial. Pico de 132,2 MiB no processo Python. Não somar estas medições para estimar a memória da TV.
 
 No ensaio integrado em ecrã virtual, substituímos a entrada física por duas amostras eSpeak NG. O painel passou da chamada para a captura e mostrou a lista após o pedido. Falta medir falsas ativações durante programas de televisão, vários falantes e o efeito da tampa fechada no Acer.
+
+## Voz na Alpha 7
+
+Repetimos as cinco frases sintéticas com o [Base Q5_1](https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin) e whisper.cpp v1.8.2. A opção `--fast` usa um candidato e desliga as novas tentativas com outras temperaturas.
+
+```bash
+PYTHONPATH=src python benchmarks/voice.py "$HOME/.local/share/camoes/models/ggml-base-q5_1.bin" --context --fast
+```
+
+| Configuração | Acertos | Mediana | Pico de processo filho |
+|---|---:|---:|---:|
+| Base com contexto, ensaio anterior | 3/5 | 7,39 s | 293,6 MiB |
+| Base Q5_1 com contexto e modo rápido | 3/5 | 5,53 s | 163,0 MiB |
+| Base Q5_1 com janela de áudio reduzida, descartada | 1/5 | 3,84 s | 134,0 MiB |
+
+A descodificação rápida reconheceu os três pedidos de ajuda. Voltou a falhar «Baixa o volume» e «Abre o Spotify». A mediana do painel com entrada WAV simulada foi de 7,5 s, com os mesmos 3/5 acertos. A carga do computador variou entre ensaios. Não é uma medição no Acer nem uma estimativa de precisão com falantes reais.

@@ -9,3 +9,5 @@ O laboratório grava previsões e textos dos conjuntos de avaliação. A experi�
 Uma previsão, uma palavra de ativação ou uma confirmação textual nunca concedem acesso ao sistema. Não ligar a saída do simulador diretamente a uma shell nem ao adaptador Linux. A autorização deve continuar sob controlo da infraestrutura ADEGA.
 
 A opção `--wake` ativa o microfone repetidamente para deteção local até ser pausada ou fechada. Uma falsa ativação pode enviar a frase seguinte ao Whisper local. O áudio da captura permanece em memória. A deteção não identifica o falante. Só um anfitrião que forneça explicitamente o motor e a sessão do ADEGA pode disponibilizar os [controlos manuais](docs/architecture.md#botões-manuais-do-adega). Nunca partilhes o token em argumentos ou registos.
+
+Ao abrir pelo lançador partilhado, usa `--shared` para excluir a memória pessoal e a captura de voz. O modo partilhado restringe a interface da aplicação. O isolamento da conta e o controlo de outros processos e janelas continuam sob responsabilidade do sistema operativo. O instalador só substitui o executável identificado como CAMÕES e valida o modelo Q5_1 por SHA-256.

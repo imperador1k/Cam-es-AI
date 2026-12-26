@@ -4,6 +4,8 @@
 
 | Objetivo | Leitura |
 |---|---|
+| Instalar no Acer | [Instalação e ensaio](sala.md#instalar-e-testar-no-acer) |
+| Ligar Android e ADEGA OS | [Patches e teste local](../integrations/README.md) |
 | Usar a TV, o comando e a voz | [Sala](sala.md) |
 | Ensinar expressões pessoais | [Aprendizagem local](learning.md) |
 | Seguir um pedido até à resposta | [Arquitetura e contratos](architecture.md) |
@@ -12,7 +14,7 @@
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a6
+## Estado da versão 0.8.0a7
 
 | Área | Estado | Próxima verificação |
 |---|---|---|
@@ -20,7 +22,7 @@
 | Interpretação textual e contexto | Testados em simulação | Pedidos espontâneos de vários falantes |
 | TF-IDF, MiniLM e detetor afinado | Executados em CPU | Reduzir as rejeições de pedidos válidos |
 | Notebook | Células Python executadas localmente | Run All no Kaggle |
-| Integração ADEGA | Cinco botões testados com motor em simulação | Testes de contrato com sessão autorizada |
+| Integração ADEGA | Sessão temporária e socket Unix testados | Compilar Android e testar o lançador no Acer |
 | Voz e desempenho no Acer | Por medir | Botão de voz, ruído ambiente, RAM e latências com jogos |
 
 ## Ordem de desenvolvimento

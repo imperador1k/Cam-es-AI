@@ -69,3 +69,26 @@ OPENBLAS_NUM_THREADS=1 camoes --tv --wake "$PWD/vosk-model-small-pt-0.3" --conte
 4. Usa **Pausar escuta** para interromper a deteção ou **Sair** para fechar. Sem `--wake`, só o botão Falar ou Tab inicia uma gravação.
 
 O Vosk analisa localmente janelas de até sete segundos. Há intervalos durante o processamento em que o pedido pode passar despercebido. O Whisper só transcreve o pedido depois da deteção ou do botão. A opção `--context` fornece vocabulário de multimédia ao modelo. Pode favorecer palavras erradas. Omite-a para comparar. Se o teste com voz real falhar, usa o botão ou o comando. [Medições da Alpha 6](evaluation.md#voz-na-alpha-6).
+
+## Instalar e testar no Acer
+
+Na conta da sessão gráfica e na raiz do projeto, usa Python 3.10+ com Tk. O instalador cria um executável autónomo para o painel em `~/.local/bin/camoes-sala`. O modo básico funciona sem rede. Para voz, instala os [pré-requisitos](#falar-e-ouvir) e disponibiliza `whisper-cli` no PATH. O instalador não instala pacotes do sistema.
+
+```bash
+python3 scripts/install.py --voice
+~/.local/bin/camoes-sala --diagnose
+~/.local/bin/camoes-sala
+```
+
+A opção `--voice` transfere o Base Q5_1 multilingue e verifica o SHA-256. Para usar uma cópia local deste mesmo modelo, substitui a opção por `--source /caminho/ggml-base-q5_1.bin`. O atalho seleciona automaticamente este modelo com `--fast --context` se não houver `CAMOES_MODEL` ou `--model`. Para voz sem botão, o Python do atalho precisa de Vosk e do [modelo de chamada](#chamar-sem-botão).
+
+**Ensaio recomendado**. Seleciona **Testar voz** e carrega em **Falar** para cada frase apresentada. O painel compara o significado dos pedidos, mede o tempo desde o botão até à resposta e mostra o resultado final. Uma transcrição que apenas abriu sugestões por erro não conta como acerto. O teste não altera o modelo nem guarda gravações. Uma falha de captura interrompe o ensaio. Repete com a tampa aberta e fechada e com o som da televisão ligado.
+
+Para atualizar, volta a executar o instalador. Para remover o executável, usa `python3 scripts/install.py --remove`. Os modelos e a base pessoal ficam preservados. O instalador não altera a suspensão, não arranca serviços e não instala os [patches do ADEGA](../integrations/README.md).
+
+### Antes de usar diariamente
+
+- Confirmar que a sessão continua acordada, com saída HDMI e entrada de microfone utilizáveis, ao fechar a tampa.
+- Medir os pedidos reais e as ativações acidentais durante a reprodução na TV. Verificar RAM e latência em simultâneo com jogos.
+- Validar a compilação Android, a abertura pelo comando autorizado e o regresso ao lançador no Acer.
+- Manter pedidos interpretados em simulação até haver confirmação explícita, autorização atual e verificação do efeito no ADEGA.
