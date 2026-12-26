@@ -1,5 +1,8 @@
 """Recolha voluntária. Os comandos administrativos não confirmam planos."""
 
+import json
+from collections import Counter
+
 from .learning import NEGATIVE, eligible, target
 
 HELP = """/corrigir  rever a última frase
@@ -9,7 +12,8 @@ HELP = """/corrigir  rever a última frase
 /treinar   comparar o candidato com a versão ativa e decidir se o ativas
 /repor     trocar a versão ativa com a anterior
 /apagar    remover um exemplo de todas as versões
-/limpar    remover todas as correções e versões pessoais
+/exportar  mostrar contagens por intenção aprovada em JSON
+/limpar    remover correções, versões e preferência
 /ajuda     mostrar este guia"""
 
 
@@ -89,9 +93,19 @@ def manage(store, command, last):
         ):
             store.decide(int(raw), "delete")
             print("Exemplo removido.")
+    elif command == "/exportar":
+        if yes("Mostrar contagens das intenções aprovadas, sem frases nem argumentos?"):
+            counts = Counter()
+            for row in store.rows():
+                if row.state == "approved":
+                    intent = target(row.correction)
+                    counts[intent.name if intent else NEGATIVE] += 1
+            print(json.dumps(dict(counts), sort_keys=True))
     elif command == "/limpar":
         if (
-            input("Escreve APAGAR para remover todos os exemplos e versões pessoais › ")
+            input(
+                "Escreve APAGAR para remover todos os exemplos, versões e preferência › "
+            )
             == "APAGAR"
         ):
             store.clear()

@@ -8,7 +8,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from .dialogue import CANCEL, prompt
+from .dialogue import CANCEL, MUSIC, prompt
 from .intent import Intent, plan
 from .language import NUMBERS, normalize, parse
 
@@ -145,7 +145,29 @@ class Feedback:
             id INTEGER PRIMARY KEY AUTOINCREMENT, phrase TEXT NOT NULL, correction TEXT NOT NULL,
             key TEXT UNIQUE NOT NULL, state TEXT DEFAULT 'pending', active INTEGER DEFAULT 0,
             previous INTEGER DEFAULT 0, created TEXT DEFAULT CURRENT_TIMESTAMP)""")
+        self.db.execute(
+            "CREATE TABLE IF NOT EXISTS favourite (id INTEGER PRIMARY KEY CHECK(id=1),app TEXT, level INTEGER)"
+        )
         return self.db
+
+    def set_favourite(self, app, level):
+        if app not in MUSIC or type(level) is not int or not 0 <= level <= 100:
+            raise ValueError("Preferência inválida.")
+        db = self.connect()
+        with db:
+            db.execute("INSERT OR REPLACE INTO favourite VALUES(1,?,?)", (app, level))
+
+    def favourite(self):
+        if not self.path.exists():
+            return None
+        row = (
+            self.connect()
+            .execute("SELECT app,level FROM favourite WHERE id=1")
+            .fetchone()
+        )
+        if row and row[0] in MUSIC and type(row[1]) is int and 0 <= row[1] <= 100:
+            return row
+        return None
 
     def close(self):
         if self.db is not None:
@@ -271,6 +293,7 @@ class Feedback:
             db = self.connect()
             with db:
                 db.execute("DELETE FROM samples")
+                db.execute("DELETE FROM favourite")
             self.close()
 
     def rollback(self):

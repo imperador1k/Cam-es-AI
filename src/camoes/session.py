@@ -27,6 +27,10 @@ class Session:
         self.expires = 0.0
         self._pending: Pending | None = None
 
+    @property
+    def question_kind(self):
+        return self._pending.kind if self._pending else None
+
     def _ask(self, pending: Pending, now: float) -> dict:
         self._pending = pending
         self.expires = now + self.ttl
