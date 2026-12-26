@@ -1,0 +1,102 @@
+"""Gramática conservadora para ações completas e números entre zero e cem."""
+
+import re
+import unicodedata
+
+from .catalog import ALIASES, Action
+
+UNITS = ["zero", "um", "dois", "tres", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezasseis", "dezassete", "dezoito", "dezanove"]
+NUMBERS = {word: i for i, word in enumerate(UNITS)}
+NUMBERS.update(uma=1, duas=2, cem=100, quatorze=14)
+for i, ten in enumerate(
+    ["vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"], 2
+):
+    NUMBERS[ten] = i * 10
+    for j in range(1, 10):
+        NUMBERS[f"{ten} e {UNITS[j]}"] = i * 10 + j
+
+
+def number(text: str) -> int | None:
+    if re.fullmatch("[0-9]{1,3}", text):
+        return int(text)
+    return NUMBERS.get(text)
+
+
+def normalize(text: str) -> str:
+    # Preservar sinais e separadores numéricos mesmo nos planos compostos.
+    folded = unicodedata.normalize("NFD", text.casefold())
+    clean = " ".join("".join(c for c in folded if not unicodedata.combining(c)).split())
+    clean = re.sub(r"^(?:(?:o |ola |ei )?camoes|se faz favor|por favor),? ", "", clean)
+    return re.sub(r"(?:,? por favor)?[.!?]?$", "", clean).strip()
+
+
+PHRASES = {
+    "audio.mute": (
+        "poe isto sem som",
+        "tira o som",
+        "silencia",
+        "corta o som",
+        "desativa o audio",
+    ),
+    "audio.unmute": (
+        "sai do silencio",
+        "repoe o som",
+        "volta a dar som",
+        "ativa o som",
+    ),
+    "system.disk": (
+        "quanto espaco ainda tenho no computador",
+        "quanto espaco livre tenho",
+        "mostra o espaco livre",
+    ),
+    "system.temperature": (
+        "que temperatura tem o processador",
+        "mostra a temperatura",
+        "qual a temperatura do processador",
+    ),
+    "system.ram": ("quanta memoria tenho", "mostra a ram", "ver memoria disponivel"),
+    "app.home": ("volta ao menu", "volta ao inicio", "regressa ao menu"),
+    "games.list": ("lista os jogos", "mostra os jogos", "lista os jogos instalados"),
+    "media.pause": ("pausa", "pausa a musica", "pausa o video"),
+    "media.resume": ("continua a musica", "retoma", "retoma a musica"),
+}
+EXACT = {phrase: Action(key) for key, phrases in PHRASES.items() for phrase in phrases}
+for phrase, op in [
+    ("proxima musica", "next"),
+    ("musica anterior", "previous"),
+    ("play pause", "play_pause"),
+]:
+    EXACT[phrase] = Action("media.transport", {"operation": op})
+
+
+def parse(text: str) -> Action | None:
+    if text in EXACT:
+        step = EXACT[text]
+        return Action(step.action, step.args.copy())
+    if m := re.fullmatch(
+        r"(abre|abre-me|inicia|lanca|podes abrir|quero abrir|fecha) (?:o |a )?(.+)",
+        text,
+    ):
+        if app := ALIASES.get(m[2]):
+            return Action("app.close" if m[1] == "fecha" else "app.launch", {"id": app})
+    if m := re.fullmatch(
+        r"(?:mostra-me|mostra|lista) (?:os )?jogos para (.+) (?:pessoas|jogadores)",
+        text,
+    ):
+        return Action("games.list", {"players": number(m[1])})
+    if m := re.fullmatch(
+        r"(?:mete|poe|define|ajusta|coloca) (?:o )?(?:som|volume) (?:a|nos|para|em) (.+?)(?: ?%| por cento)?",
+        text,
+    ):
+        return Action("audio.set", {"percent": number(m[1])})
+    if m := re.fullmatch(
+        r"(sobe|aumenta|baixa|reduz|desce) (?:la )?(?:um bocadinho )?(?:o )?(?:som|volume|audio)(?: (?:em )?(.+?)(?: pontos?)?)?",
+        text,
+    ):
+        amount = number(m[2]) if m[2] else 5
+        if amount is not None and amount >= 0:
+            return Action(
+                "audio.volume",
+                {"delta": amount if m[1] in ("sobe", "aumenta") else -amount},
+            )
+    return None

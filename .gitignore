@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.venv/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+artifacts/
+*.onnx
+*.npz
+.env
+.ipynb_checkpoints/
