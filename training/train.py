@@ -112,7 +112,7 @@ def run(out, encoder):
         path = out / f"{name}.csv"
         files.append(path)
         with path.open("w", encoding="utf8", newline="") as file:
-            writer = csv.writer(file)
+            writer = csv.writer(file, lineterminator="\n")
             writer.writerow(["split", "text", "expected", "prediction"])
             for split, group in groups.items():
                 end = offset + len(group)
