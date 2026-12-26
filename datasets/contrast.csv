@@ -1,0 +1,191 @@
+split,family,label,text
+train,polite,spotify,Importas-te de iniciar o Spotify
+train,polite,youtube,Podias abrir o YouTube por favor
+train,polite,radio,Dá para ouvires rádio comigo
+train,polite,kodi,Será que podes ligar o Kodi
+train,polite,lutris,Podes pôr o Lutris a correr
+train,polite,steam,Faz-me o favor de abrir a Steam
+train,polite,rtp,Podias pôr a RTP Play
+train,polite,retroarch,Importas-te de arrancar com o RetroArch
+train,goal,remote,Preciso de usar o Adega Remote
+train,goal,terminal,Quero aceder à consola Linux
+train,goal,pcsx2,Gostava de iniciar o PCSX2
+train,goal,gta,Quero começar a jogar GTA San Andreas
+train,goal,pes,Queria disputar uma partida de PES
+train,goal,sonic,Apetece-me jogar Sonic Riders
+train,goal,home,Preciso de voltar ao ecrã da Adega
+train,goal,ip,Gostava de saber o IP da máquina
+train,goal,sala,Queria criar uma sala para hoje
+train,goal,fechar,Quero encerrar este programa
+train,goal,maximizar,Gostava de ver a aplicação em ecrã inteiro
+train,goal,minimizar,Preciso de tirar a janela da frente
+train,polite,subir,Dá para aumentar o áudio um pouco
+train,polite,baixar,Importas-te de baixar a música
+train,polite,fixar,Podes regular o volume para 42 por cento
+train,polite,mudo,Podias deixar isto sem som
+train,polite,repor,Consegues tirar o modo silencioso
+train,polite,alternar,Podes alternar o estado do áudio
+train,goal,pausa,Queria interromper a reprodução
+train,goal,retomar,Quero retomar a faixa
+train,goal,playpause,Quero alternar entre reprodução e pausa
+train,goal,next,Apetece-me ouvir a próxima faixa
+train,goal,previous,Quero repetir a música de antes
+train,polite,temperatura,Podias indicar a temperatura do portátil
+train,polite,disco,Diz-me quanto espaço sobra no armazenamento
+train,polite,ram,Podes consultar a utilização da memória
+train,polite,jogos,Consegues apresentar a biblioteca de jogos
+train,denial,ignorar,Não quero abrir o YouTube
+train,denial,ignorar,Nem sequer queiras mexer no áudio
+train,denial,ignorar,Não ponhas o vídeo em pausa
+train,denial,ignorar,Não tires o silêncio
+train,denial,ignorar,Não abras a janela do Kodi
+train,denial,ignorar,Evita fechar a aplicação
+train,denial,ignorar,Nunca desligues o som
+train,denial,ignorar,Não mudes para a próxima música
+train,denial,ignorar,Não aumentes o volume para 50
+train,denial,ignorar,Deixa estar o volume como está
+train,history,ignorar,Ontem abri o terminal
+train,history,ignorar,O Spotify já estava a tocar
+train,history,ignorar,Abrimos uma sala no domingo
+train,history,ignorar,Fui eu que fechei o programa
+train,history,ignorar,A música ficou em pausa
+train,history,ignorar,Instalei o PCSX2 ontem
+train,history,ignorar,Ontem o disco estava cheio
+train,history,ignorar,O processador aqueceu na semana passada
+train,history,ignorar,Já usei o RetroArch
+train,history,ignorar,Eu já tinha baixado a música
+train,reported,ignorar,O Rui disse para abrir a Steam
+train,reported,ignorar,Ele pediu que iniciasse o Spotify
+train,reported,ignorar,Ouvi dizer que o Kodi é bom
+train,reported,ignorar,O meu pai quer aumentar o som
+train,reported,ignorar,Disseram-me para fechar a janela
+train,reported,ignorar,A Ana perguntou qual era o IP
+train,reported,ignorar,O locutor anunciou a próxima música
+train,reported,ignorar,Ela disse para voltar ao menu
+train,reported,ignorar,O João queria jogar PES
+train,reported,ignorar,Alguém disse pausa
+train,offtopic,ignorar,Qual é a temperatura no Porto
+train,offtopic,ignorar,Abre a porta da cozinha
+train,offtopic,ignorar,Fecha o livro
+train,offtopic,ignorar,Qual é o volume da caixa
+train,offtopic,ignorar,Mostra os jogos de futebol de hoje
+train,offtopic,ignorar,Quero comprar mais RAM
+train,offtopic,ignorar,Explica o que significa um endereço IP
+train,offtopic,ignorar,Gosto de estudar em silêncio
+train,offtopic,ignorar,O disco de vinil está riscado
+train,offtopic,ignorar,Mostra a sala de jantar
+train,conditional,ignorar,Se abrirmos o YouTube o que acontece
+train,conditional,ignorar,Se eu pedir para subir o volume espera
+train,conditional,ignorar,Se o Spotify iniciar avisa-me
+train,conditional,ignorar,Se o som falhar chama o Pedro
+train,conditional,ignorar,Se fechar a aplicação perco tudo
+train,conditional,ignorar,Se a rádio der notícias diz
+train,conditional,ignorar,Se fizeres pausa eu aviso
+train,conditional,ignorar,Se quiser jogar GTA ligo a consola
+train,conditional,ignorar,Se eu disser abre a Steam não faças nada
+train,conditional,ignorar,Se houver espaço no disco instala o jogo
+calibration,request,spotify,Faz arrancar o Spotify
+calibration,request,subir,Sobe só um pouco o volume
+calibration,request,baixar,Reduz a intensidade da música
+calibration,request,home,Leva-me ao início da Adega
+calibration,request,fechar,Fecha o programa que estou a usar
+calibration,request,mudo,Põe o computador em silêncio
+calibration,request,ram,Consulta a memória livre
+calibration,request,disco,Verifica o espaço em disco
+calibration,request,pausa,Pára a música por uns instantes
+calibration,request,jogos,Abre a lista dos jogos disponíveis
+calibration,request,steam,Faz arrancar a loja Steam
+calibration,request,radio,Sintoniza a rádio
+calibration,request,fixar,Passa o volume para os 21 por cento
+calibration,request,temperatura,Indica os graus do processador
+calibration,request,next,Salta para o próximo tema
+calibration,request,previous,Recua até à faixa anterior
+calibration,request,repor,Desliga o modo de silêncio
+calibration,request,youtube,Entra na aplicação YouTube
+calibration,request,kodi,Põe o Kodi em funcionamento
+calibration,request,retomar,Recomeça a reprodução
+calibration,question,ignorar,Porque é que a Steam demora a abrir
+calibration,question,ignorar,Como se faz pausa num vídeo
+calibration,question,ignorar,Quanto custa o Spotify
+calibration,question,ignorar,O que é a memória do computador
+calibration,question,ignorar,Quando é que começou a rádio
+calibration,question,ignorar,Posso fechar a aplicação sem perder dados
+calibration,question,ignorar,Será que a música acabou
+calibration,question,ignorar,Porque baixou o volume
+calibration,question,ignorar,É possível jogar Sonic Riders online
+calibration,question,ignorar,Qual era a música anterior no concerto
+calibration,statement,ignorar,Estou a ver vídeos no YouTube
+calibration,statement,ignorar,A janela está maximizada
+calibration,statement,ignorar,O som está bom assim
+calibration,statement,ignorar,A rádio está a funcionar
+calibration,statement,ignorar,A temperatura exterior está a subir
+calibration,statement,ignorar,Estou a pensar em comprar um disco
+calibration,statement,ignorar,Hoje há jogos no estádio
+calibration,statement,ignorar,Este jogo usa muita RAM
+calibration,statement,ignorar,Tenho saudades de jogar GTA
+calibration,statement,ignorar,A palavra silêncio tem acento
+holdout,invitation,spotify,Vamos lá pôr o Spotify a dar
+holdout,invitation,steam,Bora arrancar com a Steam
+holdout,invitation,kodi,Vamos ao Kodi ver um filme
+holdout,invitation,youtube,Bora lá abrir o YouTube
+holdout,invitation,lutris,Vamos correr o Lutris
+holdout,invitation,radio,Que tal ligares a rádio
+holdout,invitation,retroarch,Vamos lá para o RetroArch
+holdout,invitation,rtp,Que tal vermos a RTP Play
+holdout,invitation,pcsx2,Bora iniciar o emulador PCSX2
+holdout,invitation,gta,Que tal jogarmos GTA agora
+holdout,invitation,sonic,Bora jogar Sonic Riders
+holdout,invitation,pes,Vamos fazer um jogo de PES
+holdout,elliptic,remote,O comando Adega Remote se faz favor
+holdout,elliptic,terminal,A consola Linux aqui no ecrã por favor
+holdout,elliptic,home,De volta ao ecrã inicial por favor
+holdout,elliptic,sala,Uma sala nova para a malta
+holdout,elliptic,maximizar,Esta janela em ecrã inteiro por favor
+holdout,elliptic,minimizar,Com esta janela para a barra
+holdout,elliptic,fechar,Fora com a aplicação atual
+holdout,elliptic,subir,Mais dois pontos de volume
+holdout,elliptic,baixar,Menos um bocadinho de música por favor
+holdout,elliptic,fixar,Som a quarenta e cinco por cento se faz favor
+holdout,elliptic,mudo,Um instante de silêncio total por favor
+holdout,elliptic,repor,Som de volta se faz favor
+holdout,elliptic,alternar,Uma troca do estado do mute por favor
+holdout,elliptic,playpause,Botão de play e pausa por favor
+holdout,elliptic,pausa,Uma pausa rápida no vídeo
+holdout,elliptic,retomar,De volta à reprodução por favor
+holdout,elliptic,next,A canção que se segue se faz favor
+holdout,elliptic,previous,Outra vez o tema anterior por favor
+holdout,inventory,ip,Com que IP ficou o computador
+holdout,inventory,ram,Quanto da RAM está ocupado neste momento
+holdout,inventory,disco,Que capacidade resta no armazenamento local
+holdout,inventory,temperatura,Em quantos graus vai o processador
+holdout,inventory,jogos,Quais são os jogos que há nesta máquina
+holdout,quoted,ignorar,A frase «abre o Spotify» é um exemplo
+holdout,quoted,ignorar,Escrevi «inicia a Steam» no caderno
+holdout,quoted,ignorar,«Fecha a janela» é uma ordem
+holdout,quoted,ignorar,Traduz «baixa o volume» para inglês
+holdout,quoted,ignorar,Repete as palavras «abre o terminal»
+holdout,quoted,ignorar,«Pausa a música» apareceu nas legendas
+holdout,quoted,ignorar,Como se escreve «aumenta o áudio»
+holdout,quoted,ignorar,Li «volta ao menu» num manual
+holdout,quoted,ignorar,Na televisão ouvi «liga a rádio»
+holdout,quoted,ignorar,No anúncio ouve-se «abre o YouTube»
+holdout,blocked,ignorar,É proibido abrir o Kodi
+holdout,blocked,ignorar,De maneira nenhuma inicies o Lutris
+holdout,blocked,ignorar,Dispenso que ligues o Spotify
+holdout,blocked,ignorar,Está fora de questão abrir o terminal
+holdout,blocked,ignorar,Recuso-me a jogar GTA
+holdout,blocked,ignorar,Guarda para depois a ideia de aumentar o volume
+holdout,blocked,ignorar,Desiste de abrir a Steam
+holdout,blocked,ignorar,Esquece a parte de fechar o programa
+holdout,blocked,ignorar,Deixa a música em paz
+holdout,blocked,ignorar,É melhor não pores o vídeo em pausa
+holdout,advice,ignorar,Ensina-me a abrir o RetroArch
+holdout,advice,ignorar,Dá-me dicas para jogar PES
+holdout,advice,ignorar,Que cabo devo usar para ter som
+holdout,advice,ignorar,Ajuda-me a perceber a temperatura ideal para assar pão
+holdout,advice,ignorar,Recomenda uma marca de memória RAM
+holdout,advice,ignorar,Que disco externo devo escolher
+holdout,advice,ignorar,Explica-me as regras dos jogos de cartas
+holdout,advice,ignorar,Ensina-me a memorizar o IP
+holdout,advice,ignorar,Qual é a melhor rádio de jazz
+holdout,advice,ignorar,Mostra como se cria uma sala de aula
