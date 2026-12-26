@@ -1,0 +1,223 @@
+{
+  "labels": [
+    "command",
+    "question",
+    "conversation",
+    "negation"
+  ],
+  "train": 264,
+  "test": 48,
+  "unseen": 48,
+  "sha256": "2a7d42e0c5ee5161cf4273050779b7e2b1078223f309f7a910bc96bf61a2897f",
+  "tfidf": {
+    "test": {
+      "correct": 39,
+      "macro_f1": 0.8011519881085098,
+      "confusion": [
+        [
+          11,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          10,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          6,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          12
+        ]
+      ],
+      "false_commands": 3
+    },
+    "unseen": {
+      "correct": 38,
+      "macro_f1": 0.7932971014492753,
+      "confusion": [
+        [
+          10,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          9,
+          3,
+          0
+        ],
+        [
+          2,
+          2,
+          8,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          11
+        ]
+      ],
+      "false_commands": 3
+    }
+  },
+  "opening": {
+    "test": {
+      "correct": 43,
+      "macro_f1": 0.8971198527720267,
+      "confusion": [
+        [
+          11,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          9,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          11,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          12
+        ]
+      ],
+      "false_commands": 0
+    },
+    "unseen": {
+      "correct": 39,
+      "macro_f1": 0.8159835816357555,
+      "confusion": [
+        [
+          10,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          9,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          9,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          11
+        ]
+      ],
+      "false_commands": 4
+    }
+  },
+  "minilm": {
+    "test": {
+      "correct": 37,
+      "macro_f1": 0.7636918382913807,
+      "confusion": [
+        [
+          6,
+          3,
+          3,
+          0
+        ],
+        [
+          1,
+          8,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          11
+        ]
+      ],
+      "false_commands": 1
+    },
+    "unseen": {
+      "correct": 37,
+      "macro_f1": 0.7780687054880604,
+      "confusion": [
+        [
+          7,
+          5,
+          0,
+          0
+        ],
+        [
+          1,
+          11,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          9,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          10
+        ]
+      ],
+      "false_commands": 3
+    }
+  },
+  "consensus": {
+    "methods": [
+      "tfidf",
+      "opening",
+      "minilm"
+    ],
+    "test": {
+      "commands_found": 5,
+      "commands_total": 12,
+      "false_commands": 0,
+      "abstained": 43
+    },
+    "unseen": {
+      "commands_found": 5,
+      "commands_total": 12,
+      "false_commands": 1,
+      "abstained": 42
+    }
+  }
+}

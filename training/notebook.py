@@ -20,7 +20,7 @@ def add(kind, source):
 
 add(
     "markdown",
-    """# CAMÕES AI · Laboratório 0.8 Alpha 4
+    """# CAMÕES AI · Laboratório 0.8 Alpha 8
 ### Português europeu • 36 etiquetas • CPU ou uma T4
 
 Executar **Run All** no Kaggle com Internet ativa. A experiência compara TF-IDF e MiniLM quantizado com o mesmo classificador linear. Os dados sintéticos e o código seguem no notebook. Não são precisas chaves. O ajuste dos últimos blocos usa uma GPU se disponível. Reservar cerca de 600 MiB para os pesos e o tokenizador, além das dependências. O PyTorch vem instalado no Kaggle.

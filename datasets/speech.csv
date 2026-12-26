@@ -53,3 +53,39 @@ test;network;Procura uma coluna por perto;Será que a coluna está acessível;Ou
 test;network;Emparelha o meu telefone;Como se emparelha um telefone;Vou comprar um telefone novo;Nem penses em emparelhar isso
 test;network;Mostra a velocidade da ligação;A ligação está lenta;A ligação melhorou bastante;Dispenso o teste da ligação
 test;network;Verifica se há atualizações;Quando foi a última atualização;O Pedro fez uma atualização;Não instales atualizações
+train;lighting;Acende a luz do corredor;A luz do corredor está acesa;Ontem apaguei a luz do corredor;Não acendas a luz do corredor
+train;lighting;Desliga a lâmpada da sala;Quem desligou a lâmpada;Disseram para desligar a lâmpada;Nem desligues a lâmpada
+train;lighting;Ativa o modo de leitura;Existe um modo de leitura;O modo de leitura cansa menos;Dispenso o modo de leitura
+train;lighting;Muda a cor da iluminação;Qual é a cor das luzes;No Natal mudamos a cor das luzes;Mantém a cor que está
+train;lighting;Deixa a sala menos iluminada;Está escuro na sala;A sala ficou mais clara;Esquece o pedido de luz
+train;lighting;Liga as luzes da varanda;Será que a varanda tem luz;A luz da varanda fundiu-se;Evita ligar as luzes lá fora
+train;photos;Mostra as fotografias de domingo;De quando são estas fotografias;A minha mãe viu as fotografias;Deixa as fotografias fechadas
+train;photos;Procura o álbum de família;Onde está o álbum de família;O álbum de família está completo;Não procures o álbum
+train;photos;Seleciona a última imagem;É a imagem certa;A imagem ficou tremida;Desiste de selecionar a imagem
+train;photos;Salta esta fotografia;Conheces a pessoa da fotografia;Acho que vou saltar esta fotografia;Não saltes esta fotografia
+train;photos;Amplia o retrato;Como se amplia um retrato;O retrato está na parede;Não vale a pena ampliar o retrato
+train;photos;Roda a fotografia para a direita;É possível rodar esta fotografia;Rodei a fotografia sem querer;Prefiro que não rodes a fotografia
+train;agenda;Podes criar um aviso para amanhã;Que avisos tenho para amanhã;Amanhã vou criar um aviso;Não cries nenhum aviso
+train;agenda;Diz-me os planos para sábado;O que tenho marcado para sábado;Tenho planos para sábado;Não me digas os planos
+train;agenda;Verifica a hora da reunião;A que horas começa a reunião;A reunião foi adiada;Dispenso a consulta da agenda
+train;agenda;Anota a data do jantar;Quantos dias faltam para o jantar;Ouvi o Pedro falar do jantar;Esquece a data do jantar
+train;agenda;Tira o lembrete da lista;Ainda há lembretes na lista;O lembrete apareceu a tempo;Não tires o lembrete
+train;agenda;Lembra-me de ir ao mercado;Quando abre o mercado;Estava a pensar ir ao mercado;Cancela o lembrete do mercado
+train;reading;Abre o livro que estava a ler;Em que página fiquei;Adorei o livro que me deste;Não quero abrir o livro
+train;reading;Avança para o capítulo seguinte;Quantos capítulos tem o livro;O capítulo anterior era mais longo;Não avances no livro
+train;reading;Aumenta o tamanho da letra;A letra está maior;Prefiro letras grandes;Deixa o tamanho da letra como estava
+train;reading;Escolhe outro narrador;Quem narra esta história;O narrador tem uma voz grave;Não mudes a voz do narrador
+train;reading;Põe o marcador nesta página;Há um marcador guardado;Perdi o marcador de páginas;Esquece o marcador
+train;reading;Volta ao índice do livro;Como volto ao índice;O índice está no fim;Evita voltar ao índice
+unseen;weather;Mostra a previsão para Lisboa;Vai chover em Lisboa;Hoje choveu em Lisboa;Não mostres a previsão
+unseen;weather;Diz-me a temperatura lá fora;Quantos graus estão na rua;Ontem estava um frio de rachar;Dispenso saber os graus lá fora
+unseen;weather;Consulta o vento no Porto;Como está o vento no Porto;Ouvi dizer que vem vento forte;Não verifiques o vento
+unseen;weather;Põe o mapa da chuva no ecrã;Que zona aparece no mapa;O mapa da chuva ficou desatualizado;Tira da ideia abrir o mapa
+unseen;weather;Procura alertas de tempestade;Há algum aviso de tempestade;Recebi um alerta de tempestade;Nem procures alertas
+unseen;weather;Lê o boletim do tempo;A que horas dá o boletim;O boletim acertou em cheio;Deixa estar o boletim
+unseen;cooking;Abre a receita do bolo;Quanto açúcar leva o bolo;A minha avó fazia este bolo;Não abras a receita do bolo
+unseen;cooking;Lista os ingredientes do jantar;Quais são os ingredientes da sopa;Já comprei os ingredientes;Esquece a lista de ingredientes
+unseen;cooking;Podes procurar receitas com arroz;Sabes se ainda há arroz;Apetece-me arroz de forno;Não procures mais receitas
+unseen;cooking;Passa à etapa seguinte da receita;Qual é o passo seguinte;Saltei uma etapa da receita;Não passes à etapa seguinte
+unseen;cooking;Mostra o tempo de cozedura;Quanto tempo demora a cozer;O tempo de cozedura varia muito;Não preciso de ver o tempo de cozedura
+unseen;cooking;Repete a quantidade de farinha;São duzentos gramas de farinha;Faltou farinha para a massa;Não repitas a quantidade

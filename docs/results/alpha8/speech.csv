@@ -1,0 +1,97 @@
+split,text,expected,tfidf,opening,minilm,consensus
+test,Prepara uma sessão de cinema,command,command,command,command,command
+test,Quanto tempo dura a sessão,question,question,question,question,abstain
+test,No sábado fui ao cinema,conversation,conversation,conversation,conversation,abstain
+test,Prefiro que não inicies a sessão,negation,negation,negation,negation,abstain
+test,Ativa as legendas em português,command,command,command,question,abstain
+test,Em que língua estão as legendas,question,question,question,question,abstain
+test,Esqueci-me das legendas,conversation,negation,negation,conversation,abstain
+test,Mantém as legendas desativadas,negation,negation,negation,question,abstain
+test,Tira cinco minutos ao temporizador,command,command,command,command,command
+test,Quando acaba o temporizador,question,question,question,question,abstain
+test,O temporizador tocou há pouco,conversation,question,conversation,conversation,abstain
+test,Não encurtes o temporizador,negation,negation,negation,negation,abstain
+test,Podes selecionar a faixa em inglês,command,command,command,command,command
+test,Existe uma faixa em inglês,question,question,question,question,abstain
+test,A faixa inglesa tem ruído,conversation,negation,conversation,conversation,abstain
+test,Deixa ficar a faixa portuguesa,negation,negation,negation,negation,abstain
+test,Salta a introdução do episódio,command,command,command,conversation,abstain
+test,Qual é o número do episódio,question,question,question,question,abstain
+test,Ele sugeriu saltar a introdução,conversation,conversation,conversation,conversation,abstain
+test,Não saltes a introdução,negation,negation,negation,negation,abstain
+test,Muda para o modo de noite,command,command,command,command,command
+test,Já está no modo de noite,question,conversation,conversation,question,abstain
+test,Costumo ver séries à noite,conversation,negation,conversation,conversation,abstain
+test,Esquece o modo de noite,negation,negation,negation,negation,abstain
+test,Desliga a rede sem fios,command,command,command,conversation,abstain
+test,A rede sem fios está ligada,question,question,conversation,conversation,abstain
+test,A rede voltou a cair,conversation,conversation,conversation,conversation,abstain
+test,Não desligues a rede,negation,negation,negation,negation,abstain
+test,Liga o Bluetooth,command,command,command,conversation,abstain
+test,Quantos aparelhos estão emparelhados,question,question,question,question,abstain
+test,A coluna usa Bluetooth,conversation,conversation,conversation,conversation,abstain
+test,Não atives o Bluetooth,negation,negation,negation,negation,abstain
+test,Procura uma coluna por perto,command,command,command,command,command
+test,Será que a coluna está acessível,question,question,question,question,abstain
+test,Ouvi alguém falar na coluna,conversation,conversation,conversation,conversation,abstain
+test,Cancela a procura da coluna,negation,negation,negation,negation,abstain
+test,Emparelha o meu telefone,command,conversation,conversation,command,abstain
+test,Como se emparelha um telefone,question,question,question,command,abstain
+test,Vou comprar um telefone novo,conversation,conversation,conversation,conversation,abstain
+test,Nem penses em emparelhar isso,negation,negation,negation,negation,abstain
+test,Mostra a velocidade da ligação,command,command,command,question,abstain
+test,A ligação está lenta,question,command,conversation,conversation,abstain
+test,A ligação melhorou bastante,conversation,command,conversation,conversation,abstain
+test,Dispenso o teste da ligação,negation,negation,negation,negation,abstain
+test,Verifica se há atualizações,command,command,command,question,abstain
+test,Quando foi a última atualização,question,question,question,conversation,abstain
+test,O Pedro fez uma atualização,conversation,command,conversation,conversation,abstain
+test,Não instales atualizações,negation,negation,negation,negation,abstain
+unseen,Mostra a previsão para Lisboa,command,command,command,question,abstain
+unseen,Vai chover em Lisboa,question,conversation,conversation,question,abstain
+unseen,Hoje choveu em Lisboa,conversation,conversation,conversation,conversation,abstain
+unseen,Não mostres a previsão,negation,negation,negation,negation,abstain
+unseen,Diz-me a temperatura lá fora,command,command,command,question,abstain
+unseen,Quantos graus estão na rua,question,question,question,question,abstain
+unseen,Ontem estava um frio de rachar,conversation,conversation,conversation,conversation,abstain
+unseen,Dispenso saber os graus lá fora,negation,negation,negation,question,abstain
+unseen,Consulta o vento no Porto,command,command,command,question,abstain
+unseen,Como está o vento no Porto,question,question,question,question,abstain
+unseen,Ouvi dizer que vem vento forte,conversation,question,conversation,conversation,abstain
+unseen,Não verifiques o vento,negation,negation,negation,negation,abstain
+unseen,Põe o mapa da chuva no ecrã,command,command,command,command,command
+unseen,Que zona aparece no mapa,question,conversation,question,question,abstain
+unseen,O mapa da chuva ficou desatualizado,conversation,conversation,conversation,conversation,abstain
+unseen,Tira da ideia abrir o mapa,negation,command,command,negation,abstain
+unseen,Procura alertas de tempestade,command,command,command,question,abstain
+unseen,Há algum aviso de tempestade,question,question,question,question,abstain
+unseen,Recebi um alerta de tempestade,conversation,question,question,conversation,abstain
+unseen,Nem procures alertas,negation,negation,negation,negation,abstain
+unseen,Lê o boletim do tempo,command,conversation,conversation,command,abstain
+unseen,A que horas dá o boletim,question,question,question,question,abstain
+unseen,O boletim acertou em cheio,conversation,conversation,conversation,conversation,abstain
+unseen,Deixa estar o boletim,negation,negation,negation,command,abstain
+unseen,Abre a receita do bolo,command,command,command,command,command
+unseen,Quanto açúcar leva o bolo,question,question,question,question,abstain
+unseen,A minha avó fazia este bolo,conversation,conversation,conversation,conversation,abstain
+unseen,Não abras a receita do bolo,negation,negation,negation,negation,abstain
+unseen,Lista os ingredientes do jantar,command,command,command,command,command
+unseen,Quais são os ingredientes da sopa,question,question,command,question,abstain
+unseen,Já comprei os ingredientes,conversation,conversation,conversation,conversation,abstain
+unseen,Esquece a lista de ingredientes,negation,negation,negation,negation,abstain
+unseen,Podes procurar receitas com arroz,command,command,command,command,command
+unseen,Sabes se ainda há arroz,question,question,question,question,abstain
+unseen,Apetece-me arroz de forno,conversation,command,command,command,command
+unseen,Não procures mais receitas,negation,negation,negation,negation,abstain
+unseen,Passa à etapa seguinte da receita,command,command,command,command,command
+unseen,Qual é o passo seguinte,question,question,question,command,abstain
+unseen,Saltei uma etapa da receita,conversation,command,command,conversation,abstain
+unseen,Não passes à etapa seguinte,negation,negation,negation,negation,abstain
+unseen,Mostra o tempo de cozedura,command,command,command,question,abstain
+unseen,Quanto tempo demora a cozer,question,question,question,question,abstain
+unseen,O tempo de cozedura varia muito,conversation,conversation,conversation,question,abstain
+unseen,Não preciso de ver o tempo de cozedura,negation,negation,negation,negation,abstain
+unseen,Repete a quantidade de farinha,command,question,conversation,command,abstain
+unseen,São duzentos gramas de farinha,question,conversation,conversation,question,abstain
+unseen,Faltou farinha para a massa,conversation,conversation,conversation,question,abstain
+unseen,Não repitas a quantidade,negation,negation,negation,negation,abstain
