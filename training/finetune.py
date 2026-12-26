@@ -17,10 +17,10 @@ from transformers import BertModel
 
 
 class Detector(nn.Module):
-    def __init__(self, block):
+    def __init__(self, block, classes=2):
         super().__init__()
         self.blocks = block
-        self.head = nn.Linear(384, 2)
+        self.head = nn.Linear(384, classes)
 
     def forward(self, states, mask):
         attention = (1 - mask[:, None, None, :].float()) * -10000
@@ -56,6 +56,31 @@ def encode(texts, folder, device, depth):
     return block, states, mask
 
 
+def fit(net, states, mask, y, epochs=4):
+    n = len(y)
+    device = states.device
+    optimizer = torch.optim.AdamW(
+        [
+            {"params": net.blocks.parameters(), "lr": 5e-5},
+            {"params": net.head.parameters(), "lr": 1e-3},
+        ]
+    )
+    history = []
+    net.train()
+    for _ in range(epochs):
+        total = 0
+        for idx in torch.randperm(n, device=device).split(32):
+            optimizer.zero_grad()
+            loss = nn.functional.cross_entropy(net(states[idx], mask[idx]), y[idx])
+            loss.backward()
+            nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+            optimizer.step()
+            total += loss.item() * len(idx)
+        history.append(total / n)
+    net.eval()
+    return history
+
+
 def run(folder, out, depth):
     from predict import Classifier
 
@@ -70,25 +95,7 @@ def run(folder, out, depth):
     block, states, mask = encode(texts, folder, device, depth)
     net = Detector(block).to(device)
     y = torch.tensor([int(k != "ignorar") for k in labels[:n]], device=device)
-    optimizer = torch.optim.AdamW(
-        [
-            {"params": net.blocks.parameters(), "lr": 5e-5},
-            {"params": net.head.parameters(), "lr": 1e-3},
-        ]
-    )
-    history = []
-    net.train()
-    for _ in range(4):
-        total = 0
-        for idx in torch.randperm(n, device=device).split(32):
-            optimizer.zero_grad()
-            loss = nn.functional.cross_entropy(net(states[idx], mask[idx]), y[idx])
-            loss.backward()
-            nn.utils.clip_grad_norm_(net.parameters(), 1.0)
-            optimizer.step()
-            total += loss.item() * len(idx)
-        history.append(total / n)
-    net.eval()
+    history = fit(net, states, mask, y)
     weights = out / "detector.safetensors"
     save_file(net.state_dict(), weights)
     with torch.no_grad():

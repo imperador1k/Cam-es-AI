@@ -3,7 +3,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from speech import LABELS, load_speech
+from speech import LABELS, load_speech, pilot_samples
 
 
 class SpeechTests(unittest.TestCase):
@@ -38,3 +38,17 @@ class SpeechTests(unittest.TestCase):
                 )
                 with self.assertRaises(ValueError):
                     load_speech(path)
+
+    def test_pilot(self):
+        data = Path(__file__).resolve().parents[1] / "datasets/speech.csv"
+        rows = pilot_samples(data, data.with_name("pilot.csv"))
+        self.assertEqual(
+            Counter(label for _, label in rows), {label: 8 for label in LABELS}
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            pilot = Path(folder) / "pilot.csv"
+            pilot.write_text(
+                "split;family;command;question;conversation;negation\npilot;group;Inicia o Kodi!;a;b;c\n"
+            )
+            with self.assertRaises(ValueError):
+                pilot_samples(data, pilot)

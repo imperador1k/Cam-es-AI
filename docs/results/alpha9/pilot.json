@@ -1,0 +1,40 @@
+{
+  "correct": 26,
+  "macro_f1": 0.8104010025062657,
+  "confusion": [
+    [
+      7,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      4,
+      0
+    ],
+    [
+      0,
+      1,
+      7,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      8
+    ]
+  ],
+  "false_commands": 0,
+  "replayed": 96,
+  "size": 32,
+  "labels": [
+    "command",
+    "question",
+    "conversation",
+    "negation"
+  ],
+  "sha256": "c9bd2a63aceb7fab348294d408353d2839cc9bfe05696459f905b24441158117"
+}

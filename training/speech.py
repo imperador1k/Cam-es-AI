@@ -15,6 +15,12 @@ from sklearn.pipeline import FeatureUnion
 LABELS = ("command", "question", "conversation", "negation")
 
 
+def example_key(text):
+    return "".join(
+        c for c in unicodedata.normalize("NFD", text.casefold()) if c.isalnum()
+    )
+
+
 def load_speech(path: Path):
     groups = {"train": [], "test": [], "unseen": []}
     seen = set()
@@ -30,16 +36,23 @@ def load_speech(path: Path):
                 raise ValueError("Família ou divisão inválida")
             for label in LABELS:
                 text = row[label].strip()
-                key = "".join(
-                    c
-                    for c in unicodedata.normalize("NFD", text.casefold())
-                    if c.isalnum()
-                )
+                key = example_key(text)
                 if not key or key in seen:
                     raise ValueError("Frase vazia ou repetida")
                 seen.add(key)
                 groups[split].append((text, label))
     return groups
+
+
+def metrics(expected, got):
+    return {
+        "correct": int((got == expected).sum()),
+        "macro_f1": float(
+            f1_score(expected, got, labels=LABELS, average="macro", zero_division=0)
+        ),
+        "confusion": confusion_matrix(expected, got, labels=LABELS).tolist(),
+        "false_commands": int(((expected != "command") & (got == "command")).sum()),
+    }
 
 
 def opening(text):
@@ -93,18 +106,7 @@ def compare(root, out, encoder=None):
         ):
             expected = np.asarray(truth)[selection]
             got = guess[selection]
-            report.setdefault(name, {})[split] = {
-                "correct": int((got == expected).sum()),
-                "macro_f1": float(
-                    f1_score(
-                        expected, got, labels=LABELS, average="macro", zero_division=0
-                    )
-                ),
-                "confusion": confusion_matrix(expected, got, labels=LABELS).tolist(),
-                "false_commands": int(
-                    ((expected != "command") & (got == "command")).sum()
-                ),
-            }
+            report.setdefault(name, {})[split] = metrics(expected, got)
     # Análise exploratória. A abstenção não é um acerto de classificação.
     unanimous = np.all(np.stack(list(predictions.values())) == "command", axis=0)
     report["consensus"] = {"methods": list(predictions)}
@@ -136,3 +138,22 @@ def compare(root, out, encoder=None):
             )
         )
     return [path, table]
+
+
+def pilot_samples(data, pilot):
+    seen = {
+        example_key(text) for group in load_speech(data).values() for text, _ in group
+    }
+    items = []
+    with pilot.open(encoding="utf-8") as file:
+        for row in csv.DictReader(file, delimiter=";"):
+            if row["split"] != "pilot" or not row["family"]:
+                raise ValueError("Grupo de avaliação inválido.")
+            for label in LABELS:
+                phrase = row[label].strip()
+                key = example_key(phrase)
+                if not key or key in seen:
+                    raise ValueError("Frase vazia ou repetida.")
+                seen.add(key)
+                items.append((phrase, label))
+    return items

@@ -20,7 +20,7 @@ def add(kind, source):
 
 add(
     "markdown",
-    """# CAMÕES AI · Laboratório 0.8 Alpha 8
+    """# CAMÕES AI · Laboratório 0.8 Alpha 9
 ### Português europeu • 36 etiquetas • CPU ou uma T4
 
 Executar **Run All** no Kaggle com Internet ativa. A experiência compara TF-IDF e MiniLM quantizado com o mesmo classificador linear. Os dados sintéticos e o código seguem no notebook. Não são precisas chaves. O ajuste dos últimos blocos usa uma GPU se disponível. Reservar cerca de 600 MiB para os pesos e o tokenizador, além das dependências. O PyTorch vem instalado no Kaggle.
@@ -32,13 +32,16 @@ add(
 )
 add(
     "markdown",
-    "## 1 · Preparar a experiência\nO conteúdo desta célula é gerado a partir dos módulos de treino e dos quatro CSV.",
+    "## 1 · Preparar a experiência\nO conteúdo desta célula é gerado a partir dos módulos de treino e dos cinco CSV.",
 )
 files = {
     f: f"{(ROOT / f).read_text(encoding='utf8')}"
     for f in [
         "training/train.py",
         "training/speech.py",
+        "training/neural.py",
+        "training/pilot.py",
+        "datasets/pilot.csv",
         "datasets/speech.csv",
         "training/selective.py",
         "training/finetune.py",
@@ -96,17 +99,30 @@ for depth in depths:
     subprocess.run([sys.executable, "training/verify.py", str(trial)], cwd=lab, check=True)
     report = json.loads((trial / "detector.json").read_text())
     print(depth, report["seconds"], report["peak_cuda_bytes"], report["calibration"]["selected"])
-    shutil.copyfile(trial / "results.zip", root / f"CAMOES_08a4_depth_{depth}.zip")""",
+    shutil.copyfile(trial / "results.zip", root / f"CAMOES_08a9_depth_{depth}.zip")""",
 )
 add(
     "markdown",
-    "## 4 · Verificar e exportar\nGuardar o ZIP de resultados. Os pesos externos do encoder ficam fora deste arquivo.",
+    "## 4 · Distinguir ordens, perguntas, comentários e negações\nOito épocas nos dois últimos blocos. O ensaio compara os resultados antes e depois de recarregar os pesos. As frases pertencem ao conjunto sintético.",
+)
+add(
+    "code",
+    """subprocess.run([sys.executable, "training/neural.py"], cwd=lab, env=env, check=True)
+subprocess.run([sys.executable, "training/pilot.py"], cwd=lab, env=env, check=True)
+neural = out / "neural"
+print((neural / "neural.json").read_text())
+print((neural / "pilot.json").read_text())
+print(shutil.copyfile(neural / "results.zip", root / "CAMOES_08a9_enunciados.zip"))""",
+)
+add(
+    "markdown",
+    "## 5 · Verificar e exportar\nGuardar o ZIP de resultados. Os pesos externos do encoder ficam fora deste arquivo.",
 )
 add(
     "code",
     """import shutil
 subprocess.run([sys.executable, "training/verify.py", str(out)], cwd=lab, check=True)
-print(shutil.copyfile(lab / "depth_2/results.zip", root / "CAMOES_08a4_resultados.zip"))""",
+print(shutil.copyfile(lab / "depth_2/results.zip", root / "CAMOES_08a9_resultados.zip"))""",
 )
 notebook = {
     "nbformat": 4,

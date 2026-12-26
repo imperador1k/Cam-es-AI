@@ -1,0 +1,33 @@
+text,expected,prediction
+"Ó Camões, abre aí o Spotify para a malta",command,command
+"Ó Camões, sabes se o Spotify está aberto",question,question
+"Ó Camões, o Spotify está sempre a encravar",conversation,question
+"Ó Camões, não abras o Spotify agora",negation,negation
+Dá mais um nadinha de som,command,command
+Foste tu que deste mais som,question,conversation
+Ela pediu mais um nadinha de som,conversation,conversation
+Não dês mais som que os miúdos dormem,negation,negation
+Faz lá uma pausa no que está a dar,command,command
+Quem fez pausa no que estava a dar,question,conversation
+Ainda bem que fizeste uma pausa,conversation,conversation
+Nem faças pausa que isto está a acabar,negation,negation
+Salta lá para a que vem a seguir,command,command
+Qual era a música que vinha a seguir,question,conversation
+Preferia a canção que vinha a seguir,conversation,conversation
+Não mudes para a que vem a seguir,negation,negation
+Mostra aí os jogos que dão para dois,command,command
+Qual foi o último jogo que jogámos a dois,question,conversation
+Costumamos jogar a dois depois de jantar,conversation,conversation
+Ainda não quero ver os jogos para dois,negation,negation
+Põe o volume nos vinte e tal,command,command
+O volume já está nos vinte e tal,question,question
+O volume ficou nos vinte e tal,conversation,conversation
+Não quero o volume nos vinte e tal,negation,negation
+Leva-me lá para o menu da sala,command,command
+Aquele é o menu da sala,question,question
+O menu da sala mudou outra vez,conversation,conversation
+Não voltes já ao menu da sala,negation,negation
+Põe lá a televisão a dar a rádio,command,question
+Desde quando é que a televisão dá rádio,question,question
+Ontem ouvimos rádio pela televisão,conversation,conversation
+Deixa estar a televisão sem rádio,negation,negation
