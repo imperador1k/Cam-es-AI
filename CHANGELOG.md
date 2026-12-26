@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## 0.8.0a4 · Em desenvolvimento
+## 0.8.0a5
+
+- Painel para TV, guia móvel offline e sugestões por categoria quando um pedido falha.
+- Voz por botão com ALSA, whisper.cpp e leitura opcional por eSpeak NG.
+- Correção guiada, comparação de sugestões, preferência musical e alteração temporária do volume.
+- Ensaio com cinco pedidos sintéticos e dois modelos de voz.
+
+## 0.8.0a4
 
 - Aprendizagem pessoal por exemplos em SQLite, revisão voluntária, comparação, reversão e eliminação.
 - Sugestões locais com confirmação de um só uso e verificação antes da simulação.

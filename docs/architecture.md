@@ -17,7 +17,11 @@
 | `confirmation_required` | Confirmação da aplicação escolhida ou de um plano de fecho |
 | `maintenance_required` | Pedido de manutenção, sem autorização concedida |
 | `cancelled` | Contexto local limpo |
-| `rejected` | Entrada fora da gramática ou inválida |
+| `rejected` | Entrada inválida ou rejeitada pela sessão |
+| `help` | A interface mostra uma categoria e opções após um pedido de ajuda ou uma rejeição da gramática |
+| `info` | Mensagem sobre preferências ou aprendizagem local |
+
+A camada `Assistant` recebe pedidos do painel e do terminal. Pedir ajuda invalida a confirmação anterior. Uma escolha numerada da lista passa de novo pela interpretação. A voz usa o mesmo percurso, com bloqueio adicional das confirmações de escrita. Para regenerar o guia portátil usa `PYTHONPATH=src python scripts/guide.py`.
 
 ## Diálogo de um só uso
 

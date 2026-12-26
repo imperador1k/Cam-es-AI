@@ -48,3 +48,7 @@ A expressão de origem deve ser curta, com pelo menos duas palavras. O filtro ex
 ## Privacidade
 
 Os exemplos são guardados em `$XDG_DATA_HOME/camoes/feedback.sqlite3`, ou em `~/.local/share/camoes/feedback.sqlite3` por defeito. A base contém texto legível e usa permissões 0600 em Linux. O processo não transmite os exemplos ao GitHub, ao Kaggle ou a um serviço remoto. Guarda apenas frases que possas manter nesse computador. Os filtros não detetam todos os dados pessoais. A eliminação local não apaga cópias de segurança externas.
+
+## Na sala
+
+O [painel](sala.md) permite corrigir e rever com o comando. A aplicação e o volume habituais ficam na mesma base de dados, separados dos exemplos. A preferência é comum a quem usar a mesma conta local. No modo `--chat`, `/limpar` elimina também a preferência. Após confirmação, `/exportar` imprime apenas contagens por intenção aprovada em JSON, sem frases, argumentos, datas ou identificadores. As contagens podem revelar hábitos. Não permitem reconstruir um conjunto de treino personalizado.

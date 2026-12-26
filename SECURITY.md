@@ -1,8 +1,8 @@
 # Segurança e privacidade
 
-Esta versão funciona em simulação. Não executa processos a partir de pedidos, não escuta o microfone, não expõe portas e não conserva um histórico persistente da sessão. O terminal pode guardar comandos no histórico da shell. Para pedidos privados, usa o modo interativo.
+Esta versão funciona em simulação. Não executa os planos, não expõe portas e não conserva um histórico persistente da sessão. O botão Falar inicia arecord no Acer. O whisper-cli recebe o áudio em memória no Linux. A opção --speak usa espeak-ng. Instala binários e modelos de confiança. A transcrição de --audio aparece no terminal. O terminal pode guardar comandos no histórico da shell. Para pedidos privados, usa o modo interativo.
 
-A recolha por `/ensinar` ou `/corrigir` depende de consentimento por exemplo. A [base SQLite local](docs/learning.md) guarda os pares em texto legível. Não introduzir segredos. A revisão e a ativação são manuais. O modo JSON não utiliza dados pessoais. Nunca adicionar ficheiros SQLite ou cópias de segurança ao Git.
+A recolha no painel ou por `/ensinar` ou `/corrigir` depende de consentimento por exemplo. A [base SQLite local](docs/learning.md) guarda os pares em texto legível. Não introduzir segredos. A revisão e a ativação são manuais. O modo JSON não utiliza dados pessoais. Nunca adicionar ficheiros SQLite ou cópias de segurança ao Git.
 
 O laboratório grava previsões e textos dos conjuntos de avaliação. A experiência MiniLM transfere o encoder e o tokenizador de uma revisão fixa e verifica os respetivos resumos SHA-256. A inferência dos exemplos é local. Não publiques gravações, credenciais, dados pessoais ou relatórios com pedidos privados.
 

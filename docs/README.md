@@ -4,6 +4,7 @@
 
 | Objetivo | Leitura |
 |---|---|
+| Usar a TV, o comando e a voz | [Sala](sala.md) |
 | Ensinar expressões pessoais | [Aprendizagem local](learning.md) |
 | Seguir um pedido até à resposta | [Arquitetura e contratos](architecture.md) |
 | Comparar o classificador e a sessão | [Avaliação](evaluation.md) |
@@ -11,7 +12,7 @@
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a4
+## Estado da versão 0.8.0a5
 
 | Área | Estado | Próxima verificação |
 |---|---|---|

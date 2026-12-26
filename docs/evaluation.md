@@ -137,3 +137,16 @@ python benchmarks/legacy.py /caminho/camoes07_modelo.zip
 | [BERTimbau Base](https://huggingface.co/neuralmind/bert-base-portuguese-cased) | MIT | Variante base treinada em português brasileiro. O desempenho em pt-PT carece de medição. |
 
 A seleção inicial favoreceu uma representação de frases já disponível em ONNX quantizado. Apenas o MiniLM foi executado. O tamanho em disco não determina a memória residente. A comparação no Acer deve medir arranque, RAM, latências e interferência com aplicações multimédia.
+
+## Voz na Alpha 5
+
+Ensaio exploratório em CPU Linux com duas threads, whisper.cpp v1.8.2, eSpeak NG em português a 145 palavras por minuto e ffmpeg. Executar na raiz com `PYTHONPATH=src python benchmarks/voice.py "$CAMOES_MODEL"` para cada [modelo multilingue](https://huggingface.co/ggerganov/whisper.cpp). A mediana inclui carregar o modelo a cada pedido. O pico é o maior RSS de qualquer processo filho do ensaio, incluindo a síntese e a conversão. Não representa a memória total do painel.
+
+| Modelo | Pedidos entendidos diretamente | Mediana de transcrição | Pico de processo filho |
+|---|---:|---:|---:|
+| Tiny | 1/5 | 3,32 s | 279,7 MiB |
+| Base | 2/5 | 5,79 s | 279,7 MiB |
+
+Ambos reconheceram «Ajuda». Base reconheceu também «Lista de comandos». Transcreveu a frase longa como «Camões, dá-me a lista do mundo». O painel abriu por falta de compreensão, pelo que este caso conta como falha. Nenhum modelo interpretou corretamente «Baixa o volume» ou «Abre o Spotify». A amostra de uma voz sintética não mede a precisão para falantes portugueses. Falta medir a latência, o ruído e a memória no Acer com a tampa fechada.
+
+O [catálogo do Vosk](https://alphacephei.com/vosk/models) inclui modelos para português. Ficam como alternativa a comparar com as mesmas gravações consentidas de português europeu. Não foram executados nesta versão.

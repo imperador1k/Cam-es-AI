@@ -6,10 +6,10 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_4-c48227)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_5-c48227)
 ![Modo](https://img.shields.io/badge/modo-simulação-6553a3)
 
-[Começar](#começar) · [Ensinar](docs/learning.md) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
+[Sala e voz](docs/sala.md) · [Começar](#começar) · [Ensinar](docs/learning.md) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
 
 </div>
 
@@ -18,6 +18,16 @@
 O CAMÕES divide o pedido em duas operações, identifica a aplicação e valida a variação do volume. Se uma das operações falhar a validação, rejeita o plano inteiro. A versão atual mostra o que faria e deixa o sistema intacto.
 
 O projeto nasceu para o [ADEGA OS](https://github.com/imperador1k/ADEGA-OS), um centro multimédia sobre Arch Linux. O equipamento de destino tem um Intel Core i3-6006U e 4 GB de RAM. A interpretação por regras funciona offline com a biblioteca padrão de Python. O laboratório de aprendizagem automática instala-se em separado.
+
+## Alpha 5 · Usar na televisão
+
+**«Camões, dá-me a lista de comandos.»** O painel mostra oito categorias. Se o pedido falhar, apresenta sugestões que podes escolher com o comando. Para ensinar uma expressão usa **Corrigir**. Para guardar uma aplicação e um volume escolhe **Define o habitual**.
+
+[![Painel de simulação do CAMÕES na televisão](docs/sala.png)](docs/sala.md)
+
+Depois da instalação, abre o painel com `camoes --tv`. O modo de voz por botão é opcional e experimental. No ensaio sintético, **«Ajuda»** foi o pedido mais fiável nos dois modelos. O painel também funciona só com as setas e OK.
+
+[Configurar a sala e o microfone](docs/sala.md) · [Guia HTML para o telemóvel](docs/comandos.html) · [Medições de voz](docs/evaluation.md#voz-na-alpha-5)
 
 ## Começar
 
@@ -124,7 +134,7 @@ Os classificadores públicos continuam em avaliação. A conversa combina regras
 
 | Diretório | Conteúdo |
 |---|---|
-| [src/camoes](src/camoes) | Gramática, catálogo, sessões e interface de terminal |
+| [src/camoes](src/camoes) | Gramática, sessões, terminal, painel e voz |
 | [tests](tests) | Testes de regressão e casos críticos |
 | [datasets](datasets/README.md) | Proveniência, etiquetas e divisões |
 | [training](training/README.md) | Treino, exportação e verificação local |
@@ -140,6 +150,6 @@ python benchmarks/simulation.py
 python benchmarks/personal.py
 ```
 
-A próxima etapa é recolher pedidos espontâneos com consentimento e avaliar a rejeição de frases ambíguas. Voz, controlo real do ADEGA OS e medições no Acer permanecem em investigação.
+A próxima etapa é recolher pedidos espontâneos com consentimento e avaliar a rejeição de frases ambíguas. A voz ainda requer validação no Acer. O controlo real do ADEGA OS permanece em investigação.
 
 [Estado e roteiro](docs/README.md) · [Segurança](SECURITY.md) · [Alterações](CHANGELOG.md)
