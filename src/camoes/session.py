@@ -1,12 +1,17 @@
-"""Contexto por sessão e validação integral antes de devolver um plano."""
+"""Máquina de estados local. Confirmar só permite devolver uma simulação."""
 
 import re
 from dataclasses import asdict
 from time import monotonic
 
-from .catalog import Action, conflicts, valid
-from .language import normalize, parse
-from .patterns import clarification
+from .catalog import ALIASES
+from .dialogue import CANCEL, Pending, confirmation, music_choice, prompt
+from .intent import Intent, plan
+from .language import normalize, number, parse
+
+SEPARATOR = re.compile(
+    r" e (?:depois )?(?!um\b|dois\b|tres\b|quatro\b|cinco\b|seis\b|sete\b|oito\b|nove\b)"
+)
 
 
 class Session:
@@ -15,44 +20,89 @@ class Session:
         self.ttl = ttl
         self.mentioned = None
         self.expires = 0.0
+        self._pending: Pending | None = None
+
+    def _ask(self, pending: Pending, now: float) -> dict:
+        self._pending = pending
+        self.expires = now + self.ttl
+        return {
+            "status": "confirmation_required"
+            if pending.kind in ("music_confirm", "close")
+            else "clarify",
+            "question": pending.question,
+        }
+
+    def _finish(
+        self, intents: tuple[Intent, ...], now: float, confirmed: bool = False
+    ) -> dict:
+        steps = plan(intents)
+        if not steps:
+            return {"status": "rejected"}
+        if not confirmed and any(s.action == "app.close" for s in steps):
+            reply = self._ask(
+                Pending(
+                    "close", "Confirmas a simulação deste plano de fecho?", intents
+                ),
+                now,
+            )
+        else:
+            reply = {"status": "simulated"}
+            apps = [s.args["id"] for s in steps if s.action == "app.launch"]
+            if len(apps) == 1:
+                self.mentioned = apps[0]
+                self.expires = now + self.ttl
+        reply["steps"] = [asdict(s) for s in steps]
+        return reply
 
     def request(self, text: str) -> dict:
         now = self.clock()
         previous = self.mentioned if now < self.expires else None
-        self.mentioned = None
+        pending = self._pending if now < self.expires else None
+        self.mentioned = self._pending = None
         if not text or len(text) > 240:
             return {"status": "rejected"}
         command = normalize(text)
-        if command in ("cancela", "esquece", "afinal esquece aquilo que te pedi"):
+        if command in CANCEL:
             return {"status": "cancelled"}
         if command in ("abre o terminal", "abre terminal", "inicia o terminal"):
             return {"status": "maintenance_required"}
-        if question := clarification(command):
-            return {"status": "clarify", "question": question}
+        if pending:
+            if pending.kind in ("music", "music_confirm") and (
+                choice := music_choice(command)
+            ):
+                return self._ask(choice, now)
+            if pending.kind == "target":
+                app = ALIASES.get(re.sub(r"^(?:o|a) ", "", command))
+                if app:
+                    return self._finish(
+                        (Intent("close_app", {"application": app}),), now
+                    )
+            if pending.kind == "level":
+                value = number(re.sub(r"(?: ?%| por cento)$", "", command))
+                if value is not None:
+                    return self._finish((Intent("set_volume", {"level": value}),), now)
+            if answer := confirmation(command, pending):
+                return self._finish(answer, now, confirmed=True)
+        if question := prompt(command):
+            return self._ask(question, now)
         if re.search(r"\b(nao|nunca|nem|se|ou|afinal|cancela|evita|exceto)\b", command):
             return {"status": "rejected"}
         if command in ("fecha isso", "agora fecha isso", "fecha essa aplicacao"):
             if not previous:
-                return {"status": "clarify"}
-            return {"status": "clarify", "mentioned": previous}
-        parts = re.split(
-            r" e (?:depois )?(?!um\b|dois\b|tres\b|quatro\b|cinco\b|seis\b|sete\b|oito\b|nove\b)",
-            command,
-        )
-        if len(parts) > 3:
-            return {"status": "rejected"}
-        plan: list[Action] = []
-        for part in parts:
-            step = parse(part)
-            if step is None or not valid(step) or conflicts(plan, step):
+                return self._ask(Pending("target", "Que aplicação queres fechar?"), now)
+            reply = self._ask(
+                Pending(
+                    "close",
+                    f"Confirmas o fecho de {previous}?",
+                    (Intent("close_app", {"application": previous}),),
+                ),
+                now,
+            )
+            return {**reply, "mentioned": previous}
+        intents = []
+        for part in SEPARATOR.split(command):
+            intent = parse(part)
+            if not intent:
                 return {"status": "rejected"}
-            plan.append(step)
-        if len(plan) == 1 and plan[0].action == "app.launch":
-            self.mentioned = plan[0].args["id"]
-            self.expires = now + self.ttl
-        return {
-            "status": "confirmation_required"
-            if any(s.action == "app.close" for s in plan)
-            else "simulated",
-            "steps": [asdict(s) for s in plan],
-        }
+            intents.append(intent)
+        return self._finish(tuple(intents), now)

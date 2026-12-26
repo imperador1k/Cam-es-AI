@@ -75,23 +75,40 @@ class SimulationTests(unittest.TestCase):
 
     def test_context(self):
         self.ask("abre a Steam")
-        self.assertEqual(Session().request("fecha isso"), {"status": "clarify"})
         self.assertEqual(
-            self.ask("fecha isso"), {"status": "clarify", "mentioned": "steam"}
+            Session().request("fecha isso"),
+            {"status": "clarify", "question": "Que aplicação queres fechar?"},
         )
-        self.assertEqual(self.ask("fecha isso"), {"status": "clarify"})
+        self.assertEqual(
+            self.ask("fecha isso"),
+            {
+                "status": "confirmation_required",
+                "mentioned": "steam",
+                "question": "Confirmas o fecho de steam?",
+            },
+        )
+        self.assertEqual(
+            self.ask("fecha isso"),
+            {"status": "clarify", "question": "Que aplicação queres fechar?"},
+        )
 
     def test_expiry(self):
         now = 0
         session = Session(clock=lambda: now)
         session.request("abre o kodi")
         now = 60
-        self.assertEqual(session.request("fecha isso"), {"status": "clarify"})
+        self.assertEqual(
+            session.request("fecha isso"),
+            {"status": "clarify", "question": "Que aplicação queres fechar?"},
+        )
 
     def test_cancel(self):
         self.ask("abre o kodi")
         self.assertEqual(self.ask("cancela"), {"status": "cancelled"})
-        self.assertEqual(self.ask("fecha isso"), {"status": "clarify"})
+        self.assertEqual(
+            self.ask("fecha isso"),
+            {"status": "clarify", "question": "Que aplicação queres fechar?"},
+        )
 
     def test_restricted(self):
         self.assertEqual(

@@ -3,7 +3,8 @@
 import re
 import unicodedata
 
-from .catalog import ALIASES, Action
+from .catalog import ALIASES
+from .intent import Intent
 from .patterns import match_family
 
 UNITS = [
@@ -74,45 +75,45 @@ INFINITIVES = {
     "pausar": "pausa",
 }
 PHRASES = {
-    "audio.mute": (
+    "mute": (
         "poe isto sem som",
         "tira o som",
         "silencia",
         "corta o som",
         "desativa o audio",
     ),
-    "audio.unmute": (
+    "unmute": (
         "sai do silencio",
         "repoe o som",
         "volta a dar som",
         "ativa o som",
     ),
-    "system.disk": (
+    "storage": (
         "quanto espaco ainda tenho no computador",
         "quanto espaco livre tenho",
         "mostra o espaco livre",
     ),
-    "system.temperature": (
+    "temperature": (
         "que temperatura tem o processador",
         "mostra a temperatura",
         "qual a temperatura do processador",
     ),
-    "system.ram": ("quanta memoria tenho", "mostra a ram", "ver memoria disponivel"),
-    "app.home": ("volta ao menu", "volta ao inicio", "regressa ao menu"),
-    "games.list": ("lista os jogos", "mostra os jogos", "lista os jogos instalados"),
-    "media.pause": ("pausa", "pausa a musica", "pausa o video"),
-    "media.resume": ("continua a musica", "retoma", "retoma a musica"),
+    "memory": ("quanta memoria tenho", "mostra a ram", "ver memoria disponivel"),
+    "home": ("volta ao menu", "volta ao inicio", "regressa ao menu"),
+    "find_games": ("lista os jogos", "mostra os jogos", "lista os jogos instalados"),
+    "pause": ("pausa", "pausa a musica", "pausa o video"),
+    "resume": ("continua a musica", "retoma", "retoma a musica"),
 }
-EXACT = {phrase: Action(key) for key, phrases in PHRASES.items() for phrase in phrases}
+EXACT = {phrase: Intent(key) for key, phrases in PHRASES.items() for phrase in phrases}
 for phrase, op in [
     ("proxima musica", "next"),
     ("musica anterior", "previous"),
     ("play pause", "play_pause"),
 ]:
-    EXACT[phrase] = Action("media.transport", {"operation": op})
+    EXACT[phrase] = Intent("transport", {"direction": op})
 
 
-def parse(text: str) -> Action | None:
+def parse(text: str) -> Intent | None:
     text = re.sub(
         r"^(?:faz o favor de|consegues|podes|queria|quero) (?:lancar|iniciar|abrir) ",
         "abre ",
@@ -127,32 +128,34 @@ def parse(text: str) -> Action | None:
     )
     if text in EXACT:
         step = EXACT[text]
-        return Action(step.action, step.args.copy())
+        return Intent(step.name, step.entities.copy())
     if (
         m := re.fullmatch(
             r"(abre|abre-me|inicia|lanca|podes abrir|quero abrir|fecha) (?:o |a )?(.+)",
             text,
         )
     ) and (app := ALIASES.get(m[2])):
-        return Action("app.close" if m[1] == "fecha" else "app.launch", {"id": app})
+        return Intent(
+            "close_app" if m[1] == "fecha" else "open_app", {"application": app}
+        )
     if m := re.fullmatch(
         r"(?:mostra-me|mostra|lista) (?:os )?jogos para (.+) (?:pessoas|jogadores)",
         text,
     ):
-        return Action("games.list", {"players": number(m[1])})
+        return Intent("find_games", {"players": number(m[1])})
     if m := re.fullmatch(
         r"(?:mete|poe|define|ajusta|coloca|deixa|quero) (?:o |a )?(?:som|volume|musica|audio) (?:a|nos|para|em) (.+?)(?: ?%| por cento)?",
         text,
     ):
-        return Action("audio.set", {"percent": number(m[1])})
+        return Intent("set_volume", {"level": number(m[1])})
     if m := re.fullmatch(
         r"(sobe|aumenta|baixa|reduz|desce) (?:la )?(?:um bocadinho )?(?:o )?(?:som|volume|audio)(?: (?:em )?(.+?)(?: pontos?)?)?",
         text,
     ):
         amount = number(m[2]) if m[2] else 5
         if amount is not None and amount >= 0:
-            return Action(
-                "audio.volume",
-                {"delta": amount if m[1] in ("sobe", "aumenta") else -amount},
+            return Intent(
+                "change_volume",
+                {"points": amount if m[1] in ("sobe", "aumenta") else -amount},
             )
     return match_family(text)

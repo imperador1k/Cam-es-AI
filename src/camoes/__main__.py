@@ -1,16 +1,19 @@
 import json
 import sys
 
+from .replies import render
 from .session import Session
 
 
 def main():
     session = Session()
+    chat = sys.argv[1:] == ["--chat"]
 
     def show(text):
-        print(json.dumps(session.request(text), ensure_ascii=False))
+        reply = session.request(text)
+        print(render(reply) if chat else json.dumps(reply, ensure_ascii=False))
 
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 1 and not chat:
         show(" ".join(sys.argv[1:]))
         return
     print("CAMÕES · Simulação local · Enter para sair")

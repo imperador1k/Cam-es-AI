@@ -29,6 +29,13 @@ class DialogueTests(unittest.TestCase):
             self.assertEqual(reply["status"], "clarify")
             self.assertIn("question", reply)
             self.assertNotIn("steps", reply)
+            answer = session.request("sim")
+            if "ouvir" in phrase:
+                self.assertEqual(answer, {"status": "rejected"})
+            else:
+                self.assertEqual(
+                    answer["steps"][0]["args"], {"delta": 5 if "ouve" in phrase else -5}
+                )
             self.assertEqual(session.request("sim"), {"status": "rejected"})
 
     def test_polite(self):
