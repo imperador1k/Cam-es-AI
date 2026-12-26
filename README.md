@@ -6,7 +6,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_7-c48227)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_8-c48227)
 ![Modo](https://img.shields.io/badge/modo-simulação-6553a3)
 
 [Sala e voz](docs/sala.md) · [Começar](#começar) · [Ensinar](docs/learning.md) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
@@ -19,7 +19,21 @@ O CAMÕES divide o pedido em duas operações, identifica a aplicação e valida
 
 O projeto nasceu para o [ADEGA OS](https://github.com/imperador1k/ADEGA-OS), um centro multimédia sobre Arch Linux. O equipamento de destino tem um Intel Core i3-6006U e 4 GB de RAM. A interpretação por regras funciona offline com a biblioteca padrão de Python. O laboratório de aprendizagem automática instala-se em separado.
 
-## Alpha 7 · Preparar a sala
+## Alpha 8 · Pedidos em português corrente
+
+| Tu | O CAMÕES simula |
+|---|---|
+| Somos quatro, o que podemos jogar? | Listar jogos para quatro jogadores |
+| E para duas pessoas? | Repetir a pesquisa para duas pessoas |
+| Põe o volume a metade | Definir o volume para 50% |
+| Baixa mais dois | Reduzir dois pontos |
+| Afinal nos vinte e cinco | Definir o volume para 25% |
+
+O contexto de jogos ou volume vale para a resposta seguinte durante 60 segundos. Outro assunto ou «cancela» interrompe a sequência. «Mais dois» aumenta o volume em dois pontos. Para o reduzir outra vez, diz «baixa mais dois».
+
+Nos testes históricos, a gramática passou de 66 para 155 pedidos simulados com a etiqueta correta em 250. As 100 frases negativas continuaram a ser recusadas. [Consultar os testes de texto e as limitações](docs/evaluation.md#alpha-8--português-de-sala).
+
+## Preparar a sala
 
 Na raiz do projeto, em Linux com Python 3.10+ e Tk, instala o painel na tua conta e abre-o.
 

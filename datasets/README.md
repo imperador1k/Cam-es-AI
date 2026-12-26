@@ -34,3 +34,9 @@ O laboratório reúne agora 1 406 exemplos de treino e 350 para validação, cal
 [speech.csv](speech.csv) contém 54 grupos sintéticos com uma ordem, uma pergunta informativa, uma observação e uma negação por grupo. O separador é o ponto e vírgula. As etiquetas correspondem à finalidade da frase. Uma pergunta de cortesia que pede uma ação pertence a `command`.
 
 Há 168 exemplos de treino em sete famílias e 48 de teste em duas famílias reservadas, cinema e rede. O carregador verifica repetições e separação por família neste ficheiro. O ensaio é autónomo e não soma estes exemplos às 36 classes do treino histórico. A base de correções pessoais não faz parte dos dados públicos.
+
+## Alpha 8 · Sala e temas de avaliação
+
+[room.csv](room.csv) contém 74 casos sintéticos de regressão com campos separados por ponto e vírgula. Cada linha começa numa sessão nova. Quando existe, o campo `context` é o pedido anterior. O campo `action` identifica uma operação ou um estado da sessão e `argument` especifica o valor esperado. As 44 situações de pedido e 30 situações de recusa servem para testar regras. Não entram no treino.
+
+Acrescentámos 24 grupos de quatro frases a `speech.csv` para treino e 12 para a divisão `unseen`. O laboratório usa 264 frases de treino, 48 de regressão histórica e 48 de novos temas. As famílias ficam separadas entre divisões deste CSV. A comparação de duplicados ignora acentos e pontuação. Nenhum exemplo provém de gravações ou correções pessoais.

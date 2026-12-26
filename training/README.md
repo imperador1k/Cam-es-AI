@@ -58,3 +58,7 @@ O ZIP inclui métricas, previsões por frase, manifesto SHA-256, parâmetros lin
 O treino usa regressão logística com pesos de classe equilibrados e C igual a 10. A representação TF-IDF combina palavras, pares de palavras e n-gramas de caracteres de 3 a 5. Na experiência de transferência, o encoder quantizado permanece congelado. A média dos tokens válidos é normalizada pela norma L2. Só se treina o classificador final. Os dois métodos usam a mesma normalização e apenas o treino ajusta o vocabulário TF-IDF.
 
 [Resultados e limitações](../docs/evaluation.md) · [Dados](../datasets/README.md)
+
+### Alpha 8
+
+O classificador de enunciados acrescenta ao TF-IDF de caracteres um segundo vetor com palavras e pares das duas primeiras palavras. O ficheiro `speech.json` separa as métricas de `test` e `unseen` dentro de cada método. A coluna `consensus` de `speech.csv` mostra se todos os métodos executados previram uma ordem. Confirma `consensus.methods` antes de comparar experiências. Sem `--encoder`, apenas os dois métodos TF-IDF participam. A verificação de 350 previsões em `verify.py` corresponde à tarefa histórica de 36 etiquetas.

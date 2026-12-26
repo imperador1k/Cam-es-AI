@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.8.0a8
+
+- Respostas curtas com contexto de jogos e volume durante um turno.
+- Novas formas de pedir música, abrir aplicações e consultar o sistema em português europeu.
+- Correção de perguntas com «é» e de pedidos de pausa interpretados como volume.
+- 74 casos de sala, 144 frases de classificação e notebook Kaggle atualizado.
+
 ## 0.8.0a7
 
 - Instalação por utilizador, modelo Base Q5_1 verificado e descodificação rápida opcional.

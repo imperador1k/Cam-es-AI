@@ -174,3 +174,32 @@ PYTHONPATH=src python benchmarks/voice.py "$HOME/.local/share/camoes/models/ggml
 | Base Q5_1 com janela de áudio reduzida, descartada | 1/5 | 3,84 s | 134,0 MiB |
 
 A descodificação rápida reconheceu os três pedidos de ajuda. Voltou a falhar «Baixa o volume» e «Abre o Spotify». A mediana do painel com entrada WAV simulada foi de 7,5 s, com os mesmos 3/5 acertos. A carga do computador variou entre ensaios. Não é uma medição no Acer nem uma estimativa de precisão com falantes reais.
+
+## Alpha 8 · Português de sala
+
+### Simulador
+
+| Verificação textual | Alpha 7 | Alpha 8 |
+|---|---:|---:|
+| Pedidos históricos com uma operação simulada e etiqueta correta | 66/250 | 155/250 |
+| Negativos históricos recusados | 100/100 | 100/100 |
+| Pedidos de sala com resultado esperado | 8/44 | 44/44 |
+| Negativos de sala recusados | 30/30 | 30/30 |
+
+A referência da Alpha 7 é o commit `5070dba`. O teste histórico percorre as divisões fora do treino em commands, contrast e probes. Exige uma simulação de um passo com a etiqueta esperada. Não valida todos os argumentos. Perguntas de confirmação, pedidos de manutenção e aplicações fora do catálogo não contam como simulações corretas. As 95 frases restantes não produziram um plano simulado.
+
+O [ensaio de sala](../datasets/room.csv) compara a operação e os argumentos exatos ou o estado esperado. Uma pergunta de confirmação tem de chegar sem plano. Reproduzir com `PYTHONPATH=src python benchmarks/room.py`. Ver [resultado](results/alpha8/room.json). Ambos os conjuntos foram consultados para ajustar a gramática. Estes números medem regressão em texto sintético. Não medem o reconhecimento de voz, a experiência no Acer ou o desempenho em frases novas.
+
+### Classificação de enunciados
+
+Treinámos com 264 exemplos de quatro classes. No conjunto histórico de cinema e rede, a variante que inclui as duas primeiras palavras classificou corretamente 43/48 e não confundiu nenhuma das 36 frases sem ordem com um pedido. Os novos temas, meteorologia e cozinha, deram os seguintes resultados.
+
+| Modelo | Classe correta | Ordens identificadas | Outras frases confundidas com ordens |
+|---|---:|---:|---:|
+| TF-IDF de caracteres | 38/48 | 10/12 | 3/36 |
+| TF-IDF com as duas primeiras palavras | 39/48 | 10/12 | 4/36 |
+| MiniLM congelado e regressão logística | 37/48 | 7/12 | 3/36 |
+
+Numa comparação exploratória posterior, exigir unanimidade dos três classificadores identificou apenas 5 das 12 ordens e ainda classificou uma frase comum como ordem. Houve 42 abstenções em 48 exemplos. O consenso não é usado para tomar decisões no painel. Os temas publicados passam a ser material de regressão.
+
+[Previsões por frase](results/alpha8/speech.csv) · [Matrizes de confusão e métodos](results/alpha8/speech.json)
