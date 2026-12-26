@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from .catalog import ALIASES
 from .intent import Intent
 from .language import parse
+from .quantities import number
 
 MUSIC = {"spotify": "Spotify", "youtube": "YouTube", "radio": "rádio"}
 YES = re.compile(r"(?:sim|confirmo|pode ser|forca)(?:,? e (?:depois )?(.+))?")
@@ -27,9 +28,21 @@ class Pending:
     kind: str
     question: str
     intents: tuple[Intent, ...] = ()
+    choices: tuple[str, ...] = ()
 
 
 def prompt(text: str) -> Pending | None:
+    if match := re.fullmatch(
+        r"(?:mete|poe|define|ajusta|deixa) (?:o )?(?:som|volume) (?:nos|a|em|para) ([a-z0-9]+) e (?:tal|poucos)(?: por cento)?",
+        text,
+    ):
+        base = number(match[1])
+        if base is not None and 20 <= base <= 90 and base % 10 == 0:
+            return Pending(
+                "level",
+                "Que volume exato queres? Escolhe uma opção ou diz a percentagem.",
+                choices=tuple(f"{base + i}%" for i in (1, 3, 5)),
+            )
     if re.fullmatch(
         r"(?:epa,? )?(?:isto|o som|o volume) esta (?:demasiado|muito) alto", text
     ):

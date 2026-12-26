@@ -13,7 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from backend.core_v2.kiosk_bridge import KioskAgent
 from kiosk_remote import make_dispatch
-from backend.core_v2.linux_adapter import APPS
+from backend.core_v2.linux_adapter import APPS,LinuxAdapter
 path=Path(sys.argv[1])
 argv=list(APPS["camoes"])
 assert argv==[str(Path.home()/".local/bin/camoes-sala"),"--shared"]
@@ -26,7 +26,13 @@ def launch(button,name,cmd):
     window.active_app=True
     print("ok",flush=True)
 window.launch=launch
-dispatch=make_dispatch(window,{"camoes":("CAMÕES",argv)},lambda fn:fn(),None)
+def audio(argv,**options):
+    assert options["shell"] is False
+    if argv==["pactl","get-sink-volume","@DEFAULT_SINK@"]:
+        return SimpleNamespace(returncode=0,stdout="50%")
+    print(" ".join(argv),flush=True)
+    return SimpleNamespace(returncode=0,stdout="")
+dispatch=make_dispatch(window,{"camoes":("CAMÕES",argv)},lambda fn:fn(),LinuxAdapter(run=audio))
 agent=KioskAgent(dispatch,path,os.getuid()).start()
 print("ready",flush=True)
 try:
@@ -42,6 +48,9 @@ def check(android, kiosk):
     from backend.core_v2.identity import ApiError, IdentityService
     from backend.core_v2.kiosk_bridge import KioskAdapter
     from backend.core_v2.remote import RemoteEngine
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    from camoes.adega import Remote
 
     test = TestCase()
     with tempfile.TemporaryDirectory() as tmp:
@@ -75,6 +84,19 @@ def check(android, kiosk):
                 test.assertEqual(result["dispatch"], "launched")
                 test.assertFalse(result["executed"])
                 test.assertEqual(agent.stdout.readline().strip(), "ok")
+                remote = Remote.bind(engine, token)
+                for button, expected in [
+                    ("Volume − 3", "pactl set-sink-volume @DEFAULT_SINK@ 47%"),
+                    ("Volume + 3", "pactl set-sink-volume @DEFAULT_SINK@ 53%"),
+                    ("Faixa seguinte", "xdotool key XF86AudioNext"),
+                    ("Faixa anterior", "xdotool key XF86AudioPrev"),
+                    ("Reproduzir / pausa", "xdotool key XF86AudioPlay"),
+                ]:
+                    test.assertIn("enviado", remote.press(button))
+                    test.assertEqual(agent.stdout.readline().strip(), expected)
+                control.release(token, {"generation": gen})
+                control.acquire(token)
+                test.assertNotIn("enviado", remote.press("Volume + 3"))
             finally:
                 agent.stdin.close()
                 agent.wait(timeout=5)

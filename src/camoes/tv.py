@@ -7,7 +7,7 @@ import threading
 import time
 import tkinter as tk
 
-from .adega import BUTTONS
+from .adega import BUTTONS, controls_for
 from .assistant import Assistant, message
 from .guide import PAGES
 from .learning import Feedback
@@ -32,6 +32,7 @@ class Panel:
             )
         self.pages = [name for name in PAGES if not self.shared or name != "Pessoal"]
         self.test = None
+        self.expiry = None
         self.remote = remote
         self.wake = bool(getattr(args, "wake", None))
         self.detector = None
@@ -156,13 +157,36 @@ class Panel:
         widget.place(relx=x, rely=y, relwidth=w, relheight=h)
         return widget
 
+    def expire_controls(self):
+        self.expiry = None
+        if not self.busy and self.reply.get("controls"):
+            self.display(
+                {
+                    "status": "info",
+                    "message": "Tempo esgotado. Volta a abrir os controlos.",
+                }
+            )
+
     def display(self, reply):
+        if self.expiry is not None:
+            self.root.after_cancel(self.expiry)
+            self.expiry = None
         self.stop.set()
         self.manual = False
         if self.shared and reply.get("page") == "Pessoal":
             reply = self.bot.guide("Início")
         if not reply.get("testing"):
             self.test = None
+        if self.remote and (options := controls_for(reply)):
+            reply = {
+                **reply,
+                "choices": options,
+                "controls": True,
+                "message": message(reply) + " Escolhe um botão para enviar ao ADEGA.",
+            }
+        if reply.get("controls"):
+            self.control_until = time.monotonic() + 15
+            self.expiry = self.root.after(15000, self.expire_controls)
         self.reply = reply
         self.status.configure(
             text="ADEGA · CONTROLO MANUAL"
@@ -213,6 +237,11 @@ class Panel:
                 if page
                 else action
             )
+            if reply.get("controls"):
+                caption = {
+                    "Volume − 3": "Baixar 3 pontos",
+                    "Volume + 3": "Subir 3 pontos",
+                }.get(action, caption)
             b = tk.Button(
                 self.root,
                 text=caption,
@@ -333,11 +362,18 @@ class Panel:
             action == "ADEGA" or self.reply.get("controls") and i >= self.offset
         ):
             self.bot.request("cancelar")
-            info = (
-                "Estes botões enviam ações ao ADEGA."
-                if action == "ADEGA"
-                else self.remote.press(action)
-            )
+            if action == "ADEGA":
+                info = "Estes botões enviam ações ao ADEGA."
+            elif time.monotonic() >= self.control_until:
+                self.display(
+                    {
+                        "status": "info",
+                        "message": "Tempo esgotado. Volta a abrir os controlos.",
+                    }
+                )
+                return
+            else:
+                info = self.remote.press(action)
             self.display(
                 {
                     "status": "info",

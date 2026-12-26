@@ -117,3 +117,58 @@ class Controls(unittest.TestCase):
         panel.choose(panel.actions.index("ADEGA"))
         panel.choose(panel.actions.index("Volume + 3"))
         self.engine.execute.assert_called_once()
+
+    def test_role_and_generation_bound(self):
+        for role, held in (("GUEST", True), ("OWNER", False), ("ADMIN", 1)):
+            self.engine.control.status.return_value = {
+                "in_control": held,
+                "controller": {"role": role, "generation": 2},
+            }
+            with self.assertRaises(PermissionError):
+                Remote.bind(self.engine, "temporary")
+        controller = {"role": "ADMIN", "generation": 2}
+        self.engine.control.status.return_value = {
+            "in_control": True,
+            "controller": controller,
+        }
+        remote = Remote.bind(self.engine, "temporary")
+        self.assertNotIn("temporary", repr(remote))
+        controller["generation"] = 3
+        self.assertNotIn("enviado", remote.press("Faixa anterior"))
+        self.engine.execute.assert_not_called()
+
+    @unittest.skipUnless(os.getenv("DISPLAY"), "requer Xvfb")
+    def test_voice_only_offers_manual_controls(self):
+        import tkinter as tk
+
+        from camoes.tv import Panel
+
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        panel = Panel(
+            root, SimpleNamespace(windowed=True, speak=False), remote=self.remote
+        )
+        self.addCleanup(panel.close)
+        panel.send("baixa o som em oito pontos", voice=True)
+        self.assertEqual(panel.reply["choices"], ["Volume − 3", "Volume + 3"])
+        self.assertLess(panel.index, panel.offset)
+        panel.send("sim", voice=True)
+        panel.send("próxima música", voice=True)
+        self.assertNotIn("Volume + 3", panel.actions)
+        panel.control_until = 0
+        panel.choose(panel.actions.index("Faixa seguinte"))
+        self.assertNotIn("controls", panel.reply)
+        for text in (
+            "abre a Steam",
+            "mete o volume a 99",
+            "pausa a música",
+            "abre o Kodi e baixa o volume",
+        ):
+            panel.send(text, voice=True)
+            self.assertNotIn("controls", panel.reply)
+        self.engine.execute.assert_not_called()
+        panel.send("sobe o volume em seis pontos", voice=True)
+        panel.choose(panel.actions.index("Volume + 3"))
+        self.engine.execute.assert_called_once_with(
+            "sample", {"generation": 7, "action": "audio.volume", "args": {"delta": 3}}
+        )

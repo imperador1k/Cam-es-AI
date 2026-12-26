@@ -35,6 +35,10 @@ class Session:
     def question_kind(self):
         return self._pending.kind if self._pending else None
 
+    @property
+    def question_choices(self):
+        return self._pending.choices if self._pending else ()
+
     def _ask(self, pending: Pending, now: float) -> dict:
         self._pending = pending
         self.expires = now + self.ttl

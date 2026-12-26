@@ -89,3 +89,20 @@ class Colloquial(unittest.TestCase):
                 {"action": "media.pause", "args": {}},
             ],
         )
+
+    def test_inexact_level(self):
+        bot = Assistant()
+        reply = bot.request("Põe o volume nos vinte e tal", voice=True)
+        self.assertNotIn("steps", reply)
+        self.assertEqual(reply["choices"], ["21%", "23%", "25%", "Cancelar"])
+        self.assertEqual(
+            bot.request("vinte e sete por cento", voice=True)["steps"][0]["args"],
+            {"percent": 27},
+        )
+        self.assertNotIn("steps", bot.request("vinte e sete"))
+        for text in (
+            "não ponhas o volume nos vinte e tal",
+            "põe o volume nos 100 e tal",
+            "mete o som nos 30 e poucos e abre a Steam",
+        ):
+            self.assertEqual(Session().request(text), {"status": "rejected"})

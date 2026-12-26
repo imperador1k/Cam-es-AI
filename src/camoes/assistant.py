@@ -153,7 +153,8 @@ class Assistant:
             if "question" in reply:
                 options = {
                     "music": ["Spotify", "YouTube", "Rádio"],
-                    "level": ["20%", "35%", "50%"],
+                    "level": list(self.session.question_choices)
+                    or ["20%", "35%", "50%"],
                     "target": ["Kodi", "Spotify", "YouTube"],
                 }
                 reply["choices"] = options.get(self.session.question_kind, ["Sim"]) + [
