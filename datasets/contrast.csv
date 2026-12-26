@@ -189,3 +189,119 @@ holdout,advice,ignorar,Explica-me as regras dos jogos de cartas
 holdout,advice,ignorar,Ensina-me a memorizar o IP
 holdout,advice,ignorar,Qual é a melhor rádio de jazz
 holdout,advice,ignorar,Mostra como se cria uma sala de aula
+train,wish,spotify,Hoje apetecia-me ouvir música no Spotify
+train,wish,youtube,Queria ver uns vídeos no YouTube
+train,wish,radio,Estou com vontade de ouvir a rádio
+train,wish,kodi,Gostava de ver os meus filmes no Kodi
+train,wish,steam,Apetece-me ir jogar na Steam
+train,wish,lutris,Queria começar uma sessão no Lutris
+train,wish,retroarch,Apetece-me abrir o RetroArch
+train,wish,rtp,Queria acompanhar a emissão da RTP Play
+train,wish,sonic,Hoje quero uma corrida de Sonic Riders
+train,wish,pes,Quero fazer um jogo de PES com amigos
+train,wish,gta,Estou com vontade de jogar GTA
+train,wish,pcsx2,Gostava de correr o emulador PCSX2
+train,wish,terminal,Queria uma janela de terminal
+train,wish,remote,Gostava que ligasses o comando Adega Remote
+train,direct,subir,Mais alto que mal consigo ouvir
+train,direct,baixar,Baixa isto que está a incomodar
+train,direct,fixar,Regula o som para trinta e dois por cento
+train,direct,fixar,Volume nos sessenta por favor
+train,direct,mudo,Cala a música por uns minutos
+train,direct,repor,Tira isto do modo silencioso
+train,direct,alternar,Troca entre com som e sem som
+train,direct,pausa,Faz uma pausa no que está a tocar
+train,direct,retomar,Põe a tocar outra vez
+train,direct,playpause,Aciona a tecla de reprodução e pausa
+train,direct,next,Podemos passar à canção seguinte
+train,direct,previous,Deixa-me ouvir outra vez a última música
+train,direct,home,Sai daqui para o início
+train,direct,sala,Cria uma sala para nós os dois
+train,direct,fechar,Fecha lá esta aplicação
+train,direct,maximizar,Põe esta janela a ocupar tudo
+train,direct,minimizar,Manda a aplicação para a barra de tarefas
+train,direct,ip,Mostra-me o IP desta máquina na rede
+train,direct,disco,Quantos GB é que tenho livres no computador
+train,direct,ram,Queria saber a RAM que ainda sobra
+train,direct,temperatura,Em que temperatura está o CPU
+train,direct,jogos,Mostra-me os jogos que já estão instalados
+train,teaching,ignorar,Ensina o meu pai a usar a Steam
+train,teaching,ignorar,Explica como se baixa o som no Android
+train,teaching,ignorar,Há algum tutorial para iniciar o Kodi
+train,teaching,ignorar,Quero aprender a abrir o terminal
+train,teaching,ignorar,Como faço para repor o som sozinho
+train,teaching,ignorar,Quanto custa ter o YouTube Premium
+train,teaching,ignorar,Em que ano foi lançado o GTA
+train,teaching,ignorar,Que jogos estão na moda
+train,teaching,ignorar,Para que serve um emulador de PS2
+train,teaching,ignorar,É difícil mudar o estado do mute
+train,mention,ignorar,Na letra da canção diz aumenta o volume
+train,mention,ignorar,No anúncio pedem para abrir o Spotify
+train,mention,ignorar,Disse ao meu irmão para fazer pausa
+train,mention,ignorar,Ele acha que devia fechar a Steam
+train,mention,ignorar,A palavra terminal tem oito letras
+train,mention,ignorar,No vídeo dizem para carregar na faixa seguinte
+train,mention,ignorar,A televisão sugeriu ligar a rádio
+train,mention,ignorar,Escreve a expressão iniciar o Lutris
+train,mention,ignorar,Estão a falar sobre a memória do portátil
+train,mention,ignorar,A mensagem dizia para voltar ao menu
+train,caution,ignorar,Esquece o pedido de abrir o Kodi
+train,caution,ignorar,Prefiro que não abras a Steam
+train,caution,ignorar,Não me apetece jogar PES
+train,caution,ignorar,Nem vale a pena aumentar o volume
+train,caution,ignorar,Deixa a janela aberta como está
+train,caution,ignorar,Não há necessidade de tocar na música
+train,caution,ignorar,Ninguém te mandou abrir o terminal
+train,caution,ignorar,Proíbo que abras a aplicação do YouTube
+train,caution,ignorar,Por agora dispenso a rádio
+train,caution,ignorar,Não estou a pedir para minimizar a janela
+train,description,ignorar,O som ficou mais alto sozinho
+train,description,ignorar,A RAM nova chegou hoje
+train,description,ignorar,Estão a jogar na sala
+train,description,ignorar,O meu IP mudou esta semana
+train,description,ignorar,O menu deste restaurante é extenso
+train,description,ignorar,O processador está a uma temperatura normal
+train,description,ignorar,A pausa para café acabou
+train,description,ignorar,Tive de trocar o disco ontem
+train,description,ignorar,Esse programa de rádio é muito bom
+train,description,ignorar,Na minha opinião devíamos comprar o Spotify
+challenge,courtesy3,spotify,Se não te importas põe o Spotify a tocar
+challenge,courtesy3,kodi,Quando puderes inicia o Kodi
+challenge,courtesy3,radio,Se for possível põe a rádio
+challenge,courtesy3,steam,Por gentileza arranca com a Steam
+challenge,courtesy3,youtube,Quando tiveres um instante abre o YouTube
+challenge,courtesy3,home,Se faz favor regressa ao menu principal
+challenge,courtesy3,pausa,Por gentileza interrompe o vídeo
+challenge,courtesy3,repor,Se não for incómodo volta a dar som
+challenge,courtesy3,fechar,Quando der fecha a aplicação em uso
+challenge,courtesy3,retomar,Se puder ser continua a música
+challenge,context3,subir,Com este barulho de fundo preciso de mais volume
+challenge,context3,baixar,Está a acordar os vizinhos baixa lá o som
+challenge,context3,fixar,Para o filme quero o volume nos 48 por cento
+challenge,context3,mudo,Estou numa chamada põe isto sem som
+challenge,context3,next,Já ouvi esta passa à próxima música
+challenge,context3,previous,Gostei mais da outra volta à faixa anterior
+challenge,context3,disco,Antes de instalar o jogo diz quanto espaço livre resta
+challenge,context3,temperatura,Com este calor mostra os graus do processador
+challenge,context3,jogos,Somos quatro mostra os jogos disponíveis
+challenge,context3,ram,Para ver se cabe diz quanta RAM há livre
+challenge,future3,ignorar,Mais logo vou ligar o Spotify
+challenge,future3,ignorar,Estou a planear abrir o Kodi amanhã
+challenge,future3,ignorar,Quando chegar a casa vou ver o YouTube
+challenge,future3,ignorar,Depois trato eu de fechar a janela
+challenge,future3,ignorar,Logo à noite quero experimentar a Steam
+challenge,future3,ignorar,No fim do dia vou baixar o volume
+challenge,future3,ignorar,Amanhã veremos a temperatura do processador
+challenge,future3,ignorar,Um dia vou aprender a usar o terminal
+challenge,future3,ignorar,Para a semana compro um disco novo
+challenge,future3,ignorar,No intervalo vamos falar sobre jogos
+challenge,attribution3,ignorar,Quem foi que pôs a música em pausa
+challenge,attribution3,ignorar,Foste tu que aumentaste o volume
+challenge,attribution3,ignorar,Foi a Marta que abriu a Steam
+challenge,attribution3,ignorar,Sabes quem desligou o som
+challenge,attribution3,ignorar,Quem andou a ouvir rádio aqui
+challenge,attribution3,ignorar,Fui eu que te pedi para abrir o Spotify
+challenge,attribution3,ignorar,Quem é que costuma jogar GTA
+challenge,attribution3,ignorar,O que fez o Kodi voltar ao menu
+challenge,attribution3,ignorar,Quem pediu a faixa seguinte
+challenge,attribution3,ignorar,Alguém sabe porque mudou o endereço IP

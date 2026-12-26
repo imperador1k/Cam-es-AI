@@ -18,7 +18,7 @@ def extend(groups, normalize, path: Path):
             )
             key = normalize(text)
             if (
-                split not in {"train", "calibration", "holdout"}
+                split not in {"train", "calibration", "holdout", "challenge"}
                 or not family
                 or families.setdefault(family, split) != split
                 or label not in labels
@@ -29,7 +29,7 @@ def extend(groups, normalize, path: Path):
                     f"Exemplo inválido, repetido ou família partilhada: {row}"
                 )
             seen.add(key)
-            groups[split].append((text, label))
+            groups.setdefault(split, []).append((text, label))
     for split in ("calibration", "holdout"):
         if {label == "ignorar" for _, label in groups[split]} != {True, False}:
             raise ValueError(f"Faltam pedidos ou negativos em {split}")

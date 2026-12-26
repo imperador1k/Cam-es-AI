@@ -14,12 +14,12 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(
             {k: len(v) for k, v in load().items()},
             {
-                "train": 1330,
+                "train": 1406,
                 "validation": 80,
                 "regression": 80,
                 "probe": 45,
                 "calibration": 40,
-                "holdout": 65,
+                "holdout": 65,"challenge":40,
             },
         )
 
