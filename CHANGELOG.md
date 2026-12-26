@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## 0.8.0a3 · Em desenvolvimento
+## 0.8.0a4 · Em desenvolvimento
+
+- Aprendizagem pessoal por exemplos em SQLite, revisão voluntária, comparação, reversão e eliminação.
+- Sugestões locais com confirmação de um só uso e verificação antes da simulação.
+- Ensaio de quatro tipos de enunciado e 216 novas frases sintéticas.
+- Comparação automática de profundidades do MiniLM no notebook com CUDA.
+
+## 0.8.0a3
 
 - Diálogo em português com `camoes --chat`, confirmação, escolha de aplicação e alteração do volume.
 - Separação entre intenções, entidades e operações validadas em simulação.

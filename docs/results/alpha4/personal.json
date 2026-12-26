@@ -1,0 +1,66 @@
+[
+  {
+    "examples": 3,
+    "activated": true,
+    "before": [
+      6,
+      0
+    ],
+    "candidate": [
+      10,
+      0
+    ],
+    "false_suggestions": 0,
+    "missed": 6,
+    "predictions": [
+      "abre o spotify",
+      "abre o spotify",
+      "abre o kodi",
+      "ignorar",
+      "silencia",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar"
+    ]
+  },
+  {
+    "examples": 6,
+    "activated": true,
+    "before": [
+      10,
+      0
+    ],
+    "candidate": [
+      13,
+      0
+    ],
+    "false_suggestions": 0,
+    "missed": 3,
+    "predictions": [
+      "abre o spotify",
+      "abre o spotify",
+      "abre o kodi",
+      "ignorar",
+      "silencia",
+      "abre a steam",
+      "ignorar",
+      "pausa",
+      "retoma",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar",
+      "ignorar"
+    ]
+  }
+]

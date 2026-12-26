@@ -28,3 +28,9 @@ O conjunto reservado inclui convites, elipses, perguntas sobre o sistema, citaç
 A extensão de contrast.csv acrescenta 36 pedidos, 40 negativos de treino e 40 exemplos de avaliação na divisão `challenge`. Os pedidos de treino exprimem desejos e instruções diretas. Os negativos incluem explicações, citações, recusas e observações. As novas famílias de avaliação cobrem cortesia, contexto, intenção futura e atribuição de uma ação. As famílias são separadas por identificador e os dados permanecem sintéticos.
 
 O laboratório reúne agora 1 406 exemplos de treino e 350 para validação, calibração e avaliação. A divisão `challenge` já foi consultada para melhorar a gramática local. Deve passar a servir para regressão.
+
+## Alpha 4 · Tipos de enunciado
+
+[speech.csv](speech.csv) contém 54 grupos sintéticos com uma ordem, uma pergunta informativa, uma observação e uma negação por grupo. O separador é o ponto e vírgula. As etiquetas correspondem à finalidade da frase. Uma pergunta de cortesia que pede uma ação pertence a `command`.
+
+Há 168 exemplos de treino em sete famílias e 48 de teste em duas famílias reservadas, cinema e rede. O carregador verifica repetições e separação por família neste ficheiro. O ensaio é autónomo e não soma estes exemplos às 36 classes do treino histórico. A base de correções pessoais não faz parte dos dados públicos.

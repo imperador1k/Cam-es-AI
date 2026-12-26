@@ -6,10 +6,10 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_3-c48227)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_4-c48227)
 ![Modo](https://img.shields.io/badge/modo-simulação-6553a3)
 
-[Começar](#começar) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
+[Começar](#começar) · [Ensinar](docs/learning.md) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
 
 </div>
 
@@ -70,6 +70,14 @@ Simulação — abrir Spotify e depois definir o volume para 40%.
 
 Antes de confirmar podes mudar a escolha com «Afinal mete no YouTube» ou dizer «cancela». Cada pergunta vale para a resposta seguinte durante 60 segundos. A simulação de abertura não inicia a reprodução de música.
 
+## Ensinar expressões pessoais
+
+No modo `camoes --chat`, escreve «Põe a minha seleção favorita» e usa `/corrigir` para ensinar «abre o Spotify». Confirma a gravação, escolhe **t** em `/rever` e usa `/treinar` para comparar e ativar a versão local. Na próxima vez o assistente pede confirmação antes de simular a abertura.
+
+Os exemplos ficam numa base SQLite local. Não são enviados ao laboratório nem incluídos no notebook. Usa `/listar`, `/apagar`, `/limpar` ou `/repor` para gerir os dados e as versões.
+
+[Guia de aprendizagem pessoal e privacidade](docs/learning.md)
+
 ## Exemplos
 
 | Pedido | Resultado esperado |
@@ -99,17 +107,18 @@ flowchart LR
 
 A sessão conserva uma referência durante o turno seguinte, até 60 segundos. Uma aplicação mencionada pode estar fechada. O assistente pede esclarecimento antes de assumir o alvo.
 
-## Resultados da Alpha 3
+## Resultados da Alpha 4
 
-O novo ensaio inclui 20 pedidos e 20 frases de conversa sobre os mesmos temas. Os classificadores brutos reconhecem muitos pedidos mas também interpretam comentários como ordens.
+Num ensaio local com dez pedidos e seis comentários sintéticos, o índice pessoal reconheceu quatro pedidos depois dos primeiros três exemplos e sete depois de seis exemplos. Não sugeriu ações para os seis comentários. O ensaio inclui variantes muito próximas e não mede a eficácia na fala espontânea.
 
-| Experiência | Pedidos corretos | Falsos positivos |
-|---|---:|---:|
-| TF-IDF | 18/20 | 18/20 |
-| MiniLM quantizado | 16/20 | 18/20 |
-| TF-IDF com detetor MiniLM afinado | 3/20 | 0/20 |
+O laboratório comparou também quatro tipos de enunciado em 48 frases de temas reservados.
 
-O detetor recusou 17 pedidos válidos. O simulador mantém uma gramática explícita e valida o plano completo. Estes números medem classificação em frases sintéticas. O [relatório](docs/evaluation.md) separa a avaliação dos modelos e a cobertura das regras.
+| Método | Acertos totais | Ordens reconhecidas | Outras frases confundidas com ordens |
+|---|---:|---:|---:|
+| TF-IDF | 34/48 | 8/12 | 2/36 |
+| MiniLM quantizado | 34/48 | 5/12 | 1/36 |
+
+Os classificadores públicos continuam em avaliação. A conversa combina regras e sugestões pessoais sujeitas a confirmação. [Ver métodos, resultados e limitações](docs/evaluation.md).
 
 ## Explorar o projeto
 
@@ -128,6 +137,7 @@ O detetor recusou 17 pedidos válidos. O simulador mantém uma gramática explí
 ```bash
 python -m unittest discover -s tests -v
 python benchmarks/simulation.py
+python benchmarks/personal.py
 ```
 
 A próxima etapa é recolher pedidos espontâneos com consentimento e avaliar a rejeição de frases ambíguas. Voz, controlo real do ADEGA OS e medições no Acer permanecem em investigação.

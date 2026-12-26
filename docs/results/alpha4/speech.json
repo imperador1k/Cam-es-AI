@@ -1,0 +1,72 @@
+{
+  "labels": [
+    "command",
+    "question",
+    "conversation",
+    "negation"
+  ],
+  "train": 168,
+  "test": 48,
+  "tfidf": {
+    "correct": 34,
+    "macro_f1": 0.6972943722943723,
+    "confusion": [
+      [
+        8,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        10,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        5,
+        4
+      ],
+      [
+        0,
+        1,
+        0,
+        11
+      ]
+    ],
+    "false_commands": 2
+  },
+  "minilm": {
+    "correct": 34,
+    "macro_f1": 0.7060616517138256,
+    "confusion": [
+      [
+        5,
+        5,
+        2,
+        0
+      ],
+      [
+        1,
+        8,
+        3,
+        0
+      ],
+      [
+        0,
+        2,
+        10,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        11
+      ]
+    ],
+    "false_commands": 1
+  }
+}

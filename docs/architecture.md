@@ -40,6 +40,10 @@ A gramática produz uma intenção linguística com entidades. Por exemplo, `ope
 
 Cada mensagem consome a pergunta anterior antes de ser analisada. Uma correção reconhecida cria outra pergunta. Uma resposta inválida não deixa uma confirmação reutilizável. Uma instrução autónoma pode iniciar outro pedido. Uma confirmação composta só admite uma alteração de volume junto à abertura de música. A confirmação de fecho nunca admite passos adicionais. Um «sim» não concede permissões ao sistema operativo.
 
+## Sugestões pessoais
+
+No modo de conversa, uma expressão simples pode ser comparada com [exemplos revistos](learning.md). A sessão verifica primeiro o diálogo pendente, cancelamentos, restrições, pedidos de esclarecimento e negações. Uma proposta pessoal só cria uma pergunta de um turno. A resposta afirmativa exige que a correção continue ativa e que o plano passe no mesmo catálogo. Os classificadores treinados no laboratório não são carregados pelo simulador.
+
 ## Compatibilidade com o ADEGA
 
 A análise estática incidiu sobre [remote.py](https://github.com/imperador1k/ADEGA-OS/blob/defcbdc287d131c13272de5904ca6844c90fa3c1/backend/core_v2/remote.py), [linux_adapter.py](https://github.com/imperador1k/ADEGA-OS/blob/defcbdc287d131c13272de5904ca6844c90fa3c1/backend/core_v2/linux_adapter.py) e [kiosk_bridge.py](https://github.com/imperador1k/ADEGA-OS/blob/defcbdc287d131c13272de5904ca6844c90fa3c1/backend/core_v2/kiosk_bridge.py). O protocolo exige `generation`, `action` e `args`. O motor verifica o token, a geração e a função OWNER ou ADMIN. O CAMÕES não possui estas credenciais.

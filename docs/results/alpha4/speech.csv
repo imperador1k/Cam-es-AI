@@ -1,0 +1,49 @@
+text,expected,tfidf,minilm
+Prepara uma sessão de cinema,command,command,command
+Quanto tempo dura a sessão,question,question,question
+No sábado fui ao cinema,conversation,conversation,conversation
+Prefiro que não inicies a sessão,negation,negation,negation
+Ativa as legendas em português,command,question,question
+Em que língua estão as legendas,question,question,question
+Esqueci-me das legendas,conversation,negation,conversation
+Mantém as legendas desativadas,negation,question,question
+Tira cinco minutos ao temporizador,command,conversation,question
+Quando acaba o temporizador,question,question,question
+O temporizador tocou há pouco,conversation,question,conversation
+Não encurtes o temporizador,negation,negation,negation
+Podes selecionar a faixa em inglês,command,command,command
+Existe uma faixa em inglês,question,negation,question
+A faixa inglesa tem ruído,conversation,negation,question
+Deixa ficar a faixa portuguesa,negation,negation,negation
+Salta a introdução do episódio,command,command,conversation
+Qual é o número do episódio,question,question,conversation
+Ele sugeriu saltar a introdução,conversation,negation,conversation
+Não saltes a introdução,negation,negation,negation
+Muda para o modo de noite,command,conversation,question
+Já está no modo de noite,question,conversation,question
+Costumo ver séries à noite,conversation,negation,conversation
+Esquece o modo de noite,negation,negation,negation
+Desliga a rede sem fios,command,command,command
+A rede sem fios está ligada,question,question,conversation
+A rede voltou a cair,conversation,conversation,conversation
+Não desligues a rede,negation,negation,negation
+Liga o Bluetooth,command,command,conversation
+Quantos aparelhos estão emparelhados,question,question,question
+A coluna usa Bluetooth,conversation,conversation,question
+Não atives o Bluetooth,negation,negation,negation
+Procura uma coluna por perto,command,command,command
+Será que a coluna está acessível,question,question,question
+Ouvi alguém falar na coluna,conversation,conversation,conversation
+Cancela a procura da coluna,negation,negation,negation
+Emparelha o meu telefone,command,conversation,command
+Como se emparelha um telefone,question,question,command
+Vou comprar um telefone novo,conversation,conversation,conversation
+Nem penses em emparelhar isso,negation,negation,negation
+Mostra a velocidade da ligação,command,command,question
+A ligação está lenta,question,question,conversation
+A ligação melhorou bastante,conversation,command,conversation
+Dispenso o teste da ligação,negation,negation,negation
+Verifica se há atualizações,command,command,question
+Quando foi a última atualização,question,question,question
+O Pedro fez uma atualização,conversation,command,conversation
+Não instales atualizações,negation,negation,negation

@@ -2,6 +2,49 @@
 
 [Documentação](README.md) / Resultados
 
+## Alpha 4 · Aprendizagem supervisionada local
+
+### Duas rondas de ensino
+
+O [ensaio pessoal](../benchmarks/personal.py) cria uma base temporária independente. As duas rondas usam sempre os mesmos dez pedidos e seis comentários de avaliação. A primeira adiciona três pares revistos e a segunda acrescenta mais três. Os testes incluem erros ortográficos e expressões com vocabulário diferente. O índice sem exemplos ignora todos os pedidos.
+
+| Exemplos ativos | Pedidos reconhecidos | Pedidos perdidos | Comentários confundidos com pedidos | Acertos totais |
+|---:|---:|---:|---:|---:|
+| 0 | 0/10 | 10 | 0/6 | 6/16 |
+| 3 | 4/10 | 6 | 0/6 | 10/16 |
+| 6 | 7/10 | 3 | 0/6 | 13/16 |
+
+[Previsões por ronda](results/alpha4/personal.json). A avaliação mede o índice de sugestões isolado. Os exemplos e as variações são sintéticos e foram escolhidos para demonstrar o funcionamento, incluindo falhas de paráfrase. Não permitem estimar a qualidade para um utilizador real. A ativação não altera os pesos do MiniLM nem o código do simulador.
+
+### Tipos de enunciado
+
+O laboratório usa 168 exemplos de treino e 48 exemplos de teste, com 12 por categoria. Uma regressão logística recebe n-gramas de caracteres ou representações do MiniLM ONNX congelado. As famílias de cinema e rede ficam reservadas para o teste. A tarefa mede o tipo de enunciado e não a intenção específica ou a autorização de uma operação.
+
+| Modelo | Acertos | F1 macro | Ordens reconhecidas | Falsas ordens |
+|---|---:|---:|---:|---:|
+| TF-IDF | 34/48 | 0,697 | 8/12 | 2/36 |
+| MiniLM ONNX | 34/48 | 0,706 | 5/12 | 1/36 |
+
+O MiniLM confundiu cinco ordens com perguntas. No TF-IDF, quatro comentários foram classificados como negações. Os dois modelos reconheceram 11 das 12 negações. A precisão agregada esconde diferenças importantes de cobertura e nenhum deles decide ações no simulador.
+
+[Matrizes de confusão](results/alpha4/speech.json) · [Previsões por frase](results/alpha4/speech.csv)
+
+### Profundidade do detetor binário
+
+O ensaio anterior de 36 etiquetas mantém 1 406 exemplos de treino. O detetor binário avalia se a intenção TF-IDF deve ser conservada. Compara-se o ajuste de um, dois e quatro blocos com quatro épocas, semente 77 e seleção do limiar na mesma calibração. Os resultados abaixo referem-se à divisão histórica challenge. Os tempos medem a etapa de ajuste e avaliação em CPU com os pesos de base em cache.
+
+| Blocos | Parâmetros ajustados | Segundos | Limiar | Corretos em 20 pedidos | FP em 20 negativos |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1775234 | 68.59 | 0.98 | 2 | 0 |
+| 2 | 3549698 | 96.06 | 0.96 | 3 | 0 |
+| 4 | 7098626 | 177.41 | 0.97 | 2 | 1 |
+
+O ajuste de quatro blocos demorou mais e não melhorou os acertos nesta divisão. Os três detetores recusaram pelo menos 17 pedidos válidos. A redução da perda de treino não se traduziu em cobertura suficiente para os integrar na conversa.
+
+[Um bloco](results/alpha4/depth_1.json) · [Dois blocos](results/alpha4/depth_2.json) · [Quatro blocos](results/alpha4/depth_4.json)
+
+O notebook correu localmente com dependências instaladas e cache de pesos. A configuração predefinida em CPU usa dois blocos. As configurações de um e quatro blocos foram executadas separadamente em CPU para testar as três variantes. Os tempos não estimam o desempenho de uma T4. A execução no Kaggle e o teste no Acer permanecem pendentes.
+
 ## Alpha 3 · Conversa e comandos
 
 O ensaio acrescentou 76 exemplos de treino e reservou 40 frases sintéticas, com 20 pedidos de cortesia ou contextualizados e 20 menções a ações futuras ou perguntas sobre quem as realizou. A calibração manteve os 40 casos anteriores. O ajuste usou os dois últimos blocos, mais a cabeça binária, num total de 3 549 698 parâmetros treináveis. Quatro épocas em CPU com a semente 77 demoraram cerca de 105 segundos na etapa do detetor, com os pesos de base em cache.

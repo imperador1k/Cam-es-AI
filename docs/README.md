@@ -4,16 +4,18 @@
 
 | Objetivo | Leitura |
 |---|---|
+| Ensinar expressões pessoais | [Aprendizagem local](learning.md) |
 | Seguir um pedido até à resposta | [Arquitetura e contratos](architecture.md) |
 | Comparar o classificador e a sessão | [Avaliação](evaluation.md) |
 | Reproduzir as experiências | [Laboratório](../training/README.md) |
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a3
+## Estado da versão 0.8.0a4
 
 | Área | Estado | Próxima verificação |
 |---|---|---|
+| Aprendizagem pessoal | Testada com exemplos sintéticos | Validar com frases espontâneas e consentidas |
 | Interpretação textual e contexto | Testados em simulação | Pedidos espontâneos de vários falantes |
 | TF-IDF, MiniLM e detetor afinado | Executados em CPU | Reduzir as rejeições de pedidos válidos |
 | Notebook | Células Python executadas localmente | Run All no Kaggle |
