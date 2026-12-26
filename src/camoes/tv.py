@@ -6,10 +6,12 @@ import subprocess
 import threading
 import tkinter as tk
 
+from .adega import BUTTONS
 from .assistant import Assistant, message
 from .guide import PAGES
 from .learning import Feedback
 from .voice import listen
+from .wake import Detector, wait_for_call
 
 BG = "#0b1626"
 TILE = "#182b41"
@@ -20,7 +22,14 @@ DIM = "#a7bed3"
 
 
 class Panel:
-    def __init__(self, root, args):
+    def __init__(self, root, args, *, remote=None):
+        self.remote = remote
+        self.wake = bool(getattr(args, "wake", None))
+        self.detector = None
+        self.stop = threading.Event()
+        self.watching = False
+        self.manual = False
+        self.inbox = queue.Queue()
         self.root = root
         self.args = args
         self.store = Feedback()
@@ -38,7 +47,9 @@ class Panel:
         root.geometry(f"{w}x{h}")
         self.unit = max(11, int(min(w / 57, h / 32)))
         self.label("CAMÕES   /   SALA", 0.05, 0.03, 0.45, 0.06, MINT, 1.15)
-        self.label("SIMULAÇÃO LOCAL", 0.57, 0.03, 0.38, 0.06, GOLD, 0.72, "e")
+        self.status = self.label(
+            "SIMULAÇÃO LOCAL", 0.57, 0.03, 0.38, 0.06, GOLD, 0.72, "e"
+        )
         self.title = self.label("", 0.05, 0.10, 0.9, 0.085, TEXT, 1.65)
         self.answer = self.label("", 0.05, 0.19, 0.9, 0.13, DIM, 1)
         self.answer.configure(wraplength=int(0.89 * w), justify="left")
@@ -66,6 +77,62 @@ class Panel:
         self.entry.bind("<Tab>", self.key)
         self.entry.focus_set()
         self.display(self.bot.guide("Início"))
+        if self.wake:
+            self.tick()
+
+    def watch(self):
+        try:
+            if self.detector is None:
+                self.detector = Detector(self.args.wake)
+            self.inbox.put(wait_for_call(self.detector, self.args, self.stop))
+        except Exception:  # noqa: BLE001
+            self.inbox.put(None)
+
+    def tick(self):
+        if not self.inbox.empty():
+            result = self.inbox.get()
+            self.watching = False
+            if result is None:
+                self.wake = False
+                self.manual = False
+                self.display(
+                    {
+                        "status": "info",
+                        "message": "Escuta desligada. Verifica Vosk, o modelo e o microfone.",
+                    }
+                )
+            elif (
+                result and not self.stop.is_set() and self.wake and not self.entry.get()
+            ):
+                self.manual = True
+        if not self.watching and not self.busy:
+            if self.manual:
+                self.manual = False
+                self.choose(0)
+            elif (
+                self.wake
+                and not self.entry.get()
+                and not self.reply.get("controls")
+                and (not self.reader or self.reader.poll() is not None)
+            ):
+                self.stop.clear()
+                self.watching = True
+                threading.Thread(target=self.watch, daemon=True).start()
+        state = (
+            "PEDIDO POR VOZ"
+            if self.busy
+            else "A OUVIR · Ó CAMÕES"
+            if self.watching and not self.stop.is_set()
+            else "ESCUTA EM PAUSA"
+            if self.wake
+            else "ESCUTA DESLIGADA"
+        )
+        self.status.configure(
+            text="ADEGA · CONTROLO MANUAL"
+            if self.reply.get("controls")
+            else "SIMULAÇÃO  /  " + state
+        )
+        self.root.after(150, self.tick)
 
     def font(self, size):
         return ("Helvetica", -int(self.unit * size), "bold")
@@ -78,7 +145,14 @@ class Panel:
         return widget
 
     def display(self, reply):
+        self.stop.set()
+        self.manual = False
         self.reply = reply
+        self.status.configure(
+            text="ADEGA · CONTROLO MANUAL"
+            if reply.get("controls")
+            else "SIMULAÇÃO LOCAL"
+        )
         page = reply.get("page")
         self.title.configure(
             text=f"{page}    ·    {list(PAGES).index(page) + 1} / {len(PAGES)}"
@@ -103,12 +177,22 @@ class Panel:
         for button in self.buttons:
             button.destroy()
         self.buttons = []
-        self.actions = ["Falar", "Comandos", "Corrigir", "Sair"] + reply.get(
-            "choices", []
-        )
+        side_actions = ["Falar", "Comandos", "Corrigir", "Sair"]
+        if getattr(self.args, "wake", None):
+            side_actions.append("Pausar escuta" if self.wake else "Ativar escuta")
+        if self.remote:
+            side_actions.append("ADEGA")
+        self.offset = len(side_actions)
+        self.actions = side_actions + reply.get("choices", [])
         for i, action in enumerate(self.actions):
-            side = i < 4
-            caption = action if side else f"{i - 3}    {action}" if page else action
+            side = i < self.offset
+            caption = (
+                action
+                if side
+                else f"{i - self.offset + 1}    {action}"
+                if page
+                else action
+            )
             b = tk.Button(
                 self.root,
                 text=caption,
@@ -125,12 +209,13 @@ class Panel:
             )
             b.place(
                 relx=0.05 if side else 0.315,
-                rely=0.34 + 0.095 * (i if side else i - 4),
+                rely=0.34
+                + (0.475 / self.offset * i if side else 0.095 * (i - self.offset)),
                 relwidth=0.245 if side else 0.635,
-                relheight=0.081,
+                relheight=min(0.081, 0.415 / self.offset) if side else 0.081,
             )
             self.buttons.append(b)
-        self.select(4 if page else 0)
+        self.select(self.offset if page else 0)
         if self.args.speak:
             spoken = message(reply)
             if page:
@@ -155,6 +240,7 @@ class Panel:
             self.reader.wait()
 
     def close(self):
+        self.stop.set()
         self.stop_reader()
         self.store.close()
 
@@ -164,11 +250,13 @@ class Panel:
             b.configure(
                 bg=GOLD if i == self.index else TILE,
                 activebackground=GOLD if i == self.index else MINT,
-                fg=BG if i == self.index else (MINT if i < 4 else TEXT),
+                fg=BG if i == self.index else (MINT if i < self.offset else TEXT),
             )
 
     def key(self, event):
         k = event.keysym
+        if self.watching:
+            self.stop.set()
         if self.busy:
             if k == "Escape":
                 self.discard = True
@@ -201,6 +289,34 @@ class Panel:
         if self.busy:
             return
         self.entry.focus_set()
+        action = self.actions[i]
+        if i == 0 and self.watching:
+            self.stop.set()
+            self.manual = True
+            return
+        if action in ("Pausar escuta", "Ativar escuta"):
+            self.wake = not self.wake
+            self.manual = False
+            self.display(self.bot.guide("Início"))
+            return
+        if self.remote and (
+            action == "ADEGA" or self.reply.get("controls") and i >= self.offset
+        ):
+            self.bot.request("cancelar")
+            info = (
+                "Estes botões enviam ações ao ADEGA."
+                if action == "ADEGA"
+                else self.remote.press(action)
+            )
+            self.display(
+                {
+                    "status": "info",
+                    "message": info,
+                    "controls": True,
+                    "choices": list(BUTTONS),
+                }
+            )
+            return
         if i == 0:
             self.busy = True
             self.discard = False
