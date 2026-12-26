@@ -16,6 +16,10 @@ RATE = 16000
 FRAME = 3200
 
 
+class NoSpeech(ValueError):
+    """Janela sem voz suficiente."""
+
+
 def speech(frames, threshold=250):
     audio = bytearray()
     heard = quiet = 0
@@ -32,11 +36,11 @@ def speech(frames, threshold=250):
                     break
                 heard = 0
     if heard < 2:
-        raise ValueError("Não ouvi voz. Verifica o microfone e tenta novamente.")
+        raise NoSpeech("Não ouvi voz. Verifica o microfone e tenta novamente.")
     return bytes(audio)
 
 
-def record(device, threshold):
+def record(device, threshold, stop=None):
     with subprocess.Popen(
         [
             "arecord",
@@ -62,6 +66,8 @@ def record(device, threshold):
             end = time.monotonic() + 9
             buf = b""
             while time.monotonic() < end:
+                if stop is not None and stop.is_set():
+                    return
                 if not select.select([proc.stdout], [], [], 1.5)[0]:
                     raise ValueError("Microfone sem resposta.")
                 part = os.read(proc.stdout.fileno(), FRAME - len(buf))
@@ -92,14 +98,22 @@ def read_wav(path, threshold):
         return speech(iter(lambda: wav.readframes(FRAME // 2), b""), threshold)
 
 
-def transcribe(audio, model):
+def transcribe(audio, model, *, context=False):
     if not hasattr(os, "memfd_create"):
         raise ValueError("A transcrição requer Linux com memfd.")
     with os.fdopen(os.memfd_create("camoes"), "w+b") as stream:
-        return decode(audio, model, stream)
+        return decode(audio, model, stream, context)
 
 
-def decode(audio, model, stream):
+def decode(audio, model, stream, context):
+    hints = (
+        [
+            "--prompt",
+            "Português europeu. Camões, lista de comandos, ajuda, volume, Spotify, YouTube, jogos, rádio, Kodi.",
+        ]
+        if context
+        else []
+    )
     with wave.open(stream, "wb") as wav:
         wav.setparams((1, 2, RATE, 0, "NONE", ""))
         wav.writeframes(audio)
@@ -115,6 +129,7 @@ def decode(audio, model, stream):
             "2",
             "-nt",
             "-np",
+            *hints,
             "-f",
             "/dev/stdin",
         ],
@@ -141,7 +156,7 @@ def listen(args):
         if args.audio
         else record(args.device, args.threshold)
     )
-    return transcribe(audio, args.model)
+    return transcribe(audio, args.model, context=args.context)
 
 
 def run(argv):
@@ -156,8 +171,22 @@ def run(argv):
     parser.add_argument("--device", default="default")
     parser.add_argument("--threshold", type=int, default=250)
     parser.add_argument("--speak", action="store_true")
+    parser.add_argument(
+        "--wake", metavar="PASTA_VOSK", help="escutar Ó Camões no painel"
+    )
+    parser.add_argument(
+        "--context", action="store_true", help="fornecer vocabulário de sala ao Whisper"
+    )
     parser.add_argument("--windowed", action="store_true")
     args = parser.parse_args(argv)
+    if args.wake and not args.tv:
+        parser.error("--wake requer --tv")
+    if args.wake and (
+        not args.model
+        or not Path(args.model).is_file()
+        or not shutil.which("whisper-cli")
+    ):
+        parser.error("Para a escuta instala whisper-cli e indica --model.")
     if not 1 <= args.threshold <= 32767:
         parser.error("Limiar entre 1 e 32767.")
     if args.diagnose:
