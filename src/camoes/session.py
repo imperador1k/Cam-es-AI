@@ -8,6 +8,7 @@ from .catalog import ALIASES
 from .dialogue import CANCEL, Pending, confirmation, music_choice, prompt
 from .intent import Intent, plan
 from .language import normalize, number, parse
+from .learning import ALLOWED, NEGATIVE, Feedback, eligible, target
 
 SEPARATOR = re.compile(
     r" e (?:depois )?(?!um\b|dois\b|tres\b|quatro\b|cinco\b|seis\b|sete\b|oito\b|nove\b)"
@@ -15,7 +16,11 @@ SEPARATOR = re.compile(
 
 
 class Session:
-    def __init__(self, clock=monotonic, ttl: float = 60):
+    def __init__(
+        self, clock=monotonic, ttl: float = 60, feedback: Feedback | None = None
+    ):
+        self.feedback = feedback
+        self._suggestion = None
         self.clock = clock
         self.ttl = ttl
         self.mentioned = None
@@ -58,6 +63,8 @@ class Session:
         now = self.clock()
         previous = self.mentioned if now < self.expires else None
         pending = self._pending if now < self.expires else None
+        suggestion = self._suggestion
+        self._suggestion = None
         self.mentioned = self._pending = None
         if not text or len(text) > 240:
             return {"status": "rejected"}
@@ -82,6 +89,12 @@ class Session:
                 if value is not None:
                     return self._finish((Intent("set_volume", {"level": value}),), now)
             if answer := confirmation(command, pending):
+                if pending.kind == "learned" and (
+                    not self.feedback
+                    or not suggestion
+                    or self.feedback.suggest(suggestion[0]) != suggestion[1]
+                ):
+                    return {"status": "rejected"}
                 return self._finish(answer, now, confirmed=True)
         if question := prompt(command):
             return self._ask(question, now)
@@ -102,6 +115,22 @@ class Session:
         intents = []
         for part in SEPARATOR.split(command):
             intent = parse(part)
+            if self.feedback and not pending and part == command and eligible(text):
+                # Uma regra válida só pode ser corrigida por correspondência exata.
+                if intent is None:
+                    correction = self.feedback.suggest(text)
+                elif intent.name in ALLOWED and plan((intent,)):
+                    correction = self.feedback.exact(text)
+                else:
+                    correction = None
+                if correction == NEGATIVE:
+                    return {"status": "rejected"}
+                if correction and (learned := target(correction)) and learned != intent:
+                    self._suggestion = (text, correction)
+                    return self._ask(
+                        Pending("learned", f"Queres dizer «{correction}»?", (learned,)),
+                        now,
+                    )
             if not intent:
                 return {"status": "rejected"}
             intents.append(intent)

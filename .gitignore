@@ -10,3 +10,6 @@ artifacts/
 *.npz
 .env
 .ipynb_checkpoints/
+*.sqlite3
+*.sqlite3-*
+*.safetensors

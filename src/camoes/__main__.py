@@ -1,13 +1,17 @@
 import json
+import sqlite3
 import sys
 
+from .feedback_cli import manage
+from .learning import Feedback
 from .replies import render
 from .session import Session
 
 
 def main():
-    session = Session()
     chat = sys.argv[1:] == ["--chat"]
+    store = Feedback() if chat else None
+    session = Session(feedback=store)
 
     def show(text):
         reply = session.request(text)
@@ -17,11 +21,28 @@ def main():
         show(" ".join(sys.argv[1:]))
         return
     print("CAMÕES · Simulação local · Enter para sair")
+    last = None
+    if chat:
+        print("Usa /ajuda para gerir as correções locais.")
     try:
         while text := input("› "):
-            show(text)
+            try:
+                if chat and text.startswith("/"):
+                    session = Session(feedback=store)
+                    manage(store, text.strip(), last)
+                    last = None
+                else:
+                    show(text)
+                    last = text
+            except (OSError, ValueError, sqlite3.Error) as error:
+                print(f"Operação local interrompida. {error}")
+                session = Session(feedback=store)
+                last = None
     except (EOFError, KeyboardInterrupt):
         print()
+    finally:
+        if store:
+            store.close()
 
 
 if __name__ == "__main__":
