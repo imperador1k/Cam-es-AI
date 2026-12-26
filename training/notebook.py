@@ -20,10 +20,10 @@ def add(kind, source):
 
 add(
     "markdown",
-    """# CAMÕES AI · Laboratório 0.8 Alpha 2
+    """# CAMÕES AI · Laboratório 0.8 Alpha 3
 ### Português europeu • 36 etiquetas • CPU ou uma T4
 
-Executar **Run All** no Kaggle com Internet ativa. A experiência compara TF-IDF e MiniLM quantizado com o mesmo classificador linear. Os dados sintéticos e o código seguem no notebook. Não são precisas chaves. O ajuste do último bloco usa uma GPU se disponível. Reservar cerca de 600 MiB para os pesos e o tokenizador, além das dependências. O PyTorch vem instalado no Kaggle.
+Executar **Run All** no Kaggle com Internet ativa. A experiência compara TF-IDF e MiniLM quantizado com o mesmo classificador linear. Os dados sintéticos e o código seguem no notebook. Não são precisas chaves. O ajuste dos últimos blocos usa uma GPU se disponível. Reservar cerca de 600 MiB para os pesos e o tokenizador, além das dependências. O PyTorch vem instalado no Kaggle.
 """,
 )
 add(
@@ -76,11 +76,12 @@ print((out / "metrics.json").read_text())""",
 )
 add(
     "markdown",
-    "## 3 · Afinar o detetor de pedidos\nQuatro épocas com os primeiros onze blocos congelados. O limiar é escolhido apenas na calibração.",
+    "## 3 · Afinar o detetor de pedidos\nQuatro épocas com dois blocos ajustáveis por defeito. Para uma experiência maior numa T4, definir DEPTH = 4 antes de executar esta célula. O limiar é escolhido apenas na calibração.",
 )
 add(
     "code",
-    """subprocess.run([sys.executable, "training/finetune.py"], cwd=lab, env=env, check=True)
+    """DEPTH = 2
+subprocess.run([sys.executable, "training/finetune.py","--depth",str(DEPTH)], cwd=lab, env=env, check=True)
 print((out / "detector.json").read_text())""",
 )
 add(
@@ -91,7 +92,7 @@ add(
     "code",
     """import shutil
 subprocess.run([sys.executable, "training/verify.py", str(out)], cwd=lab, check=True)
-print(shutil.copyfile(out / "results.zip", root / "CAMOES_08a2_resultados.zip"))""",
+print(shutil.copyfile(out / "results.zip", root / "CAMOES_08a3_resultados.zip"))""",
 )
 notebook = {
     "nbformat": 4,

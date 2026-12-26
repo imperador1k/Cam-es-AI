@@ -19,7 +19,8 @@ class SelectionTests(unittest.TestCase):
                 "regression": 80,
                 "probe": 45,
                 "calibration": 40,
-                "holdout": 65,"challenge":40,
+                "holdout": 65,
+                "challenge": 40,
             },
         )
 

@@ -1,4 +1,4 @@
-"""Ajusta o último bloco MiniLM para detetar pedidos, sem executar intenções."""
+"""Ajusta os últimos blocos MiniLM para detetar pedidos, sem executar intenções."""
 
 import argparse
 import json
@@ -19,18 +19,20 @@ from transformers import BertModel
 class Detector(nn.Module):
     def __init__(self, block):
         super().__init__()
-        self.block = block
+        self.blocks = block
         self.head = nn.Linear(384, 2)
 
     def forward(self, states, mask):
         attention = (1 - mask[:, None, None, :].float()) * -10000
-        hidden = self.block(states, attention_mask=attention)[0]
+        hidden = states
+        for block in self.blocks:
+            hidden = block(hidden, attention_mask=attention)[0]
         pooled = (hidden * mask[:, :, None]).sum(1) / mask.sum(1, keepdim=True)
         return self.head(pooled)
 
 
 @torch.no_grad()
-def encode(texts, folder, device):
+def encode(texts, folder, device, depth):
     for name in ("config.json", "model.safetensors", "tokenizer.json"):
         fetch(folder, name)
     tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
@@ -39,7 +41,8 @@ def encode(texts, folder, device):
     backbone = BertModel.from_pretrained(
         folder, local_files_only=True, attn_implementation="eager"
     ).eval()
-    block = backbone.encoder.layer.pop(-1)
+    block = backbone.encoder.layer[-depth:]
+    backbone.encoder.layer = backbone.encoder.layer[:-depth]
     backbone.to(device)
     enc = tokenizer.encode_batch(texts)
     ids = torch.tensor([item.ids for item in enc], device=device)
@@ -53,7 +56,7 @@ def encode(texts, folder, device):
     return block, states, mask
 
 
-def run(folder, out):
+def run(folder, out, depth):
     from predict import Classifier
 
     start = time.perf_counter()
@@ -64,12 +67,12 @@ def run(folder, out):
     texts, labels = zip(*(row for group in groups.values() for row in group))
     raw = Classifier(out).predict(texts)
     n = len(groups["train"])
-    block, states, mask = encode(texts, folder, device)
+    block, states, mask = encode(texts, folder, device, depth)
     net = Detector(block).to(device)
     y = torch.tensor([int(k != "ignorar") for k in labels[:n]], device=device)
     optimizer = torch.optim.AdamW(
         [
-            {"params": net.block.parameters(), "lr": 5e-5},
+            {"params": net.blocks.parameters(), "lr": 5e-5},
             {"params": net.head.parameters(), "lr": 1e-3},
         ]
     )
@@ -107,6 +110,10 @@ def run(folder, out):
     report = evaluate(groups, raw, scores, out / "detector.csv")
     report.update(
         device=str(device),
+        depth=depth,
+        peak_cuda_bytes=torch.cuda.max_memory_allocated()
+        if device.type == "cuda"
+        else None,
         torch=str(torch.__version__),
         seed=77,
         epochs=len(history),
@@ -126,10 +133,16 @@ def inspect(text, folder, out):
 
     torch.set_num_threads(2)
     raw = Classifier(out).predict([text])[0]
-    threshold = json.loads((out / "detector.json").read_text())["threshold"]
-    block, states, mask = encode([text], folder, torch.device("cpu"))
+    metadata = json.loads((out / "detector.json").read_text())
+    threshold = metadata["threshold"]
+    block, states, mask = encode(
+        [text], folder, torch.device("cpu"), metadata.get("depth", 1)
+    )
     net = Detector(block).eval()
-    net.load_state_dict(load_file(out / "detector.safetensors"))
+    weights = load_file(out / "detector.safetensors")
+    net.load_state_dict(
+        {k.replace("block.", "blocks.0."): v for k, v in weights.items()}
+    )
     with torch.no_grad():
         score = net(states, mask).softmax(1)[0, 1].item()
     print(
@@ -149,8 +162,9 @@ if __name__ == "__main__":
     parser.add_argument("--cache", type=Path, default=Path("artifacts/cache"))
     parser.add_argument("--out", type=Path, default=Path("artifacts"))
     parser.add_argument("--text")
+    parser.add_argument("--depth", type=int, choices=[1, 2, 4], default=2)
     args = parser.parse_args()
     if args.text:
         inspect(args.text, args.cache, args.out)
     else:
-        run(args.cache, args.out)
+        run(args.cache, args.out, args.depth)
