@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a6
+
+- Chamada opcional «Ó Camões» com Vosk, pausa no painel e vocabulário opcional para o Whisper.
+- Cinco botões manuais para integração com o motor autorizado do ADEGA.
+- Ensaios de ativação e transcrição com voz sintética.
+
 ## 0.8.0a5
 
 - Painel para TV, guia móvel offline e sugestões por categoria quando um pedido falha.

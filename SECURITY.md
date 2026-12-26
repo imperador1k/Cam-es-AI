@@ -7,3 +7,5 @@ A recolha no painel ou por `/ensinar` ou `/corrigir` depende de consentimento po
 O laboratório grava previsões e textos dos conjuntos de avaliação. A experiência MiniLM transfere o encoder e o tokenizador de uma revisão fixa e verifica os respetivos resumos SHA-256. A inferência dos exemplos é local. Não publiques gravações, credenciais, dados pessoais ou relatórios com pedidos privados.
 
 Uma previsão, uma palavra de ativação ou uma confirmação textual nunca concedem acesso ao sistema. Não ligar a saída do simulador diretamente a uma shell nem ao adaptador Linux. A autorização deve continuar sob controlo da infraestrutura ADEGA.
+
+A opção `--wake` ativa o microfone repetidamente para deteção local até ser pausada ou fechada. Uma falsa ativação pode enviar a frase seguinte ao Whisper local. O áudio da captura permanece em memória. A deteção não identifica o falante. Só um anfitrião que forneça explicitamente o motor e a sessão do ADEGA pode disponibilizar os [controlos manuais](docs/architecture.md#botões-manuais-do-adega). Nunca partilhes o token em argumentos ou registos.

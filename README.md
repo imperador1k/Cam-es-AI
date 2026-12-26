@@ -6,7 +6,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_5-c48227)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_6-c48227)
 ![Modo](https://img.shields.io/badge/modo-simulação-6553a3)
 
 [Sala e voz](docs/sala.md) · [Começar](#começar) · [Ensinar](docs/learning.md) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
@@ -19,15 +19,19 @@ O CAMÕES divide o pedido em duas operações, identifica a aplicação e valida
 
 O projeto nasceu para o [ADEGA OS](https://github.com/imperador1k/ADEGA-OS), um centro multimédia sobre Arch Linux. O equipamento de destino tem um Intel Core i3-6006U e 4 GB de RAM. A interpretação por regras funciona offline com a biblioteca padrão de Python. O laboratório de aprendizagem automática instala-se em separado.
 
-## Alpha 5 · Usar na televisão
+## Alpha 6 · Chamar sem botão
+
+Com a [escuta opcional](docs/sala.md#chamar-sem-botão) ativa, diz **«Ó Camões»**, espera por **Fala agora** e pede **«Lista de comandos»**. O reconhecimento ocorre no computador. Podes pausar a escuta no painel. O modo autónomo continua em simulação.
+
+### Usar na televisão
 
 **«Camões, dá-me a lista de comandos.»** O painel mostra oito categorias. Se o pedido falhar, apresenta sugestões que podes escolher com o comando. Para ensinar uma expressão usa **Corrigir**. Para guardar uma aplicação e um volume escolhe **Define o habitual**.
 
-[![Painel de simulação do CAMÕES na televisão](docs/sala.png)](docs/sala.md)
+[![Painel de simulação do CAMÕES na televisão](docs/escuta.png)](docs/sala.md)
 
 Depois da instalação, abre o painel com `camoes --tv`. O modo de voz por botão é opcional e experimental. No ensaio sintético, **«Ajuda»** foi o pedido mais fiável nos dois modelos. O painel também funciona só com as setas e OK.
 
-[Configurar a sala e o microfone](docs/sala.md) · [Guia HTML para o telemóvel](docs/comandos.html) · [Medições de voz](docs/evaluation.md#voz-na-alpha-5)
+[Configurar a sala e o microfone](docs/sala.md) · [Guia HTML para o telemóvel](docs/comandos.html) · [Medições de voz](docs/evaluation.md#voz-na-alpha-6)
 
 ## Começar
 

@@ -150,3 +150,11 @@ Ensaio exploratório em CPU Linux com duas threads, whisper.cpp v1.8.2, eSpeak N
 Ambos reconheceram «Ajuda». Base reconheceu também «Lista de comandos». Transcreveu a frase longa como «Camões, dá-me a lista do mundo». O painel abriu por falta de compreensão, pelo que este caso conta como falha. Nenhum modelo interpretou corretamente «Baixa o volume» ou «Abre o Spotify». A amostra de uma voz sintética não mede a precisão para falantes portugueses. Falta medir a latência, o ruído e a memória no Acer com a tampa fechada.
 
 O [catálogo do Vosk](https://alphacephei.com/vosk/models) inclui modelos para português. Ficam como alternativa a comparar com as mesmas gravações consentidas de português europeu. Não foram executados nesta versão.
+
+## Voz na Alpha 6
+
+Repetimos as cinco frases sintéticas da Alpha 5 com `PYTHONPATH=src python benchmarks/voice.py "$CAMOES_MODEL" --context`. O Whisper Base interpretou os três pedidos de ajuda, incluindo a frase longa transcrita como «Camões, lista de comandos». Falhou «Baixa o volume» e «Abre o Spotify». A mediana foi de 7,39 s e o pico dos processos filhos foi de 293,6 MiB. A comparação de 3/5 com 2/5 usa vocabulário escolhido à vista dos testes. Não demonstra uma melhoria geral.
+
+Para a chamada, usa `OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python benchmarks/wake.py "$HOME/.local/share/camoes/models/vosk-model-small-pt-0.3"`. O Vosk 0.3.45 com gramática limitada ativou em «Ó Camões» isolado. Não ativou em «Camões» sozinho, em duas frases com nome e pedido juntos, nem nas seis frases de controlo. A mediana de 104 ms mede a decisão após o áudio, excluindo gravação e carregamento inicial. Pico de 132,2 MiB no processo Python. Não somar estas medições para estimar a memória da TV.
+
+No ensaio integrado em ecrã virtual, substituímos a entrada física por duas amostras eSpeak NG. O painel passou da chamada para a captura e mostrou a lista após o pedido. Falta medir falsas ativações durante programas de televisão, vários falantes e o efeito da tampa fechada no Acer.

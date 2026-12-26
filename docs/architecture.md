@@ -64,3 +64,18 @@ A análise estática incidiu sobre [remote.py](https://github.com/imperador1k/AD
 Nunca encaminhar um plano interno diretamente para o adaptador. Uma integração futura precisa de verificar disponibilidade, permissões e geração antes de iniciar o plano, distinguir aceitação de execução e tratar falhas entre passos.
 
 O inventário confirmou [AdegaViewModel.kt](https://github.com/imperador1k/Adega/blob/df83344847e3fc4f628cd862a33e6016a1a620e9/app/src/main/java/pt/adega/mobile/ui/AdegaViewModel.kt) no Android e a estrutura do [website](https://github.com/imperador1k/Adega-Website/tree/423d8ceb42d436a23db57bc3794b93d8c581c823). O inventário não valida comunicação entre estes projetos.
+
+## Botões manuais do ADEGA
+
+O painel autónomo não recebe credenciais. Um anfitrião Python que já disponha de `RemoteEngine` e da sessão atual pode fornecer os dois ao construir o painel.
+
+```python
+from camoes.adega import Remote
+from camoes.tv import Panel
+
+panel = Panel(root, args, remote=Remote(engine, current_session))
+```
+
+O anfitrião fornece `current_session()`, que devolve o par token e geração atual em cada pressão. Só o menu manual **ADEGA** expõe os cinco botões fixos de volume relativo, reprodução e mudança de faixa. O motor valida o controlo e o perfil. Nunca há repetição automática após um erro. A confirmação de envio não comprova o efeito no dispositivo.
+
+Verificámos os cinco pedidos com o RemoteEngine da revisão indicada acima, adaptador de simulação e controlo de sessão sintético. O motor aceitou ADMIN e recusou GUEST. A instalação desta ligação no anfitrião e o teste de uma sessão real continuam pendentes. Não alterámos o servidor nem a aplicação Android.

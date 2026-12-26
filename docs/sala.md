@@ -1,6 +1,6 @@
 # CAMÕES na sala
 
-[Início](../README.md) · [Guia para guardar no telemóvel](comandos.html) · [Resultados de voz](evaluation.md#voz-na-alpha-5)
+[Início](../README.md) · [Guia para guardar no telemóvel](comandos.html) · [Resultados de voz](evaluation.md#voz-na-alpha-6)
 
 ![Painel com a opção Baixa o volume selecionada](sala.png)
 
@@ -41,9 +41,31 @@ camoes --tv --device default --speak
 
 Prossegue apenas se o SHA-256 corresponder. As variáveis acima duram até fechares o terminal. Também podes indicar `--model /caminho/ggml-base.bin`. Escolhe uma entrada da lista ALSA em `--device`. Evita `null`, que só devolve silêncio. Para testar uma gravação local usa `camoes --audio pedido.wav` com PCM mono de 16 bits a 16 kHz até 15 segundos.
 
-1. Carrega em **Falar** e diz **«Ajuda»** ou **«Camões, dá-me a lista de comandos»**. O nome é opcional. Não há escuta permanente.
+1. Carrega em **Falar** e diz **«Ajuda»** ou **«Camões, dá-me a lista de comandos»**. O nome é opcional. A escuta automática exige a opção `--wake`.
 2. Experimenta **«Comandos de som»**. Usa OK ou volta a carregar em Falar e diz **«opção dois»** nos próximos 60 segundos. A captura termina após cerca de um segundo de silêncio ou sete segundos no total. O limiar RMS é 250 por defeito. Experimenta `--threshold 150` se a voz for baixa.
 3. Se a frase não for reconhecida, escolhe uma das sugestões. Para ensinar uma expressão, usa **Corrigir**, escolhe o significado e confirma **Guardar correção**. Revê o exemplo, escolhe **Aprovar para treino** ou **Reservar para teste** e usa **Treinar sugestões** para comparar com a versão ativa. As decisões de gravação e ativação requerem o comando ou texto. A voz do Acer não as confirma.
 4. Em **Pessoal**, escolhe **Define o habitual**, Spotify e 35%. Confirma no ecrã. Da próxima vez diz **«Mete o habitual»** e responde **«Sim, mas hoje mete nos 20%»**. O CAMÕES simula 20% nesta ocasião e conserva os 35%.
 
 O microfone e a transcrição são experimentais. A tampa pode abafar o microfone. O guia e as setas continuam disponíveis sem reconhecimento de voz. Todas as ações multimédia permanecem em simulação.
+
+## Chamar sem botão
+
+A Alpha 6 inclui escuta local opcional em Linux. A opção mantém o microfone ativo em intervalos sucessivos. Avisa as pessoas na sala. Para testar, instala primeiro o Whisper e o modelo Base como acima. Volta à raiz do CAMÕES com o ambiente virtual ativo e as variáveis `PATH` e `CAMOES_MODEL` configuradas.
+
+```bash
+python -m pip install -e '.[wake]'
+mkdir -p "$HOME/.local/share/camoes/models"
+cd "$HOME/.local/share/camoes/models"
+curl -fLO https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip
+echo "6e1ce909032e1afa7a88e68a3d628ecafff302bdf195befab308826c395e93b7  vosk-model-small-pt-0.3.zip" | sha256sum -c - && unzip -n vosk-model-small-pt-0.3.zip
+OPENBLAS_NUM_THREADS=1 camoes --tv --wake "$PWD/vosk-model-small-pt-0.3" --context
+```
+
+![Indicador de escuta e botão para pausar](escuta.png)
+
+1. Espera por **A ouvir** e diz **«Ó Camões»** isoladamente.
+2. Aguarda **Fala agora** e diz **«Lista de comandos»**.
+3. Para selecionar por voz, volta a chamar e diz **«Opção dois»**. As setas e OK continuam disponíveis.
+4. Usa **Pausar escuta** para interromper a deteção ou **Sair** para fechar. Sem `--wake`, só o botão Falar ou Tab inicia uma gravação.
+
+O Vosk analisa localmente janelas de até sete segundos. Há intervalos durante o processamento em que o pedido pode passar despercebido. O Whisper só transcreve o pedido depois da deteção ou do botão. A opção `--context` fornece vocabulário de multimédia ao modelo. Pode favorecer palavras erradas. Omite-a para comparar. Se o teste com voz real falhar, usa o botão ou o comando. [Medições da Alpha 6](evaluation.md#voz-na-alpha-6).
