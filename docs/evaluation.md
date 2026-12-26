@@ -223,3 +223,19 @@ O detetor binário anterior também foi treinado em CPU durante quatro épocas c
 A verificação recarregou os pesos de quatro classes e reproduziu as 96 previsões na CPU. A verificação separada da referência histórica reproduziu 350 previsões. Não houve execução no Kaggle, na T4 ou no Acer.
 
 [Classificação](results/alpha9/neural.json) · [Previsões](results/alpha9/neural.csv) · [Ensaio de sala](results/alpha9/pilot.csv) · [Detetor binário](results/alpha9/detector.json)
+
+## Alpha 9 · Kaggle rápido
+
+O [notebook rápido](../notebooks/CAMOES_KAGGLE_RAPIDO.ipynb) ajustou os dois modelos em CUDA com PyTorch 2.11.0+cu130, duas camadas e semente 77. O relatório regista 10,88 s para o detetor e 6,90 s para o classificador de enunciados. Estes intervalos excluem parte da preparação e da avaliação. O ZIP não identifica a placa gráfica.
+
+| Texto sintético | Acertos locais | Acertos Kaggle | Ordens reconhecidas no Kaggle | Falsas ordens no Kaggle |
+|---|---:|---:|---:|---:|
+| Cinema e rede | 40/48 | 38/48 | 9/12 | 2/36 |
+| Meteorologia e cozinha | 41/48 | 40/48 | 7/12 | 1/36 |
+| Sala | 26/32 | 24/32 | 5/8 | 0/24 |
+
+No ensaio de sala, a rede confundiu «Ó Camões, abre aí o Spotify para a malta» e «Põe lá a televisão a dar a rádio» com perguntas. Interpretou «Faz lá uma pausa no que está a dar» como conversa. Reconheceu as oito negações. Nos outros conjuntos, «A coluna usa Bluetooth», «Como se emparelha um telefone» e «Qual é o passo seguinte» passaram por ordens.
+
+O detetor binário com TF-IDF escolheu o limiar 0,99 na calibração. Em `holdout`, acertou 10 de 35 pedidos, rejeitou 23, trocou a intenção de dois e aceitou 2 dos 30 negativos. Em `challenge`, acertou 2 de 20 e rejeitou os outros 18 e todos os 20 negativos.
+
+O [verificador](../training/README.md#verificar-o-zip-rápido) reproduziu em CPU as 350 previsões TF-IDF, as 350 decisões do detetor e as 96 + 32 classificações de enunciados do ZIP. Os conjuntos já eram conhecidos e as versões de PyTorch diferem. Esta comparação não permite atribuir as diferenças à GPU. Mantemos as regras no painel e reservamos a avaliação seguinte para frases espontâneas e voz no Acer.

@@ -21,7 +21,7 @@
 | Aprendizagem pessoal | Testada com exemplos sintéticos | Validar com frases espontâneas e consentidas |
 | Interpretação textual e contexto | Testados em simulação | Pedidos espontâneos de vários falantes |
 | TF-IDF, MiniLM e detetor afinado | Executados em CPU | Reduzir as rejeições de pedidos válidos |
-| Notebook | Células Python executadas localmente | Run All no Kaggle |
+| Notebook | Versão rápida executada em CUDA e verificada em CPU | Validar a comparação completa de profundidades |
 | Integração ADEGA | Sessão temporária e socket Unix testados | Compilar Android e testar o lançador no Acer |
 | Voz e desempenho no Acer | Por medir | Botão de voz, ruído ambiente, RAM e latências com jogos |
 

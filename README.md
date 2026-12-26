@@ -27,7 +27,7 @@ No painel pessoal ligado a uma sessão autorizada do ADEGA, os pedidos de som e 
 
 ![Botões manuais de volume no painel com uma sessão de teste](docs/controlos.png)
 
-O novo classificador neuronal obteve 26/32 no ensaio posterior com texto sintético. Identificou sete das oito ordens. O modelo permanece experimental. [Resultados e limitações](docs/evaluation.md#alpha-9--treino-neuronal) · [Notebook Kaggle](notebooks/CAMOES_KAGGLE.ipynb)
+No ensaio de sala com 32 frases sintéticas, o classificador local acertou 26 e o do Kaggle acertou 24. Ambos continuam experimentais. [Comparação](docs/evaluation.md#alpha-9--kaggle-rápido) · [Notebook rápido](notebooks/CAMOES_KAGGLE_RAPIDO.ipynb) · [Verificar o ZIP](training/README.md#verificar-o-zip-rápido)
 
 ## Pedidos em português corrente
 

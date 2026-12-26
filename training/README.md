@@ -76,3 +76,16 @@ python training/neural.py --text "Não abras o Spotify"
 O primeiro comando grava pesos parciais e métricas em `artifacts/neural`. O segundo recarrega os pesos em CPU, exige a reprodução das 96 previsões e junta o ensaio posterior de 32 frases ao ZIP. Se houver divergência, verifica a versão das bibliotecas e o dispositivo antes de interpretar os resultados. O terceiro comando mostra a classe e pontuações softmax sem executar a frase.
 
 No Kaggle guarda também `CAMOES_08a9_enunciados.zip`. Este arquivo contém os dois blocos ajustados, a camada final, as previsões, os resultados e o manifesto. Para reutilizá-lo, extrai-o para uma pasta dedicada e passa essa pasta em `--out` ao comando com `--text`. É necessário o modelo base da revisão indicada no código. As quatro classes são `command`, `question`, `conversation` e `negation`. A pontuação não representa uma autorização ou uma probabilidade calibrada de acerto.
+
+## Verificar o ZIP rápido
+
+O [notebook rápido da Alpha 9](../notebooks/CAMOES_KAGGLE_RAPIDO.ipynb) é uma cópia fixa da experiência em CUDA. Usa duas camadas, omite a comparação ONNX e gera um único `CAMOES_RESULTADOS.zip`. O gerador do notebook completo mantém-se independente.
+
+Num computador de desenvolvimento com Python 3.12 e ambiente virtual, usa o ZIP original, sem extrair. Na primeira execução, o verificador descarrega a revisão do MiniLM usada no treino. Para usar uma cópia local, acrescenta `--cache /pasta/do/modelo`.
+
+```bash
+python -m pip install -e '.[training,finetune]'
+python training/replay.py CAMOES_RESULTADOS.zip
+```
+
+O verificador confere os manifestos e repete as previsões numa pasta temporária. Compara as decisões e aceita pequenas diferenças numéricas nas pontuações do detetor. Usa apenas arquivos de origem conhecida, pois os manifestos internos não autenticam o remetente. O processo não treina nem instala modelos no painel. [Comparação com CPU](../docs/evaluation.md#alpha-9--kaggle-rápido)
