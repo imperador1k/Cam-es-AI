@@ -10,7 +10,7 @@
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a2
+## Estado da versão 0.8.0a3
 
 | Área | Estado | Próxima verificação |
 |---|---|---|
@@ -23,7 +23,7 @@
 ## Ordem de desenvolvimento
 
 1. Reservar uma avaliação inédita por famílias e medir acertos de intenção **e** argumentos. Corrigir falsos positivos antes de ligar previsões à conversa.
-2. Modelar confirmações, cancelamentos e estado observado por sessão. Um plano sensível ou incompleto deve ficar sem efeitos.
+2. Distinguir as aplicações mencionadas do estado observado no equipamento. Um plano sensível ou incompleto deve ficar sem efeitos.
 3. Testar um adaptador ADEGA em modo de pré-visualização, com autorização existente e tratamento de falhas parciais.
 4. Medir a utilização de CPU e memória no Acer antes de acrescentar reconhecimento contínuo. Começar com áudio por botão.
 

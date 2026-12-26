@@ -27,7 +27,7 @@ A primeira execução com encoder requer Internet. O modelo e o tokenizador ocup
 
 ## Afinar o detetor de pedidos
 
-Depois do treino TF-IDF, usa Python 3.12 num ambiente de laboratório com PyTorch e executa os comandos seguintes. A primeira execução transfere os pesos de base. A deteção usa uma GPU CUDA disponível ou CPU. O ajuste de quatro épocas atualiza o último bloco e a cabeça binária. Os outros onze blocos ficam congelados.
+Depois do treino TF-IDF, usa Python 3.12 num ambiente de laboratório com PyTorch e executa os comandos seguintes. A primeira execução transfere os pesos de base. A deteção usa uma GPU CUDA disponível ou CPU. O ajuste de quatro épocas atualiza os dois últimos blocos e a cabeça binária por defeito. A opção --depth permite escolher 1, 2 ou 4 blocos. O relatório regista a profundidade e o pico de memória alocada pelo PyTorch em CUDA.
 
 ```bash
 python -m pip install -e '.[training,encoder,finetune]'
@@ -42,8 +42,10 @@ O último comando reabre os pesos ajustados e mostra a previsão bruta, pontuaç
 
 1. Importar [CAMOES_KAGGLE.ipynb](../notebooks/CAMOES_KAGGLE.ipynb) num notebook Python.
 2. Escolher CPU ou uma T4, ativar Internet e executar **Run All**. Os dados e o código seguem no notebook.
-3. Confirmar a verificação de 310 previsões e descarregar `/kaggle/working/CAMOES_08a2_resultados.zip`.
+3. Confirmar a verificação de 350 previsões e descarregar `/kaggle/working/CAMOES_08a3_resultados.zip`.
 4. Se a transferência for interrompida, remover apenas o ficheiro de cache identificado pelo erro de integridade e repetir a célula de treino. Cada etapa reinicia integralmente se for interrompida. Reservar cerca de 600 MiB para a cache de modelos e espaço adicional para as dependências.
+
+Para comparar profundidades numa T4, guardar primeiro o ZIP de referência. Na célula 3, alterar `DEPTH = 2` para `DEPTH = 4` e repetir as etapas 3 e 4. Guardar o novo ZIP com outro nome. Comparar as métricas para a mesma divisão de dados, o tempo e o pico de memória. O treino usa uma só GPU.
 
 As células Python foram executadas localmente com dependências já instaladas. A instalação e os tempos na infraestrutura Kaggle continuam por validar. Para regenerar depois de modificar dados ou módulos, executar `python training/notebook.py` na raiz.
 

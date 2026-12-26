@@ -6,7 +6,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_2-c48227)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_3-c48227)
 ![Modo](https://img.shields.io/badge/modo-simulação-6553a3)
 
 [Começar](#começar) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
@@ -55,6 +55,21 @@ camoes
 
 Em Windows, ativa o ambiente com `.venv\Scripts\Activate.ps1`. Uma linha vazia termina a sessão.
 
+## Conversar no terminal
+
+Executa `camoes --chat` depois da instalação ou `PYTHONPATH=src python3 -m camoes --chat` na raiz do projeto. Sem esta opção, a interface mantém as respostas JSON.
+
+```text
+› Camões, apetece-me ouvir música.
+Preferes Spotify, YouTube ou rádio?
+› Spotify.
+Queres que abra o Spotify?
+› Sim, e mete o volume nos quarenta.
+Simulação — abrir Spotify e depois definir o volume para 40%.
+```
+
+Antes de confirmar podes mudar a escolha com «Afinal mete no YouTube» ou dizer «cancela». Cada pergunta vale para a resposta seguinte durante 60 segundos. A simulação de abertura não inicia a reprodução de música.
+
 ## Exemplos
 
 | Pedido | Resultado esperado |
@@ -65,7 +80,7 @@ Em Windows, ativa o ambiente com `.venv\Scripts\Activate.ps1`. Uma linha vazia t
 | «Mostra-me os jogos para duas pessoas.» | Consulta com dois jogadores |
 | «Põe isto sem som.» | Silenciar |
 | «Sai do silêncio.» | Repor som |
-| «Abre o Kodi» → «Fecha isso» | Esclarecer o alvo mencionado |
+| «Abre o Kodi» → «Fecha isso» | Pedir confirmação para fechar o Kodi |
 | «Abre o terminal.» | Encaminhamento para manutenção, sem acesso ao terminal |
 | «Abre a Steam e mete o volume a -5%.» | Rejeição integral |
 
@@ -84,17 +99,17 @@ flowchart LR
 
 A sessão conserva uma referência durante o turno seguinte, até 60 segundos. Uma aplicação mencionada pode estar fechada. O assistente pede esclarecimento antes de assumir o alvo.
 
-## Resultados da Alpha 2
+## Resultados da Alpha 3
 
-O laboratório testa dois problemas distintos. Que intenção sugere a frase? É realmente um pedido dirigido ao assistente? A nova avaliação reservou 35 pedidos e 30 frases que devem ser ignoradas.
+O novo ensaio inclui 20 pedidos e 20 frases de conversa sobre os mesmos temas. Os classificadores brutos reconhecem muitos pedidos mas também interpretam comentários como ordens.
 
-| Experiência | Pedidos corretamente classificados ↑ | Falsos positivos ↓ |
+| Experiência | Pedidos corretos | Falsos positivos |
 |---|---:|---:|
-| TF-IDF | 28/35 | 26/30 |
-| MiniLM quantizado | 29/35 | 23/30 |
-| TF-IDF com detetor MiniLM afinado | 3/35 | 2/30 |
+| TF-IDF | 18/20 | 18/20 |
+| MiniLM quantizado | 16/20 | 18/20 |
+| TF-IDF com detetor MiniLM afinado | 3/20 | 0/20 |
 
-O detetor reduziu os falsos positivos à custa de rejeitar 31 pedidos válidos. O simulador continua a usar regras explícitas. A avaliação é sintética e mede classificação textual. O [relatório](docs/evaluation.md) inclui os limiares, as limitações e os resultados anteriores.
+O detetor recusou 17 pedidos válidos. O simulador mantém uma gramática explícita e valida o plano completo. Estes números medem classificação em frases sintéticas. O [relatório](docs/evaluation.md) separa a avaliação dos modelos e a cobertura das regras.
 
 ## Explorar o projeto
 

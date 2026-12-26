@@ -2,6 +2,26 @@
 
 [Documentação](README.md) / Resultados
 
+## Alpha 3 · Conversa e comandos
+
+O ensaio acrescentou 76 exemplos de treino e reservou 40 frases sintéticas, com 20 pedidos de cortesia ou contextualizados e 20 menções a ações futuras ou perguntas sobre quem as realizou. A calibração manteve os 40 casos anteriores. O ajuste usou os dois últimos blocos, mais a cabeça binária, num total de 3 549 698 parâmetros treináveis. Quatro épocas em CPU com a semente 77 demoraram cerca de 105 segundos na etapa do detetor, com os pesos de base em cache.
+
+| Método | Limiar | Corretos em 20 pedidos | Recusados | Intenção errada | FP em 20 negativos |
+|---|---:|---:|---:|---:|---:|
+| TF-IDF | sem filtro | 18 | 2 | 0 | 18 |
+| TF-IDF | 0,96 | 1 | 19 | 0 | 1 |
+| MiniLM ONNX | sem filtro | 16 | 4 | 0 | 18 |
+| MiniLM ONNX | 0,83 | 6 | 14 | 0 | 3 |
+| TF-IDF + detetor afinado | 0,96 | 3 | 17 | 0 | 0 |
+
+A ausência de falsos positivos nesta amostra acompanha uma cobertura correta de apenas 15% com o detetor. O classificador não alimenta o planeador. Na regressão histórica de 80 exemplos, o TF-IDF desceu de 69 para 67 acertos enquanto o MiniLM passou de 67 para 69. Novos dados e profundidade mudaram em simultâneo. Estes resultados não isolam o efeito de cada alteração.
+
+A gramática da sessão produziu inicialmente um plano em 20 pedidos. Após observar os exemplos e alargar as expressões de cortesia, produziu nove planos com a intenção correta e rejeitou os 20 negativos. É uma verificação de regressão após adaptação. Não representa uma avaliação independente. Os testes de diálogo verificam ainda argumentos, memória entre turnos, cancelamentos, mudança de assunto e expiração.
+
+As células Python do notebook correram localmente. O verificador reproduziu as 350 previsões TF-IDF guardadas e o detetor foi reaberto para inferência. A execução no Kaggle, o perfil de quatro blocos e a utilização real no Acer continuam por validar.
+
+[Métricas](results/alpha3/metrics.json) · [Detetor](results/alpha3/detector.json) · [Previsões do detetor](results/alpha3/detector.csv) · [TF-IDF](results/alpha3/tfidf_selection.csv) · [MiniLM](results/alpha3/minilm_selection.csv)
+
 ## Alpha 2 · O custo da rejeição
 
 O objetivo foi reduzir os falsos positivos sem perder a capacidade de compreender pedidos válidos. O novo [conjunto de contrastes](../datasets/README.md) ficou registado antes do treino. A calibração usou 40 exemplos distintos dos 65 reservados. Os classificadores e a gramática local foram medidos separadamente.

@@ -22,3 +22,9 @@ Os exemplos partilham vocabulário e construções. Não há separação garanti
 O carregador recusa textos repetidos após normalização em qualquer ficheiro e impede que uma família declarada no novo CSV apareça em duas divisões. As famílias do material histórico não foram anotadas retroativamente. A separação por família aplica-se apenas ao novo ficheiro.
 
 O conjunto reservado inclui convites, elipses, perguntas sobre o sistema, citações, proibições e pedidos de aconselhamento. As etiquetas seguem uma interpretação assumida e algumas frases são ambíguas. Depois da publicação, estes exemplos passam a integrar o histórico de regressão. Uma nova decisão de produto requer dados inéditos.
+
+## Alpha 3 · Conversa em torno de uma ação
+
+A extensão de contrast.csv acrescenta 36 pedidos, 40 negativos de treino e 40 exemplos de avaliação na divisão `challenge`. Os pedidos de treino exprimem desejos e instruções diretas. Os negativos incluem explicações, citações, recusas e observações. As novas famílias de avaliação cobrem cortesia, contexto, intenção futura e atribuição de uma ação. As famílias são separadas por identificador e os dados permanecem sintéticos.
+
+O laboratório reúne agora 1 406 exemplos de treino e 350 para validação, calibração e avaliação. A divisão `challenge` já foi consultada para melhorar a gramática local. Deve passar a servir para regressão.

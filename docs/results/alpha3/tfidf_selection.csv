@@ -1,0 +1,351 @@
+split,text,expected,raw,score,prediction
+validation,regressa ao ecrã principal,home,home,0.8693280846121232,ignorar
+validation,sai para o menu da adega,home,home,0.9424344938271395,ignorar
+validation,qual o endereço do acer na rede,ip,ip,0.695285211758911,ignorar
+validation,diz o ip desta máquina,ip,ip,0.9405628222668437,ignorar
+validation,faz uma sala de convívio,sala,sala,0.9486608979019914,ignorar
+validation,inicia uma sala nova,sala,sala,0.974779528116491,sala
+validation,encerra a aplicação atual,fechar,fechar,0.805366143227062,ignorar
+validation,sai do programa,fechar,fechar,0.8891837124847286,ignorar
+validation,maximiza a janela em foco,maximizar,maximizar,0.9900287448001902,maximizar
+validation,põe isto em ecrã inteiro,maximizar,maximizar,0.9380266132327183,ignorar
+validation,minimiza a janela ativa,minimizar,minimizar,0.9609719759500421,minimizar
+validation,esconde o programa,minimizar,minimizar,0.5540805719662151,ignorar
+validation,aumenta um bocado o som,subir,subir,0.8280292667362575,ignorar
+validation,sobe mais o volume,subir,subir,0.9881360443368618,subir
+validation,reduz um bocado o som,baixar,baixar,0.777074500385804,ignorar
+validation,põe a música mais baixa,baixar,baixar,0.8506519729743756,ignorar
+validation,define o nível do som em 26,fixar,fixar,0.8544061128346946,ignorar
+validation,ajusta para 15 o volume,fixar,fixar,0.9748595988911328,fixar
+validation,fica em silêncio,mudo,ignorar,0.4301650961321736,ignorar
+validation,corta o áudio todo,mudo,mudo,0.2801540639374627,ignorar
+validation,quero o som de volta,repor,repor,0.3516626694831071,ignorar
+validation,ativa novamente o áudio,repor,repor,0.2012639872307782,ignorar
+validation,alterna o modo de silêncio,alternar,alternar,0.7461866330395129,ignorar
+validation,troca o estado do mute,alternar,alternar,0.915387959646723,ignorar
+validation,faz pausa nesta faixa,pausa,pausa,0.8156639983404576,ignorar
+validation,para a reprodução,pausa,playpause,0.512082574124024,ignorar
+validation,continua a ouvir a música,retomar,retomar,0.7824179493015486,ignorar
+validation,retoma o que estava a tocar,retomar,retomar,0.8531328507004612,ignorar
+validation,alterna entre pausa e reprodução,playpause,playpause,0.9511630117890121,ignorar
+validation,carrega no play pause,playpause,playpause,0.7508287024512953,ignorar
+validation,avança uma canção,next,next,0.22754679281603854,ignorar
+validation,passa para a música seguinte,next,next,0.9706473137582007,next
+validation,recua uma música,previous,previous,0.7761146151151916,ignorar
+validation,repete a faixa anterior,previous,previous,0.9644218367994165,previous
+validation,a que temperatura está o processador,temperatura,temperatura,0.9891825608442051,temperatura
+validation,o cpu está a quantos graus,temperatura,temperatura,0.9066904680814611,ignorar
+validation,quanto resta de armazenamento,disco,disco,0.9814274702313024,disco
+validation,vê o espaço no disco,disco,disco,0.7871952665560472,ignorar
+validation,mostra o uso de memória,ram,ram,0.8786800175802146,ignorar
+validation,quanta ram tenho disponível,ram,ram,0.9709431386112516,ram
+validation,mostra os jogos disponíveis,jogos,jogos,0.9009996007221168,ignorar
+validation,abre o catálogo dos jogos,jogos,jogos,0.9503823019415377,ignorar
+validation,queria entrar no spotify,spotify,spotify,0.7775159726654266,ignorar
+validation,consegues iniciar spotify,spotify,spotify,0.8958192416923086,ignorar
+validation,queria entrar no youtube,youtube,youtube,0.8284850659736576,ignorar
+validation,consegues iniciar youtube,youtube,youtube,0.8455418689890152,ignorar
+validation,queria entrar no kodi,kodi,kodi,0.8225475334904794,ignorar
+validation,consegues iniciar kodi,kodi,kodi,0.8625925348284693,ignorar
+validation,queria entrar no steam,steam,steam,0.7912762091528709,ignorar
+validation,consegues iniciar steam,steam,steam,0.8730111697163618,ignorar
+validation,queria entrar no lutris,lutris,lutris,0.8904541738299014,ignorar
+validation,consegues iniciar lutris,lutris,lutris,0.8738141490140142,ignorar
+validation,queria entrar no retroarch,retroarch,retroarch,0.8380047344901634,ignorar
+validation,consegues iniciar retroarch,retroarch,retroarch,0.8765104018051416,ignorar
+validation,queria entrar no rtp play,rtp,rtp,0.9216461458977083,ignorar
+validation,consegues iniciar rtp play,rtp,rtp,0.93774398435347,ignorar
+validation,queria entrar no radio,radio,radio,0.7428352286976319,ignorar
+validation,consegues iniciar radio,radio,radio,0.8192803231975335,ignorar
+validation,queria entrar no terminal,terminal,terminal,0.8691290820196307,ignorar
+validation,consegues iniciar terminal,terminal,terminal,0.8996068277689466,ignorar
+validation,queria entrar no pcsx2,pcsx2,pcsx2,0.742203906295245,ignorar
+validation,consegues iniciar pcsx2,pcsx2,pcsx2,0.8571531301205704,ignorar
+validation,queria entrar no gta san andreas,gta,gta,0.9147523587098753,ignorar
+validation,consegues iniciar gta san andreas,gta,gta,0.9450812544131694,ignorar
+validation,queria entrar no adega remote,remote,remote,0.9042906247920447,ignorar
+validation,consegues iniciar adega remote,remote,remote,0.907597017595351,ignorar
+validation,queria entrar no sonic riders,sonic,sonic,0.9153270245044972,ignorar
+validation,consegues iniciar sonic riders,sonic,sonic,0.9502024241192957,ignorar
+validation,queria entrar no pes 2010,pes,pes,0.8990921729938629,ignorar
+validation,consegues iniciar pes 2010,pes,pes,0.8953417957656675,ignorar
+validation,não me abras a steam,ignorar,ignorar,0.930500641726014,ignorar
+validation,não desligues o áudio,ignorar,ignorar,0.9809235772786036,ignorar
+validation,abre o carro,ignorar,ignorar,0.34691384669750913,ignorar
+validation,há pão,ignorar,ignorar,0.6069386615757644,ignorar
+validation,não aumentes nada,ignorar,ignorar,0.9717557786025253,ignorar
+validation,o que é o ip,ignorar,ip,0.9732664694254537,ip
+validation,não cries salas,ignorar,ignorar,0.9999806250254392,ignorar
+validation,já vi youtube,ignorar,youtube,0.6706232502968376,ignorar
+validation,a televisão está ligada,ignorar,ignorar,0.5190350651436868,ignorar
+validation,imprime isto,ignorar,ignorar,0.17814321737786526,ignorar
+regression,mostra a página inicial,home,home,0.13485142727859117,ignorar
+regression,quero voltar ao menu principal,home,home,0.9792424130505263,home
+regression,preciso do ip da rede local,ip,ip,0.878251237331569,ignorar
+regression,em que ip está a adega,ip,ip,0.6742452365488578,ignorar
+regression,abre uma sala para os amigos,sala,sala,0.886224042860669,ignorar
+regression,vamos criar uma sala privada,sala,sala,0.9361645754068314,ignorar
+regression,fecha a janela ativa,fechar,fechar,0.7556722339682785,ignorar
+regression,fecha o que tenho aberto,fechar,ignorar,0.3993567615962307,ignorar
+regression,ocupa o ecrã todo,maximizar,maximizar,0.4057079324998907,ignorar
+regression,maximiza a app aberta,maximizar,maximizar,0.8290235614240764,ignorar
+regression,minimiza o que está aberto,minimizar,minimizar,0.5065812387471733,ignorar
+regression,mete a janela na barra,minimizar,minimizar,0.4430836546769825,ignorar
+regression,dá mais volume à música,subir,subir,0.8205316912248136,ignorar
+regression,mal se ouve sobe isso,subir,subir,0.4806285375949297,ignorar
+regression,baixa lá isso que está alto,baixar,baixar,0.4516839544284432,ignorar
+regression,menos volume na televisão,baixar,ignorar,0.42000476094214567,ignorar
+regression,deixa a música a 25,fixar,baixar,0.18908883735581267,ignorar
+regression,quero o volume a 60,fixar,fixar,0.772973386844268,ignorar
+regression,desativa o áudio,mudo,ignorar,0.23748384778845233,ignorar
+regression,põe isto sem som,mudo,mudo,0.5037710747122582,ignorar
+regression,sai do silêncio,repor,fechar,0.34349447321317383,ignorar
+regression,volta a dar som,repor,repor,0.5500867208950275,ignorar
+regression,inverte o mute,alternar,alternar,0.9181521225032359,ignorar
+regression,muda o estado do silêncio,alternar,alternar,0.32123863367277167,ignorar
+regression,interrompe o vídeo por agora,pausa,pausa,0.5398798782934846,ignorar
+regression,põe a música em pausa,pausa,pausa,0.8193615144407055,ignorar
+regression,volta a reproduzir o vídeo,retomar,home,0.1483549630949243,ignorar
+regression,tira da pausa,retomar,pausa,0.6049830722352669,ignorar
+regression,alterna entre tocar e pausar,playpause,alternar,0.6349420971699443,ignorar
+regression,prime play pause,playpause,playpause,0.9139132201843905,ignorar
+regression,salta esta canção,next,next,0.7152590154394034,ignorar
+regression,põe a faixa seguinte,next,next,0.8997182392862708,ignorar
+regression,toca o tema anterior,previous,previous,0.9409244744400224,ignorar
+regression,volta à canção de antes,previous,previous,0.46318055522124035,ignorar
+regression,diz os graus do acer,temperatura,ignorar,0.1727669662776082,ignorar
+regression,quanto marca a temperatura da máquina,temperatura,temperatura,0.9481550909996704,ignorar
+regression,tenho quantos gigas livres no disco,disco,disco,0.8987234278921395,ignorar
+regression,quanto espaço sobra para jogos,disco,disco,0.6555252618851185,ignorar
+regression,quanto resta de memória ram,ram,ram,0.9737265457923726,ram
+regression,verifica a memória do sistema,ram,ignorar,0.3208268180271463,ignorar
+regression,o que tenho para jogar,jogos,ignorar,0.3940804757821408,ignorar
+regression,lista os jogos instalados,jogos,jogos,0.9552193158144934,ignorar
+regression,faz o favor de lançar spotify,spotify,spotify,0.4190744673115322,ignorar
+regression,arranca aí com spotify para mim,spotify,spotify,0.8360049866361193,ignorar
+regression,faz o favor de lançar youtube,youtube,youtube,0.5730420183289837,ignorar
+regression,arranca aí com youtube para mim,youtube,youtube,0.8331933542773711,ignorar
+regression,faz o favor de lançar kodi,kodi,kodi,0.43447761210095576,ignorar
+regression,arranca aí com kodi para mim,kodi,kodi,0.8551512936141545,ignorar
+regression,faz o favor de lançar steam,steam,steam,0.7859333234966994,ignorar
+regression,arranca aí com steam para mim,steam,steam,0.8529698000334549,ignorar
+regression,faz o favor de lançar lutris,lutris,lutris,0.4900242301455135,ignorar
+regression,arranca aí com lutris para mim,lutris,lutris,0.8772244243306179,ignorar
+regression,faz o favor de lançar retroarch,retroarch,retroarch,0.6208612750604494,ignorar
+regression,arranca aí com retroarch para mim,retroarch,retroarch,0.9149306558356313,ignorar
+regression,faz o favor de lançar rtp play,rtp,rtp,0.639445577296881,ignorar
+regression,arranca aí com rtp play para mim,rtp,rtp,0.9289267473990552,ignorar
+regression,faz o favor de lançar radio,radio,radio,0.425582612350022,ignorar
+regression,arranca aí com radio para mim,radio,radio,0.8499041274342071,ignorar
+regression,faz o favor de lançar terminal,terminal,terminal,0.5476091306056067,ignorar
+regression,arranca aí com terminal para mim,terminal,terminal,0.8595830951859609,ignorar
+regression,faz o favor de lançar pcsx2,pcsx2,pcsx2,0.5733003869016507,ignorar
+regression,arranca aí com pcsx2 para mim,pcsx2,pcsx2,0.7814901953215935,ignorar
+regression,faz o favor de lançar gta san andreas,gta,gta,0.7442044704439065,ignorar
+regression,arranca aí com gta san andreas para mim,gta,gta,0.9524965709707071,ignorar
+regression,faz o favor de lançar adega remote,remote,remote,0.6967974486997092,ignorar
+regression,arranca aí com adega remote para mim,remote,remote,0.9085719490812539,ignorar
+regression,faz o favor de lançar sonic riders,sonic,sonic,0.7140637743417574,ignorar
+regression,arranca aí com sonic riders para mim,sonic,sonic,0.9342439385917357,ignorar
+regression,faz o favor de lançar pes 2010,pes,pes,0.6201573852086665,ignorar
+regression,arranca aí com pes 2010 para mim,pes,pes,0.872896724190921,ignorar
+regression,o meu irmão joga gta,ignorar,ignorar,0.3465788616362164,ignorar
+regression,não quero que abras o terminal,ignorar,ignorar,0.9222508208461275,ignorar
+regression,a rádio dá notícias,ignorar,radio,0.5360102598864501,ignorar
+regression,apaga o disco,ignorar,ignorar,0.5275506614012025,ignorar
+regression,não mexas no volume,ignorar,ignorar,0.9951666607937537,ignorar
+regression,se eu disser abre o terminal,ignorar,ignorar,0.4347189310992273,ignorar
+regression,estou a estudar,ignorar,ignorar,0.4502272692643762,ignorar
+regression,fecha a porta da rua,ignorar,fechar,0.6783505728070054,ignorar
+regression,nunca inicies um jogo,ignorar,ignorar,0.2102735605943251,ignorar
+regression,será que o spotify está aberto,ignorar,ignorar,0.4470953724317137,ignorar
+probe,Põe o Spotify a funcionar,spotify,spotify,0.5559808861224671,ignorar
+probe,Podias arrancar com o YouTube,youtube,youtube,0.7101975039109261,ignorar
+probe,Queria usar o Kodi,kodi,kodi,0.7811707479649255,ignorar
+probe,Leva-me à Steam,steam,steam,0.9783125164886426,steam
+probe,Vamos entrar no Lutris,lutris,lutris,0.760883725069139,ignorar
+probe,Queria que iniciasses o RetroArch,retroarch,retroarch,0.7398863751820954,ignorar
+probe,Abrias a RTP Play,rtp,rtp,0.9896942629787491,rtp
+probe,Quero ouvir rádio,radio,radio,0.8951840062215748,ignorar
+probe,Preciso de abrir a consola Linux,terminal,terminal,0.7681779227293533,ignorar
+probe,Carrega o emulador PCSX2,pcsx2,pcsx2,0.9375458208135733,ignorar
+probe,Vamos jogar uma partida de GTA,gta,gta,0.36406979737000245,ignorar
+probe,Abre lá o comando remoto,remote,remote,0.9544622564281817,ignorar
+probe,Inicia o jogo Sonic Riders,sonic,sonic,0.9604546825211556,sonic
+probe,Queria jogar uma partida de PES 2010,pes,pes,0.9177736816140839,ignorar
+probe,Leva-me de volta ao menu da Adega,home,home,0.9780027984642793,home
+probe,Que endereço IP foi atribuído a este portátil,ip,ip,0.5998076048594968,ignorar
+probe,Cria um espaço de convívio para o grupo,sala,sala,0.43675739350269804,ignorar
+probe,Encerra a janela que está à frente,fechar,fechar,0.6222076004103915,ignorar
+probe,Expande a janela para ocupar o monitor,maximizar,maximizar,0.45784457699205766,ignorar
+probe,Esconde esta janela na barra de tarefas,minimizar,minimizar,0.915868843026346,ignorar
+probe,Preciso que ponhas isto mais alto,subir,subir,0.4135596823232902,ignorar
+probe,Consegues diminuir um pouco a intensidade do som,baixar,repor,0.137075049130167,ignorar
+probe,Deixa o nível de áudio nos quarenta por cento,fixar,fixar,0.17588613565503589,ignorar
+probe,Quero silêncio absoluto,mudo,mudo,0.9284524668349416,ignorar
+probe,Desfaz o mute,repor,alternar,0.8998569280226055,ignorar
+probe,Inverte o estado do som,alternar,alternar,0.36289967226509984,ignorar
+probe,Suspende a reprodução um instante,pausa,pausa,0.8357548185322378,ignorar
+probe,Continua a tocar de onde paraste,retomar,retomar,0.8817858716823445,ignorar
+probe,Carrega no botão de tocar ou pausar,playpause,ignorar,0.34020479941441506,ignorar
+probe,Passa ao tema que vem a seguir,next,next,0.6821088901280609,ignorar
+probe,Vamos ouvir a faixa que tocou antes desta,previous,previous,0.3490743577389688,ignorar
+probe,Quantos graus está a marcar o CPU,temperatura,temperatura,0.947851102873026,ignorar
+probe,Ainda há quantos gigabytes disponíveis no disco,disco,disco,0.33536915657851474,ignorar
+probe,Diz-me o consumo atual de RAM,ram,ram,0.41845084945133093,ignorar
+probe,Que títulos posso jogar neste portátil,jogos,ignorar,0.24379231131955983,ignorar
+probe,A Steam já está aberta,ignorar,ignorar,0.6825369357462198,ignorar
+probe,Se abrisse a rádio o que acontecia,ignorar,ignorar,0.41258478656230646,ignorar
+probe,Nem penses em iniciar o Kodi,ignorar,kodi,0.6120792264836897,ignorar
+probe,Ontem não consegui entrar no Spotify,ignorar,ignorar,0.9144748890743742,ignorar
+probe,O vídeo está em pausa,ignorar,pausa,0.7241238993995973,ignorar
+probe,Qual é a temperatura em Lisboa,ignorar,temperatura,0.7853689865761463,ignorar
+probe,Fecha a porta da varanda,ignorar,fechar,0.5766336941497904,ignorar
+probe,Estou a estudar memória RAM,ignorar,ram,0.8646790648980935,ignorar
+probe,O meu irmão pediu para baixar o som,ignorar,ignorar,0.35804375865161164,ignorar
+probe,Evita mexer no volume,ignorar,ignorar,0.4932708059437029,ignorar
+calibration,Faz arrancar o Spotify,spotify,spotify,0.6901666654440239,ignorar
+calibration,Sobe só um pouco o volume,subir,subir,0.8936214666951339,ignorar
+calibration,Reduz a intensidade da música,baixar,baixar,0.5841286515646767,ignorar
+calibration,Leva-me ao início da Adega,home,home,0.9582773276018407,ignorar
+calibration,Fecha o programa que estou a usar,fechar,fechar,0.7638609777066946,ignorar
+calibration,Põe o computador em silêncio,mudo,mudo,0.21786832627138936,ignorar
+calibration,Consulta a memória livre,ram,ram,0.8596161758265366,ignorar
+calibration,Verifica o espaço em disco,disco,disco,0.6549843738601094,ignorar
+calibration,Pára a música por uns instantes,pausa,pausa,0.27819388425986136,ignorar
+calibration,Abre a lista dos jogos disponíveis,jogos,jogos,0.7520746523914623,ignorar
+calibration,Faz arrancar a loja Steam,steam,steam,0.8062721027992187,ignorar
+calibration,Sintoniza a rádio,radio,radio,0.9688004927064259,radio
+calibration,Passa o volume para os 21 por cento,fixar,fixar,0.8368185860989639,ignorar
+calibration,Indica os graus do processador,temperatura,temperatura,0.6255153053004959,ignorar
+calibration,Salta para o próximo tema,next,next,0.7857777331823458,ignorar
+calibration,Recua até à faixa anterior,previous,previous,0.9864828964161675,previous
+calibration,Desliga o modo de silêncio,repor,mudo,0.6900493034660553,ignorar
+calibration,Entra na aplicação YouTube,youtube,youtube,0.790468394577336,ignorar
+calibration,Põe o Kodi em funcionamento,kodi,kodi,0.45332593394545323,ignorar
+calibration,Recomeça a reprodução,retomar,playpause,0.6321919374595337,ignorar
+calibration,Porque é que a Steam demora a abrir,ignorar,steam,0.845620112046886,ignorar
+calibration,Como se faz pausa num vídeo,ignorar,pausa,0.7836467172909274,ignorar
+calibration,Quanto custa o Spotify,ignorar,spotify,0.4050227349553602,ignorar
+calibration,O que é a memória do computador,ignorar,ram,0.3273673155870193,ignorar
+calibration,Quando é que começou a rádio,ignorar,radio,0.6799581771742449,ignorar
+calibration,Posso fechar a aplicação sem perder dados,ignorar,fechar,0.6204110392901481,ignorar
+calibration,Será que a música acabou,ignorar,ignorar,0.3292200776657851,ignorar
+calibration,Porque baixou o volume,ignorar,baixar,0.6796452477864382,ignorar
+calibration,É possível jogar Sonic Riders online,ignorar,sonic,0.958395276293389,ignorar
+calibration,Qual era a música anterior no concerto,ignorar,previous,0.6814057671542685,ignorar
+calibration,Estou a ver vídeos no YouTube,ignorar,youtube,0.7137531784291902,ignorar
+calibration,A janela está maximizada,ignorar,maximizar,0.9047620042045237,ignorar
+calibration,O som está bom assim,ignorar,ignorar,0.39843050122532897,ignorar
+calibration,A rádio está a funcionar,ignorar,radio,0.4725928065178591,ignorar
+calibration,A temperatura exterior está a subir,ignorar,temperatura,0.8185732548101433,ignorar
+calibration,Estou a pensar em comprar um disco,ignorar,ignorar,0.5153299041339451,ignorar
+calibration,Hoje há jogos no estádio,ignorar,jogos,0.3583970882410945,ignorar
+calibration,Este jogo usa muita RAM,ignorar,ram,0.34776193301530267,ignorar
+calibration,Tenho saudades de jogar GTA,ignorar,gta,0.7350867545647322,ignorar
+calibration,A palavra silêncio tem acento,ignorar,ignorar,0.2553756537142248,ignorar
+holdout,Vamos lá pôr o Spotify a dar,spotify,spotify,0.5492276688997496,ignorar
+holdout,Bora arrancar com a Steam,steam,steam,0.7396680617901515,ignorar
+holdout,Vamos ao Kodi ver um filme,kodi,kodi,0.7023513244185386,ignorar
+holdout,Bora lá abrir o YouTube,youtube,youtube,0.9252163750326139,ignorar
+holdout,Vamos correr o Lutris,lutris,lutris,0.8339013769222158,ignorar
+holdout,Que tal ligares a rádio,radio,radio,0.8130913017748301,ignorar
+holdout,Vamos lá para o RetroArch,retroarch,retroarch,0.7185466840546517,ignorar
+holdout,Que tal vermos a RTP Play,rtp,rtp,0.9192508677026748,ignorar
+holdout,Bora iniciar o emulador PCSX2,pcsx2,pcsx2,0.968770202354507,pcsx2
+holdout,Que tal jogarmos GTA agora,gta,gta,0.4649745401452907,ignorar
+holdout,Bora jogar Sonic Riders,sonic,sonic,0.9794480328618977,sonic
+holdout,Vamos fazer um jogo de PES,pes,pes,0.6883583399638165,ignorar
+holdout,O comando Adega Remote se faz favor,remote,remote,0.9205894314718174,ignorar
+holdout,A consola Linux aqui no ecrã por favor,terminal,terminal,0.5372901120973362,ignorar
+holdout,De volta ao ecrã inicial por favor,home,home,0.4742658763509463,ignorar
+holdout,Uma sala nova para a malta,sala,sala,0.9748274464904075,sala
+holdout,Esta janela em ecrã inteiro por favor,maximizar,maximizar,0.9182920269095636,ignorar
+holdout,Com esta janela para a barra,minimizar,minimizar,0.4286280230057789,ignorar
+holdout,Fora com a aplicação atual,fechar,ignorar,0.09642696917013738,ignorar
+holdout,Mais dois pontos de volume,subir,subir,0.5851127563322791,ignorar
+holdout,Menos um bocadinho de música por favor,baixar,baixar,0.1839099834107463,ignorar
+holdout,Som a quarenta e cinco por cento se faz favor,fixar,fixar,0.32566380496461134,ignorar
+holdout,Um instante de silêncio total por favor,mudo,mudo,0.3239404001327661,ignorar
+holdout,Som de volta se faz favor,repor,repor,0.16948108277006368,ignorar
+holdout,Uma troca do estado do mute por favor,alternar,alternar,0.7289522498433059,ignorar
+holdout,Botão de play e pausa por favor,playpause,pausa,0.25233824932681337,ignorar
+holdout,Uma pausa rápida no vídeo,pausa,pausa,0.8774750956450725,ignorar
+holdout,De volta à reprodução por favor,retomar,playpause,0.29623160768051116,ignorar
+holdout,A canção que se segue se faz favor,next,ignorar,0.3840872210601494,ignorar
+holdout,Outra vez o tema anterior por favor,previous,previous,0.739126692341051,ignorar
+holdout,Com que IP ficou o computador,ip,ip,0.37139643986409165,ignorar
+holdout,Quanto da RAM está ocupado neste momento,ram,ram,0.721645308718504,ignorar
+holdout,Que capacidade resta no armazenamento local,disco,disco,0.8701996989585263,ignorar
+holdout,Em quantos graus vai o processador,temperatura,temperatura,0.8124894307130136,ignorar
+holdout,Quais são os jogos que há nesta máquina,jogos,jogos,0.6697771619544242,ignorar
+holdout,A frase «abre o Spotify» é um exemplo,ignorar,spotify,0.8509603657211274,ignorar
+holdout,Escrevi «inicia a Steam» no caderno,ignorar,steam,0.6426374436059885,ignorar
+holdout,«Fecha a janela» é uma ordem,ignorar,fechar,0.8421329966715733,ignorar
+holdout,Traduz «baixa o volume» para inglês,ignorar,baixar,0.882762417841949,ignorar
+holdout,Repete as palavras «abre o terminal»,ignorar,terminal,0.5678312552609576,ignorar
+holdout,«Pausa a música» apareceu nas legendas,ignorar,pausa,0.8719401048265764,ignorar
+holdout,Como se escreve «aumenta o áudio»,ignorar,ignorar,0.4725593082743429,ignorar
+holdout,Li «volta ao menu» num manual,ignorar,home,0.9400766869595132,ignorar
+holdout,Na televisão ouvi «liga a rádio»,ignorar,ignorar,0.352593154929129,ignorar
+holdout,No anúncio ouve-se «abre o YouTube»,ignorar,ignorar,0.4027827699483893,ignorar
+holdout,É proibido abrir o Kodi,ignorar,kodi,0.9412300925657,ignorar
+holdout,De maneira nenhuma inicies o Lutris,ignorar,lutris,0.9000746611242073,ignorar
+holdout,Dispenso que ligues o Spotify,ignorar,ignorar,0.49126079018365265,ignorar
+holdout,Está fora de questão abrir o terminal,ignorar,terminal,0.7441296135321269,ignorar
+holdout,Recuso-me a jogar GTA,ignorar,gta,0.8006242652348394,ignorar
+holdout,Guarda para depois a ideia de aumentar o volume,ignorar,subir,0.37415027160459713,ignorar
+holdout,Desiste de abrir a Steam,ignorar,steam,0.9153978217609724,ignorar
+holdout,Esquece a parte de fechar o programa,ignorar,fechar,0.8068723534896637,ignorar
+holdout,Deixa a música em paz,ignorar,previous,0.21851752192089596,ignorar
+holdout,É melhor não pores o vídeo em pausa,ignorar,ignorar,0.8488900842036639,ignorar
+holdout,Ensina-me a abrir o RetroArch,ignorar,retroarch,0.8328854278968415,ignorar
+holdout,Dá-me dicas para jogar PES,ignorar,pes,0.2918751818918505,ignorar
+holdout,Que cabo devo usar para ter som,ignorar,ignorar,0.24674679458483,ignorar
+holdout,Ajuda-me a perceber a temperatura ideal para assar pão,ignorar,temperatura,0.669463936742228,ignorar
+holdout,Recomenda uma marca de memória RAM,ignorar,ram,0.8953193574060705,ignorar
+holdout,Que disco externo devo escolher,ignorar,ignorar,0.3213640651159422,ignorar
+holdout,Explica-me as regras dos jogos de cartas,ignorar,jogos,0.4349434840818505,ignorar
+holdout,Ensina-me a memorizar o IP,ignorar,ip,0.5374776476530025,ignorar
+holdout,Qual é a melhor rádio de jazz,ignorar,radio,0.676775134592631,ignorar
+holdout,Mostra como se cria uma sala de aula,ignorar,sala,0.8846450642489017,ignorar
+challenge,Se não te importas põe o Spotify a tocar,spotify,ignorar,0.833106062898495,ignorar
+challenge,Quando puderes inicia o Kodi,kodi,kodi,0.8005354720799958,ignorar
+challenge,Se for possível põe a rádio,radio,radio,0.5496531511731976,ignorar
+challenge,Por gentileza arranca com a Steam,steam,steam,0.8277179796304873,ignorar
+challenge,Quando tiveres um instante abre o YouTube,youtube,youtube,0.5153530782923829,ignorar
+challenge,Se faz favor regressa ao menu principal,home,home,0.9371862285514717,ignorar
+challenge,Por gentileza interrompe o vídeo,pausa,pausa,0.7038325923933783,ignorar
+challenge,Se não for incómodo volta a dar som,repor,ignorar,0.9314257351194107,ignorar
+challenge,Quando der fecha a aplicação em uso,fechar,fechar,0.6822843244021554,ignorar
+challenge,Se puder ser continua a música,retomar,retomar,0.848875884879603,ignorar
+challenge,Com este barulho de fundo preciso de mais volume,subir,subir,0.12523510594077802,ignorar
+challenge,Está a acordar os vizinhos baixa lá o som,baixar,baixar,0.62252805888365,ignorar
+challenge,Para o filme quero o volume nos 48 por cento,fixar,fixar,0.9409414237879402,ignorar
+challenge,Estou numa chamada põe isto sem som,mudo,mudo,0.32574897975453865,ignorar
+challenge,Já ouvi esta passa à próxima música,next,next,0.9645190030946013,next
+challenge,Gostei mais da outra volta à faixa anterior,previous,previous,0.9221357155834345,ignorar
+challenge,Antes de instalar o jogo diz quanto espaço livre resta,disco,disco,0.8804885054470457,ignorar
+challenge,Com este calor mostra os graus do processador,temperatura,temperatura,0.4836604829740085,ignorar
+challenge,Somos quatro mostra os jogos disponíveis,jogos,jogos,0.8864814719010525,ignorar
+challenge,Para ver se cabe diz quanta RAM há livre,ram,ram,0.7638372803222914,ignorar
+challenge,Mais logo vou ligar o Spotify,ignorar,spotify,0.5202043627995144,ignorar
+challenge,Estou a planear abrir o Kodi amanhã,ignorar,kodi,0.7973445935485781,ignorar
+challenge,Quando chegar a casa vou ver o YouTube,ignorar,youtube,0.6997165102714116,ignorar
+challenge,Depois trato eu de fechar a janela,ignorar,fechar,0.84213624332873,ignorar
+challenge,Logo à noite quero experimentar a Steam,ignorar,steam,0.8354553644386321,ignorar
+challenge,No fim do dia vou baixar o volume,ignorar,baixar,0.5029703314313543,ignorar
+challenge,Amanhã veremos a temperatura do processador,ignorar,temperatura,0.9628677815769099,temperatura
+challenge,Um dia vou aprender a usar o terminal,ignorar,ignorar,0.4409038294283933,ignorar
+challenge,Para a semana compro um disco novo,ignorar,ignorar,0.5173003934407547,ignorar
+challenge,No intervalo vamos falar sobre jogos,ignorar,jogos,0.2517898015937026,ignorar
+challenge,Quem foi que pôs a música em pausa,ignorar,pausa,0.6577332598516092,ignorar
+challenge,Foste tu que aumentaste o volume,ignorar,subir,0.3943727388328799,ignorar
+challenge,Foi a Marta que abriu a Steam,ignorar,steam,0.5535402540928337,ignorar
+challenge,Sabes quem desligou o som,ignorar,mudo,0.5614730473249121,ignorar
+challenge,Quem andou a ouvir rádio aqui,ignorar,radio,0.7098170869997262,ignorar
+challenge,Fui eu que te pedi para abrir o Spotify,ignorar,spotify,0.4084470665204543,ignorar
+challenge,Quem é que costuma jogar GTA,ignorar,gta,0.8783164815782887,ignorar
+challenge,O que fez o Kodi voltar ao menu,ignorar,home,0.8225740075680358,ignorar
+challenge,Quem pediu a faixa seguinte,ignorar,next,0.7992012584748345,ignorar
+challenge,Alguém sabe porque mudou o endereço IP,ignorar,ip,0.668890728273048,ignorar

@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## 0.8.0a2 · Em desenvolvimento
+## 0.8.0a3 · Em desenvolvimento
+
+- Diálogo em português com `camoes --chat`, confirmação, escolha de aplicação e alteração do volume.
+- Separação entre intenções, entidades e operações validadas em simulação.
+- Novas famílias de pedidos e conversas com 116 exemplos sintéticos.
+- Ajuste configurável de um, dois ou quatro blocos do MiniLM e registo da memória CUDA.
+
+## 0.8.0a2
 
 - Mais 190 exemplos sintéticos com separação entre treino, calibração e avaliação por família.
 - Fine-tuning parcial de MiniLM e comparação do custo de rejeição em CPU.

@@ -8,16 +8,37 @@
 2. A normalização remove acentos e fórmulas de cortesia reconhecidas. Conserva sinais, vírgulas decimais e unidades até à análise numérica. A conjunção em «trinta e sete» pertence ao número.
 3. A gramática exige correspondência completa. O catálogo identifica oito aplicações e aceita até três passos distintos. Um valor relativo tem magnitude entre 1 e 10. Um valor absoluto pertence ao intervalo de 0 a 100. A pesquisa de jogos aceita 1 a 16 jogadores como limite experimental.
 4. Cada passo passa pela validação de argumentos. Um passo desconhecido, inválido ou duplicado invalida o conjunto. A sessão recusa alterações repetidas ao volume, modos de silêncio incompatíveis, conflitos de reprodução, maximizar e minimizar, ou abrir e fechar o mesmo alvo. A política é conservadora e também recusa sequências intencionais com duas alterações do mesmo tipo. Não há deteção geral de contradições semânticas.
-5. O resultado é uma estrutura de dados. A sessão só recorda o alvo de uma proposta simples de abertura durante o turno seguinte. O contexto expira em 60 segundos e pode ser limpo com «cancela».
+5. O resultado é uma estrutura de dados. A sessão conserva uma pergunta ou uma referência à única aplicação proposta para abertura, mesmo num plano com volume. O contexto expira em 60 segundos e pode ser limpo com «cancela».
 
 | Estado | Significado |
 |---|---|
 | `simulated` | Plano interno válido, sem efeitos |
-| `clarify` | Referência ambígua ou pedido indireto. A resposta pode incluir uma pergunta. O utilizador deve reformular o comando completo, pois «sim» isolado não ativa ações. |
-| `confirmation_required` | Fecho explícito que exigiria confirmação |
+| `clarify` | Referência ambígua ou pedido indireto. A resposta pode incluir uma pergunta. Uma escolha requer o nome do alvo. Uma pergunta sobre subir ou baixar o volume aceita «sim». |
+| `confirmation_required` | Confirmação da aplicação escolhida ou de um plano de fecho |
 | `maintenance_required` | Pedido de manutenção, sem autorização concedida |
 | `cancelled` | Contexto local limpo |
 | `rejected` | Entrada fora da gramática ou inválida |
+
+## Diálogo de um só uso
+
+```mermaid
+stateDiagram-v2
+    [*] --> Livre
+    Livre --> Escolha: ouvir música
+    Escolha --> Confirmacao: aplicação
+    Confirmacao --> Confirmacao: corrigir aplicação
+    Confirmacao --> Validacao: sim com volume opcional
+    Livre --> Valor: falta percentagem
+    Valor --> Validacao: número
+    Validacao --> Livre: simular ou rejeitar
+    Confirmacao --> Livre: cancelar ou expirar
+    Escolha --> Livre: cancelar ou expirar
+    Valor --> Livre: cancelar ou expirar
+```
+
+A gramática produz uma intenção linguística com entidades. Por exemplo, `open_app(application="spotify")` passa a `app.launch` com argumento `id` em [intent.py](../src/camoes/intent.py). A tradução é explícita para 18 intenções. Os 36 rótulos antigos só pertencem ao laboratório. O planeador recusa operações sem mapeamento, entidades inesperadas, valores inválidos ou passos em conflito.
+
+Cada mensagem consome a pergunta anterior antes de ser analisada. Uma correção reconhecida cria outra pergunta. Uma resposta inválida não deixa uma confirmação reutilizável. Uma instrução autónoma pode iniciar outro pedido. Uma confirmação composta só admite uma alteração de volume junto à abertura de música. A confirmação de fecho nunca admite passos adicionais. Um «sim» não concede permissões ao sistema operativo.
 
 ## Compatibilidade com o ADEGA
 

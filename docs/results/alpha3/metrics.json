@@ -1,0 +1,319 @@
+{
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "seed": 77,
+  "sizes": {
+    "train": 1406,
+    "validation": 80,
+    "regression": 80,
+    "probe": 45,
+    "calibration": 40,
+    "holdout": 65,
+    "challenge": 40
+  },
+  "data": {
+    "commands.csv": "b1dda96fea5665e0ce6ea86043160e1e68142d617b9804ce74402437a2065e67",
+    "probes.csv": "a80b457a0291043e43d6881b6f23834d274b54f1e6a2909f63928146c99b95f4",
+    "contrast.csv": "6edd13e9c7500688785de1b051530e7e6593a74a69b9e73c3ac0041fe2e660a6"
+  },
+  "tfidf": {
+    "seconds": 0.829,
+    "selection": {
+      "threshold": 0.96,
+      "validation": {
+        "raw": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 68,
+          "false_positive": 2,
+          "rejected_positive": 1,
+          "wrong_positive": 1
+        },
+        "selected": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 10,
+          "false_positive": 1,
+          "rejected_positive": 60,
+          "wrong_positive": 0
+        }
+      },
+      "regression": {
+        "raw": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 59,
+          "false_positive": 2,
+          "rejected_positive": 6,
+          "wrong_positive": 5
+        },
+        "selected": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 2,
+          "false_positive": 0,
+          "rejected_positive": 68,
+          "wrong_positive": 0
+        }
+      },
+      "probe": {
+        "raw": {
+          "positive": 35,
+          "negative": 10,
+          "correct_positive": 31,
+          "false_positive": 5,
+          "rejected_positive": 2,
+          "wrong_positive": 2
+        },
+        "selected": {
+          "positive": 35,
+          "negative": 10,
+          "correct_positive": 4,
+          "false_positive": 0,
+          "rejected_positive": 31,
+          "wrong_positive": 0
+        }
+      },
+      "calibration": {
+        "raw": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 18,
+          "false_positive": 16,
+          "rejected_positive": 0,
+          "wrong_positive": 2
+        },
+        "selected": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 2,
+          "false_positive": 0,
+          "rejected_positive": 18,
+          "wrong_positive": 0
+        }
+      },
+      "holdout": {
+        "raw": {
+          "positive": 35,
+          "negative": 30,
+          "correct_positive": 31,
+          "false_positive": 23,
+          "rejected_positive": 2,
+          "wrong_positive": 2
+        },
+        "selected": {
+          "positive": 35,
+          "negative": 30,
+          "correct_positive": 3,
+          "false_positive": 0,
+          "rejected_positive": 32,
+          "wrong_positive": 0
+        }
+      },
+      "challenge": {
+        "raw": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 18,
+          "false_positive": 18,
+          "rejected_positive": 2,
+          "wrong_positive": 0
+        },
+        "selected": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 1,
+          "false_positive": 1,
+          "rejected_positive": 19,
+          "wrong_positive": 0
+        }
+      }
+    },
+    "validation": {
+      "correct": 76,
+      "accuracy": 0.95,
+      "macro_f1": 0.960428849902534,
+      "false_positive": 2
+    },
+    "regression": {
+      "correct": 67,
+      "accuracy": 0.8375,
+      "macro_f1": 0.8453703703703703,
+      "false_positive": 2
+    },
+    "probe": {
+      "correct": 36,
+      "accuracy": 0.8,
+      "macro_f1": 0.8218954248366014,
+      "false_positive": 5
+    },
+    "calibration": {
+      "correct": 22,
+      "accuracy": 0.55,
+      "macro_f1": 0.5599999999999999,
+      "false_positive": 16
+    },
+    "holdout": {
+      "correct": 38,
+      "accuracy": 0.5846153846153846,
+      "macro_f1": 0.6812678062678064,
+      "false_positive": 23
+    },
+    "challenge": {
+      "correct": 20,
+      "accuracy": 0.5,
+      "macro_f1": 0.5942028985507245,
+      "false_positive": 18
+    }
+  },
+  "minilm": {
+    "seconds": 10.508,
+    "selection": {
+      "threshold": 0.83,
+      "validation": {
+        "raw": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 67,
+          "false_positive": 4,
+          "rejected_positive": 0,
+          "wrong_positive": 3
+        },
+        "selected": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 43,
+          "false_positive": 1,
+          "rejected_positive": 27,
+          "wrong_positive": 0
+        }
+      },
+      "regression": {
+        "raw": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 64,
+          "false_positive": 5,
+          "rejected_positive": 1,
+          "wrong_positive": 5
+        },
+        "selected": {
+          "positive": 70,
+          "negative": 10,
+          "correct_positive": 20,
+          "false_positive": 1,
+          "rejected_positive": 49,
+          "wrong_positive": 1
+        }
+      },
+      "probe": {
+        "raw": {
+          "positive": 35,
+          "negative": 10,
+          "correct_positive": 29,
+          "false_positive": 8,
+          "rejected_positive": 2,
+          "wrong_positive": 4
+        },
+        "selected": {
+          "positive": 35,
+          "negative": 10,
+          "correct_positive": 15,
+          "false_positive": 3,
+          "rejected_positive": 20,
+          "wrong_positive": 0
+        }
+      },
+      "calibration": {
+        "raw": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 18,
+          "false_positive": 16,
+          "rejected_positive": 1,
+          "wrong_positive": 1
+        },
+        "selected": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 10,
+          "false_positive": 2,
+          "rejected_positive": 10,
+          "wrong_positive": 0
+        }
+      },
+      "holdout": {
+        "raw": {
+          "positive": 35,
+          "negative": 30,
+          "correct_positive": 31,
+          "false_positive": 23,
+          "rejected_positive": 0,
+          "wrong_positive": 4
+        },
+        "selected": {
+          "positive": 35,
+          "negative": 30,
+          "correct_positive": 7,
+          "false_positive": 4,
+          "rejected_positive": 27,
+          "wrong_positive": 1
+        }
+      },
+      "challenge": {
+        "raw": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 16,
+          "false_positive": 18,
+          "rejected_positive": 4,
+          "wrong_positive": 0
+        },
+        "selected": {
+          "positive": 20,
+          "negative": 20,
+          "correct_positive": 6,
+          "false_positive": 3,
+          "rejected_positive": 14,
+          "wrong_positive": 0
+        }
+      }
+    },
+    "validation": {
+      "correct": 73,
+      "accuracy": 0.9125,
+      "macro_f1": 0.9282407407407407,
+      "false_positive": 4
+    },
+    "regression": {
+      "correct": 69,
+      "accuracy": 0.8625,
+      "macro_f1": 0.8821759259259259,
+      "false_positive": 5
+    },
+    "probe": {
+      "correct": 31,
+      "accuracy": 0.6888888888888889,
+      "macro_f1": 0.718121693121693,
+      "false_positive": 8
+    },
+    "calibration": {
+      "correct": 22,
+      "accuracy": 0.55,
+      "macro_f1": 0.6105555555555555,
+      "false_positive": 16
+    },
+    "holdout": {
+      "correct": 38,
+      "accuracy": 0.5846153846153846,
+      "macro_f1": 0.6716216216216216,
+      "false_positive": 23
+    },
+    "challenge": {
+      "correct": 18,
+      "accuracy": 0.45,
+      "macro_f1": 0.5202991452991452,
+      "false_positive": 18
+    }
+  }
+}
