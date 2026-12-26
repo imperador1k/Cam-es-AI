@@ -4,12 +4,44 @@ import re
 import unicodedata
 
 from .catalog import ALIASES, Action
+from .patterns import match_family
 
-UNITS = ["zero", "um", "dois", "tres", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezasseis", "dezassete", "dezoito", "dezanove"]
+UNITS = [
+    "zero",
+    "um",
+    "dois",
+    "tres",
+    "quatro",
+    "cinco",
+    "seis",
+    "sete",
+    "oito",
+    "nove",
+    "dez",
+    "onze",
+    "doze",
+    "treze",
+    "catorze",
+    "quinze",
+    "dezasseis",
+    "dezassete",
+    "dezoito",
+    "dezanove",
+]
 NUMBERS = {word: i for i, word in enumerate(UNITS)}
 NUMBERS.update(uma=1, duas=2, cem=100, quatorze=14)
 for i, ten in enumerate(
-    ["vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"], 2
+    [
+        "vinte",
+        "trinta",
+        "quarenta",
+        "cinquenta",
+        "sessenta",
+        "setenta",
+        "oitenta",
+        "noventa",
+    ],
+    2,
 ):
     NUMBERS[ten] = i * 10
     for j in range(1, 10):
@@ -70,22 +102,30 @@ for phrase, op in [
 
 
 def parse(text: str) -> Action | None:
+    text = re.sub(
+        r"^(?:faz o favor de|consegues|podes|queria|quero) (?:lancar|iniciar|abrir) ",
+        "abre ",
+        text,
+    )
+    text = re.sub(r"^arranca (?:ai )?com ", "abre ", text)
+    text = re.sub(r" para mim$", "", text)
     if text in EXACT:
         step = EXACT[text]
         return Action(step.action, step.args.copy())
-    if m := re.fullmatch(
-        r"(abre|abre-me|inicia|lanca|podes abrir|quero abrir|fecha) (?:o |a )?(.+)",
-        text,
-    ):
-        if app := ALIASES.get(m[2]):
-            return Action("app.close" if m[1] == "fecha" else "app.launch", {"id": app})
+    if (
+        m := re.fullmatch(
+            r"(abre|abre-me|inicia|lanca|podes abrir|quero abrir|fecha) (?:o |a )?(.+)",
+            text,
+        )
+    ) and (app := ALIASES.get(m[2])):
+        return Action("app.close" if m[1] == "fecha" else "app.launch", {"id": app})
     if m := re.fullmatch(
         r"(?:mostra-me|mostra|lista) (?:os )?jogos para (.+) (?:pessoas|jogadores)",
         text,
     ):
         return Action("games.list", {"players": number(m[1])})
     if m := re.fullmatch(
-        r"(?:mete|poe|define|ajusta|coloca) (?:o )?(?:som|volume) (?:a|nos|para|em) (.+?)(?: ?%| por cento)?",
+        r"(?:mete|poe|define|ajusta|coloca|deixa|quero) (?:o |a )?(?:som|volume|musica|audio) (?:a|nos|para|em) (.+?)(?: ?%| por cento)?",
         text,
     ):
         return Action("audio.set", {"percent": number(m[1])})
@@ -99,4 +139,4 @@ def parse(text: str) -> Action | None:
                 "audio.volume",
                 {"delta": amount if m[1] in ("sobe", "aumenta") else -amount},
             )
-    return None
+    return match_family(text)
