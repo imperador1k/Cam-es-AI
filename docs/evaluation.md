@@ -255,3 +255,7 @@ A amostra [lista.wav](../tests/fixtures/lista.wav) contém apenas a frase «List
 ## Alpha 11 · Síntese de voz
 
 Em Linux x86-64 com Python 3.14.10, o [instalador](piper.md) instalou Piper 1.9.2 e ONNX Runtime 1.32.0 num ambiente novo. A amostra do instalador produziu 5,8 s no perfil normal e 6,1 s no perfil calmo. Estes valores são durações de áudio, não tempos de processamento. A síntese é variável. Num segundo ensaio, o leitor do painel enviou áudio PCM mono de 16 bits a 22 050 Hz para um recetor de teste. Os testes automáticos simulam a saída de som e verificam a interrupção antes de iniciar o microfone. Falta medir a latência, a memória e a reprodução física no Acer.
+
+## Alpha 12 · Atualização e biblioteca
+
+Um repositório Git temporário permite repetir a atualização, a tentativa sem alterações, a recuperação do executável anterior e as recusas de um instalador avariado e de alterações locais. O teste confirma a preservação de um ficheiro no diretório de modelos. As bibliotecas simuladas incluem manifestos Steam, uma base SQLite do Lutris, uma lista RetroArch e metadados PS2. Testámos o filtro para três jogadores, a paginação e o isolamento do painel partilhado. Falta validar os caminhos e os jogos reais do Acer.

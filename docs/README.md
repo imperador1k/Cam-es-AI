@@ -4,6 +4,7 @@
 
 | Objetivo | Leitura |
 |---|---|
+| Atualizar, voltar atrás e consultar jogos | [Atalho SSH](atualizar.md) |
 | Diagnosticar por SSH e testar o guia X11 | [Ensaio no Acer](acer.md) |
 | Ouvir as respostas em português europeu | [Piper e eSpeak NG](piper.md) |
 | Instalar no Acer | [Instalação e ensaio](sala.md#instalar-e-testar-no-acer) |
@@ -16,7 +17,7 @@
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a11
+## Estado da versão 0.8.0a12
 
 | Área | Estado | Próxima verificação |
 |---|---|---|

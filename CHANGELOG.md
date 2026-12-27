@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a12
+
+- Atualização manual por SSH com verificação prévia e reposição do executável anterior.
+- Consulta local de Steam, Lutris, RetroArch e PS2 no painel pessoal e pelo terminal.
+- Filtragem pelo tamanho do grupo quando há dados locais de jogadores.
+
 ## 0.8.0a11
 
 - Leitura opcional no painel com Piper Tugão em dois ritmos.

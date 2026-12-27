@@ -7,6 +7,7 @@ import threading
 import time
 import tkinter as tk
 
+from . import library
 from .adega import BUTTONS, controls_for
 from .assistant import Assistant, message
 from .guide import PAGES
@@ -348,6 +349,10 @@ class Panel:
             self.display(self.bot.guide("Som" if i == 2 else "Início"))
             return
         action = self.actions[i]
+        if self.reply.get("library") and action in ("Mais jogos", "Anteriores"):
+            self.game_index += 3 if action == "Mais jogos" else -3
+            self.display(library.page(self.games, self.players, self.game_index))
+            return
         if action == "Testar voz":
             self.entry.delete(0, "end")
             self.bot.request("cancelar")
@@ -408,7 +413,17 @@ class Panel:
     def send(self, text, voice=False):
         self.entry.delete(0, "end")
         try:
-            self.display(self.bot.request(text, voice=voice))
+            reply = self.bot.request(text, voice=voice)
+            steps = reply.get("steps", [])
+            if (
+                not self.shared
+                and reply["status"] == "simulated"
+                and len(steps) == 1
+                and steps[0]["action"] == "games.list"
+            ):
+                self.list_games(steps[0]["args"].get("players"))
+            else:
+                self.display(reply)
         except (OSError, sqlite3.Error):
             self.bot.reset()
             self.display(
@@ -417,6 +432,34 @@ class Panel:
                     "message": "Falha na memória local. Verifica as permissões.",
                 }
             )
+
+    def list_games(self, players):
+        waiting = {"status": "info", "message": "A consultar a biblioteca local…"}
+        self.display(waiting)
+        results = queue.Queue()
+
+        def scan():
+            try:
+                results.put(library.scan())
+            except (OSError, ValueError, sqlite3.Error):
+                results.put(None)
+
+        def finish():
+            if self.reply is not waiting or self.busy:
+                return
+            if results.empty():
+                self.root.after(100, finish)
+                return
+            self.games = results.get()
+            if self.games is None:
+                self.display({"status": "info", "message": "Biblioteca indisponível."})
+                return
+            self.players = players
+            self.game_index = 0
+            self.display(library.page(self.games, players))
+
+        threading.Thread(target=scan, daemon=True).start()
+        self.root.after(100, finish)
 
     def capture(self):
         try:

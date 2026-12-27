@@ -69,6 +69,10 @@ def request(text):
         return change(m[1], m[2])
     if m := re.fullmatch(r"tira(?:-lhe)? (.+?) pontos? ao (?:som|volume|audio)", text):
         return change("menos", m[1])
+    if m := re.fullmatch(r"que jogos tenho para jogar com (.+?) amig[oa]s?", text):
+        friends = number(m[1])
+        if friends and 1 <= friends <= 15:
+            return Intent("find_games", {"players": friends + 1})
     if m := re.fullmatch(
         r"(?:ha jogos para|que jogos (?:da para jogar|temos) (?:a|para)|mostra(?:-me)? jogos para) (.+?)(?: pessoas| jogadores)?",
         text,

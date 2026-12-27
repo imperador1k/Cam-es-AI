@@ -6,7 +6,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_11-c48227)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_12-c48227)
 ![Modo](https://img.shields.io/badge/modo-simulação-6553a3)
 
 [Sala e voz](docs/sala.md) · [Começar](#começar) · [Ensinar](docs/learning.md) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
@@ -18,6 +18,10 @@
 O CAMÕES divide o pedido em duas operações, identifica a aplicação e valida a variação do volume. Se uma das operações falhar a validação, rejeita o plano inteiro. A versão atual mostra o que faria e deixa o sistema intacto.
 
 O projeto nasceu para o [ADEGA OS](https://github.com/imperador1k/ADEGA-OS), um centro multimédia sobre Arch Linux. O equipamento de destino tem um Intel Core i3-6006U e 4 GB de RAM. A interpretação por regras funciona offline com a biblioteca padrão de Python. O laboratório de aprendizagem automática instala-se em separado.
+
+## Alpha 12 · Atualizar por SSH e consultar jogos
+
+Depois de [instalar o atalho](docs/atualizar.md), usa `~/camoes` para atualizar, `~/camoes voltar` para repor o painel anterior e `~/camoes jogos` para consultar a biblioteca da conta do quiosque. O painel pessoal responde a «Que jogos tenho para jogar com dois amigos?» quando existem dados para três jogadores.
 
 ## Alpha 11 · O Camões lê as respostas
 
