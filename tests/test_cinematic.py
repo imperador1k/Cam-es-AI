@@ -25,12 +25,13 @@ class Cinematic(unittest.TestCase):
             launcher.write_bytes(b"changed")
             self.assertFalse(cinematic.compare(root))
 
+    @patch("camoes.mic_test.source_status", return_value="entrada de teste")
     @patch("scripts.cinematic.subprocess.run")
     @patch("scripts.cinematic.shutil.which", return_value="available")
     @patch("pathlib.Path.is_file", return_value=True)
-    @patch("camoes.voice.record", return_value=b"pcm")
+    @patch("camoes.mic_test.capture", return_value=b"pcm")
     @patch("camoes.voice.transcribe")
-    def test_help_only(self, transcribe, record, exists, which, run):
+    def test_help_only(self, transcribe, record, exists, which, run, source):
         transcribe.return_value = "Camões, abre o Spotify"
         cinematic.trial()
         run.assert_not_called()

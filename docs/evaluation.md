@@ -247,3 +247,7 @@ Com Xvfb a 1280 × 720, a instalação temporária de `camoes-sala --overlay-ser
 ### Ensaio Cinematic
 
 Com áudio sintético do Piper Tugão Medium convertido para PCM mono a 16 kHz, o Whisper Base Q5_1 em modo rápido com contexto transcreveu «Lista de comandos» corretamente. Numa amostra de «Camões, dá-me a lista de comandos», produziu «Camões, rádio, lista de comandos». A segunda abriu sugestões automáticas, sem reconhecimento explícito da intenção. Estes dois exemplos não medem a qualidade do microfone do Acer.
+
+### Autoteste de voz sem microfone
+
+A amostra [lista.wav](../tests/fixtures/lista.wav) contém apenas a frase «Lista de comandos», sintetizada com Piper 1.9.2 e [Tugão Medium](https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_PT/tug%C3%A3o/medium), convertida para PCM mono de 16 bits a 16 kHz. Com Base Q5_1 em CPU, o autoteste transcreveu «lista de comandos.» e confirmou a intenção de ajuda. Os testes de captação usam sinais artificiais e erros simulados. A causa da falha no Acer continua por medir.

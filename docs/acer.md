@@ -37,3 +37,31 @@ git -C ../ADEGA-OS apply "$PWD/integrations/guide.patch"
 A instalação ativa precisa de usar essa versão de `session.py`. Não substituas a versão do Acer sem comparar as alterações locais. Após validar o ensaio manual, cria o marcador na conta do quiosque com `mkdir -p ~/.config/camoes && touch ~/.config/camoes/guia-ativo`. Na próxima sessão o ADEGA tenta iniciar o guia e pede a paragem ao sair. Uma falha de arranque do guia permite continuar para o menu. Para desativar, renomeia o marcador para `guia-inativo` e para o serviço. Para reverter o patch na cópia de desenvolvimento, usa `git -C ../ADEGA-OS apply -R "$PWD/integrations/guide.patch"`.
 
 A validação física do arranque, da sobreposição em jogos e da voz continua pendente. O modelo do Kaggle permanece no laboratório.
+
+## 4. Isolar falhas de voz
+
+Na conta do quiosque, na raiz do projeto, usa primeiro o ensaio silencioso.
+
+```bash
+python3 -I -B scripts/cinematic.py --self-test
+```
+
+O ensaio compara os ficheiros Cinematic, consulta a fonte de áudio predefinida, verifica o SHA-256 do modelo Base Q5_1 instalado e passa uma amostra sintética pelo Whisper e pelo interpretador. Não abre o microfone, não reproduz áudio nem mostra o guia. A comparação do ADEGA é independente do resultado de voz. Uma divergência impede recomendar o patch. O autoteste exige um pedido explícito de ajuda e não aceita sugestões por engano.
+
+Só junto ao Acer, na sessão gráfica do quiosque, usa o ensaio de captação.
+
+```bash
+python3 -I -B scripts/cinematic.py --voice-test
+```
+
+Diz «Lista de comandos» quando aparecer «Fala agora». O ensaio lê sete segundos em memória, sem guardar áudio ou imprimir o texto ouvido. Em modo de simulação, o guia pode surgir por reconhecimento ou como ajuda automática. O terminal distingue os dois casos.
+
+| Resultado | Como interpretar |
+|---|---|
+| Falha ALSA | Consulta a mensagem do gravador. Compara com as entradas de `arecord -L` antes de mudar de dispositivo. |
+| Silêncio digital | Todas as amostras são zero. Confirma a fonte e o mute da conta do quiosque. |
+| Sinal abaixo do limiar | Repete perto do microfone. Se necessário, compara com `--voice-test --threshold 120` num ambiente silencioso. |
+| Sinal contínuo | Testa com a TV em silêncio. O nível de som por si só não identifica fala. |
+| Guia automático | O pedido de ajuda não foi identificado explicitamente. |
+
+Se `arecord -L` listar `pulse` ou `pipewire`, podes comparar com `--voice-test --device pulse` ou `--voice-test --device pipewire`. A entrada ALSA pode diferir da predefinição do servidor. Cada ensaio usa uma única entrada. Nenhum altera o volume nem a configuração do sistema.

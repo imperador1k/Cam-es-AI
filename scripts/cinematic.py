@@ -28,25 +28,53 @@ def compare(root):
     return matches
 
 
-def trial():
+def trial(*, sample=False, device="default", threshold=250):
     from camoes.assistant import Assistant
     from camoes.guide import help_page
     from camoes.language import normalize
-    from camoes.voice import record, transcribe
+    from camoes.mic_test import capture, source_status
+    from camoes.voice import read_wav, transcribe
 
     model = Path.home() / ".local/share/camoes/models/ggml-base-q5_1.bin"
     if not model.is_file():
         raise ValueError("Modelo Whisper Base Q5_1 em falta.")
-    for tool in ("arecord", "whisper-cli"):
-        if not shutil.which(tool):
-            raise ValueError(f"Falta {tool}.")
-    print("Fala agora · Lista de comandos", flush=True)
-    audio = record("default", 250)
+    print(source_status())
+    if not shutil.which("whisper-cli"):
+        raise ValueError("Falta whisper-cli. Verifica o pacote whisper-cpp.")
+    if sample:
+        from scripts.install import verify
+
+        print("Autoteste · sem microfone, colunas ou janela na TV.", flush=True)
+        verify(model)
+        print("Modelo Base Q5_1 verificado.")
+        audio = read_wav(
+            Path(__file__).resolve().parents[1] / "tests/fixtures/lista.wav", 250
+        )
+    else:
+        if not shutil.which("arecord"):
+            raise ValueError("Falta arecord.")
+        audio = capture(device, threshold)
+    print("A transcrever localmente com o Whisper…", flush=True)
     start = time.monotonic()
-    text = transcribe(audio, model, fast=True, context=True)
-    print("Transcrição em %.1f s" % (time.monotonic() - start), repr(text))
+    try:
+        text = transcribe(audio, model, fast=True, context=True)
+    except subprocess.CalledProcessError as exc:
+        raise ValueError(
+            f"Whisper terminou com código {exc.returncode}. Verifica whisper-cli e o modelo."
+        ) from exc
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError("O Whisper excedeu 45 segundos.") from exc
+    print(
+        "Transcrição em %.1f s" % (time.monotonic() - start),
+        repr(text) if sample else "concluída",
+    )
     reply = Assistant().request(text, voice=True)
     print("Resultado em simulação", reply["status"])
+    if sample:
+        if reply["status"] != "help" or not help_page(normalize(text)):
+            raise ValueError("O exemplo não foi reconhecido como ajuda explícita.")
+        print("Autoteste concluído · pedido de ajuda reconhecido.")
+        return
     if reply["status"] == "help":
         if help_page(normalize(text)):
             print("Pedido de ajuda reconhecido.")
@@ -64,15 +92,30 @@ def trial():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--self-test",
+        action="store_true",
+        help="verificar o Whisper com voz sintética sem abrir o microfone",
+    )
     parser.add_argument(
+        "--device",
+        choices=("default", "pulse", "pipewire", "plughw:PCH,0"),
+        default="default",
+    )
+    parser.add_argument("--threshold", type=int, default=250)
+    mode.add_argument(
         "--voice-test", action="store_true", help="ouvir uma frase até sete segundos"
     )
     args = parser.parse_args()
     if not compare(Path("/opt/adega-update/runtime/current/tv")):
         print("Não aplicar o patch. O teste de voz é independente do lançador.")
-    if args.voice_test:
+    if not 1 <= args.threshold <= 32767:
+        parser.error("Limiar entre 1 e 32767.")
+    if args.voice_test or args.self_test:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
         try:
-            trial()
+            trial(sample=args.self_test, device=args.device, threshold=args.threshold)
         except (ImportError, OSError, ValueError, subprocess.SubprocessError) as exc:
             parser.error(str(exc))

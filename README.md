@@ -21,6 +21,8 @@ O projeto nasceu para o [ADEGA OS](https://github.com/imperador1k/ADEGA-OS), um 
 
 ## Alpha 10 · Primeiro ensaio no Acer
 
+[Autoteste de voz sem microfone](docs/acer.md#4-isolar-falhas-de-voz) · Verifica o modelo Whisper e a interpretação de «Lista de comandos» à distância.
+
 [Diagnóstico por SSH e guia na televisão](docs/acer.md) · O guia mostra três exemplos durante dez segundos. O arranque com a sessão ADEGA é opcional e o microfone fica desligado no guia.
 
 ## Alpha 9 · Confirmar o que importa
