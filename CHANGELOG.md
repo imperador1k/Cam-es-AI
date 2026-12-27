@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.8.0a13
+
+- Consultas locais de bateria, CPU, temperatura, RAM, disco, volume e Spotify.
+- Página Estado no guia e leitura assíncrona no painel pessoal.
+- Atalhos SSH para consultar o estado e iniciar separadamente os testes de ecrã e microfone.
+- Correção das perguntas com «é» que eram separadas em dois pedidos.
+
 ## 0.8.0a12
 
 - Atualização manual por SSH com verificação prévia e reposição do executável anterior.

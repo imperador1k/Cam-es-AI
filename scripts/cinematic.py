@@ -115,6 +115,10 @@ if __name__ == "__main__":
     if args.voice_test or args.self_test:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+        if args.self_test:
+            from camoes.status import report
+
+            report()
         try:
             trial(sample=args.self_test, device=args.device, threshold=args.threshold)
         except (ImportError, OSError, ValueError, subprocess.SubprocessError) as exc:

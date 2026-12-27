@@ -4,10 +4,12 @@
 
 ## Instalar o atalho uma vez
 
-Para a instalação existente em `~adega-kiosk/.local/share/camoes/projeto`, executa na conta SSH pessoal. O atalho usa sudo apenas para passar à conta do quiosque. Se já existir um ficheiro chamado `~/camoes`, escolhe outro nome.
+Para a instalação existente em `~adega-kiosk/.local/share/camoes/projeto`, executa na conta SSH pessoal. O atalho usa sudo apenas para passar à conta do quiosque. O instalador reconhece o atalho original da Alpha 12 e recusa substituir ficheiros diferentes. Se já tens esse atalho e só queres atualizar o painel, basta executar `~/camoes`. Para acrescentar os novos comandos SSH, instala o atalho desta versão uma vez.
 
 ```bash
-test ! -e ~/camoes && curl -fsSL https://raw.githubusercontent.com/imperador1k/Cam-es-AI/main/scripts/acer.sh -o ~/camoes && chmod 700 ~/camoes && ~/camoes
+ficheiro=$(mktemp) &&
+curl -fsSL https://raw.githubusercontent.com/imperador1k/Cam-es-AI/main/scripts/acer.sh -o "$ficheiro" &&
+bash "$ficheiro" instalar
 ```
 
 | Comando | Resultado |
@@ -15,12 +17,23 @@ test ! -e ~/camoes && curl -fsSL https://raw.githubusercontent.com/imperador1k/C
 | `~/camoes` | Instala o painel da versão mais recente de main |
 | `~/camoes ver` | Compara a revisão instalada, a reserva e o GitHub |
 | `~/camoes voltar` | Repõe o último executável guardado, mesmo sem Internet |
-| `~/camoes testar` | Testa o Whisper instalado com áudio sintético, sem captação nem reprodução |
+| `~/camoes testar` | Consulta o estado e testa o Whisper instalado com áudio sintético, sem captação nem reprodução |
+| `~/camoes estado` | Consulta o estado sem abrir janelas nem captar áudio |
+| `~/camoes guia` | Mostra exemplos na televisão durante dez segundos |
+| `~/camoes microfone` | Abre o microfone por sete segundos para o ensaio de voz na sala |
 | `~/camoes jogos` | Lista os títulos encontrados na conta do quiosque |
 
 O atualizador verifica a origem Git e exige uma atualização em linha direta e uma cópia de trabalho limpa. Prepara o painel numa pasta temporária, testa o arranque sem janela, a importação da interface e um pedido de ajuda. Guarda uma cópia do executável existente antes da substituição atómica. Se a atualização falhar, lê a mensagem antes de repetir. Não apagues alterações locais para forçar a operação.
 
 Fecha e reabre o painel para carregar a nova versão. O atalho não reinicia o ADEGA nem altera o seu catálogo. A reposição afeta apenas `camoes-sala`. A cópia Git, os testes e o atualizador continuam na versão mais recente. O comando de jogos requer um painel da Alpha 12 ou posterior. As instalações opcionais de [Piper](piper.md), Whisper e Vosk são independentes. As preferências e os modelos ficam fora da substituição. Não há atualização automática nem instalação de pacotes do sistema.
+
+## Consultas da Alpha 13
+
+No painel pessoal, escolhe **Estado** ou diz «Comandos de estado». Podes perguntar «O que está a tocar no Spotify?», «Qual é o volume atual?», «Quanta bateria tenho?» ou «Mostra o uso do processador». Na página Sistema também podes consultar RAM, temperatura e disco. O painel partilhado e os pedidos compostos ficam em simulação. O IP não é consultado.
+
+O relatório SSH omite título e artista. O painel pessoal pode apresentar e ler esses dados, se o Spotify os publicar por MPRIS. Para a consulta não iniciar o leitor, o Camões usa `busctl --auto-start=no`. Se apenas conseguir confirmar a instalação por Flatpak ou pelo executável, deixa a reprodução por confirmar. A leitura de volume usa a saída predefinida do WirePlumber. A RAM é a disponível em Linux, o espaço livre corresponde ao sistema de ficheiros da conta, o uso do processador é uma amostra breve e a temperatura é o valor mais alto entre os sensores de CPU reconhecidos.
+
+Os atalhos `guia` e `microfone` usam o gestor systemd da conta do quiosque. Requerem a sessão gráfica ativa e o respetivo ambiente X11 no gestor. Usa `microfone` só quando estiveres na sala. Ao aparecer «Fala agora», diz «Lista de comandos». Se o guia surgir por falha de interpretação, a mensagem distingue essa situação de um pedido reconhecido. [Como interpretar as leituras](acer.md#4-isolar-falhas-de-voz).
 
 ## Biblioteca local
 

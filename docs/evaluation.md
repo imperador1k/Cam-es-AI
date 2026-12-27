@@ -259,3 +259,9 @@ Em Linux x86-64 com Python 3.14.10, o [instalador](piper.md) instalou Piper 1.9.
 ## Alpha 12 · Atualização e biblioteca
 
 Um repositório Git temporário permite repetir a atualização, a tentativa sem alterações, a recuperação do executável anterior e as recusas de um instalador avariado e de alterações locais. O teste confirma a preservação de um ficheiro no diretório de modelos. As bibliotecas simuladas incluem manifestos Steam, uma base SQLite do Lutris, uma lista RetroArch e metadados PS2. Testámos o filtro para três jogadores, a paginação e o isolamento do painel partilhado. Falta validar os caminhos e os jogos reais do Acer.
+
+## Alpha 13 · Estado do Acer e reprodução
+
+Em Linux, o teste do executável instalado consultou o sistema de ficheiros, a memória e o processador. Os testes de sensores simulam leituras de bateria e temperatura, incluindo um sensor de disco que deve ser ignorado. Num barramento D-Bus isolado, um serviço de teste com o nome MPRIS do Spotify publicou estado, faixa e artista. O leitor recebeu os três campos e a consulta de terminal omitiu os metadados. O ensaio com Xvfb verificou a exclusão do modo partilhado e de pedidos compostos e o descarte de respostas tardias.
+
+Os testes do atalho simulam a passagem à conta do quiosque. A saída real do WirePlumber, a sessão Spotify do Acer, as unidades transitórias na TV e a captação de voz continuam por validar no equipamento.

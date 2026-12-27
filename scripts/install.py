@@ -18,6 +18,10 @@ from pathlib import Path
 from camoes.voice import run
 
 args=sys.argv[1:]
+if args == ["--status"]:
+    from camoes.status import report
+    report()
+    sys.exit(0)
 if args == ["--games"]:
     from camoes.library import report
     report()

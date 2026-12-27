@@ -1,6 +1,24 @@
 #!/usr/bin/env bash
 # Atalho SSH. Executar na conta pessoal do Acer.
 set -euo pipefail
+if [[ ${1:-} == instalar && $# == 1 ]]; then
+    destino="$HOME/camoes"
+    if [[ -L "$destino" || ( -e "$destino" && ! -f "$destino" ) ]]; then
+        echo 'Destino ocupado. Mantive o ficheiro atual.' >&2
+        exit 1
+    fi
+    if [[ -f "$destino" ]] && ! cmp -s "$0" "$destino"; then
+        anterior=$(sha256sum < "$destino" | cut -d" " -f1)
+        if [[ "$anterior" != 72f942ef6c46aa2114fb0537f2eb0fce5581f6ce68cb854fdfb537ff978967b3 ]]; then
+            echo 'Já existe um ficheiro diferente em ~/camoes. Não foi substituído.' >&2
+            exit 1
+        fi
+    fi
+    temporario=$(mktemp "$HOME/.camoes.XXXXXXXX")
+    install -m 700 "$0" "$temporario"
+    mv -T "$temporario" "$destino"
+    exec "$destino" atualizar
+fi
 conta=adega-kiosk
 casa=$(getent passwd "$conta" | cut -d: -f6)
 projeto="$casa/.local/share/camoes/projeto"
@@ -21,7 +39,18 @@ case "${1:-atualizar}" in
         ' camoes "${1:-atualizar}" ;;
     testar)
         exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$(id -u "$conta")" python3 -I -B "$projeto/scripts/cinematic.py" --self-test ;;
+    estado)
+        uid=$(id -u "$conta")
+        exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$casa/.local/bin/camoes-sala" --status ;;
+    microfone|guia)
+        uid=$(id -u "$conta")
+        if [[ "$1" == microfone ]]; then
+            tarefa=(python3 -I -B "$projeto/scripts/cinematic.py" --voice-test)
+        else
+            tarefa=("$casa/.local/bin/camoes-sala" --overlay)
+        fi
+        exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" systemd-run --user --quiet --collect --wait --pipe "${tarefa[@]}" ;;
     jogos)
         exec sudo -Hu "$conta" "$casa/.local/bin/camoes-sala" --games ;;
-    *) echo 'Opções disponíveis — atualizar, ver, voltar, testar, jogos' >&2; exit 2 ;;
+    *) echo 'Opções disponíveis — atualizar, ver, voltar, testar, estado, jogos, guia, microfone' >&2; exit 2 ;;
 esac
