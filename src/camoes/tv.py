@@ -11,6 +11,7 @@ from .adega import BUTTONS, controls_for
 from .assistant import Assistant, message
 from .guide import PAGES
 from .learning import Feedback
+from .reader import Reader
 from .room_test import RoomTest
 from .voice import listen
 from .wake import Detector, wait_for_call
@@ -89,7 +90,7 @@ class Panel:
         self.entry.bind("<Tab>", self.key)
         self.entry.focus_set()
         self.display(self.bot.guide("Início"))
-        if self.wake:
+        if self.wake or self.args.speak:
             self.tick()
 
     def watch(self):
@@ -101,6 +102,12 @@ class Panel:
             self.inbox.put(None)
 
     def tick(self):
+        if self.reader and (code := self.reader.poll()) is not None:
+            self.reader = None
+            if code:
+                self.title.configure(
+                    text="Falha na leitura · verifica o leitor e o áudio"
+                )
         if not self.inbox.empty():
             result = self.inbox.get()
             self.watching = False
@@ -275,18 +282,16 @@ class Panel:
                 spoken = "Consulta o ecrã para confirmar."
             self.stop_reader()
             try:
-                self.reader = subprocess.Popen(
-                    ["espeak-ng", "-v", "pt", "--stdin"], stdin=subprocess.PIPE
-                )
-                self.reader.stdin.write(spoken.encode())
-                self.reader.stdin.close()
+                self.reader = Reader(spoken, getattr(self.args, "reader", "espeak"))
             except OSError:
-                self.title.configure(text="Voz indisponível · verifica espeak-ng")
+                self.title.configure(
+                    text="Voz indisponível · verifica o leitor e o áudio"
+                )
 
     def stop_reader(self):
-        if self.reader and self.reader.poll() is None:
-            self.reader.kill()
-            self.reader.wait()
+        if self.reader:
+            self.reader.stop()
+            self.reader = None
 
     def close(self):
         self.stop.set()

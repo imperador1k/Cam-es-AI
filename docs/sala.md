@@ -24,7 +24,7 @@ O [guia HTML](comandos.html) é autónomo. Guarda o ficheiro no telemóvel e abr
 
 ## Falar e ouvir
 
-O painel funciona sem áudio. Para acrescentar voz no Arch, precisas de `alsa-utils`, de [whisper.cpp v1.8.2](https://github.com/ggml-org/whisper.cpp/tree/v1.8.2) e de um modelo multilingue. A leitura opcional usa `espeak-ng`. Para compilar localmente com Git, CMake, um compilador C++ e curl instalados, executa numa pasta de trabalho fora do projeto, com o ambiente Python do CAMÕES ativo.
+O painel funciona sem áudio. Para acrescentar voz no Arch, precisas de `alsa-utils`, de [whisper.cpp v1.8.2](https://github.com/ggml-org/whisper.cpp/tree/v1.8.2) e de um modelo multilingue. A leitura opcional usa `espeak-ng` ou [Piper em português europeu](piper.md). Para compilar localmente com Git, CMake, um compilador C++ e curl instalados, executa numa pasta de trabalho fora do projeto, com o ambiente Python do CAMÕES ativo.
 
 ```bash
 git clone --depth 1 --branch v1.8.2 https://github.com/ggml-org/whisper.cpp.git

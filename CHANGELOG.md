@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a11
+
+- Leitura opcional no painel com Piper Tugão em dois ritmos.
+- Instalação isolada e ensaio silencioso do sintetizador.
+- Diagnóstico de captação e autoteste independente do Whisper.
+
 ## 0.8.0a10
 
 - Diagnóstico por SSH da sessão ADEGA, áudio e memória.

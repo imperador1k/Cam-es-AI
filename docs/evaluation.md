@@ -251,3 +251,7 @@ Com áudio sintético do Piper Tugão Medium convertido para PCM mono a 16 kHz, 
 ### Autoteste de voz sem microfone
 
 A amostra [lista.wav](../tests/fixtures/lista.wav) contém apenas a frase «Lista de comandos», sintetizada com Piper 1.9.2 e [Tugão Medium](https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_PT/tug%C3%A3o/medium), convertida para PCM mono de 16 bits a 16 kHz. Com Base Q5_1 em CPU, o autoteste transcreveu «lista de comandos.» e confirmou a intenção de ajuda. Os testes de captação usam sinais artificiais e erros simulados. A causa da falha no Acer continua por medir.
+
+## Alpha 11 · Síntese de voz
+
+Em Linux x86-64 com Python 3.14.10, o [instalador](piper.md) instalou Piper 1.9.2 e ONNX Runtime 1.32.0 num ambiente novo. A amostra do instalador produziu 5,8 s no perfil normal e 6,1 s no perfil calmo. Estes valores são durações de áudio, não tempos de processamento. A síntese é variável. Num segundo ensaio, o leitor do painel enviou áudio PCM mono de 16 bits a 22 050 Hz para um recetor de teste. Os testes automáticos simulam a saída de som e verificam a interrupção antes de iniciar o microfone. Falta medir a latência, a memória e a reprodução física no Acer.

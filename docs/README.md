@@ -5,6 +5,7 @@
 | Objetivo | Leitura |
 |---|---|
 | Diagnosticar por SSH e testar o guia X11 | [Ensaio no Acer](acer.md) |
+| Ouvir as respostas em português europeu | [Piper e eSpeak NG](piper.md) |
 | Instalar no Acer | [Instalação e ensaio](sala.md#instalar-e-testar-no-acer) |
 | Ligar Android e ADEGA OS | [Patches e teste local](../integrations/README.md) |
 | Usar a TV, o comando e a voz | [Sala](sala.md) |
@@ -15,7 +16,7 @@
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a10
+## Estado da versão 0.8.0a11
 
 | Área | Estado | Próxima verificação |
 |---|---|---|

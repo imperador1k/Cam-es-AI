@@ -173,6 +173,12 @@ def run(argv):
     parser.add_argument("--threshold", type=int, default=250)
     parser.add_argument("--speak", action="store_true")
     parser.add_argument(
+        "--reader",
+        choices=("espeak", "normal", "calma"),
+        help="ativa leitura por eSpeak ou Piper PT-PT",
+    )
+
+    parser.add_argument(
         "--wake", metavar="PASTA_VOSK", help="escutar Ó Camões no painel"
     )
     parser.add_argument(
@@ -188,6 +194,12 @@ def run(argv):
     )
     parser.add_argument("--windowed", action="store_true")
     args = parser.parse_args(argv)
+    if args.reader:
+        if not args.tv:
+            parser.error("--reader requer o painel da sala")
+        args.speak = True
+    else:
+        args.reader = "espeak"
     if args.shared and (not args.tv or args.wake):
         parser.error("--shared requer --tv sem --wake")
     if args.wake and not args.tv:
