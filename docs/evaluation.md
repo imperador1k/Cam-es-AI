@@ -243,3 +243,7 @@ O [verificador](../training/README.md#verificar-o-zip-rápido) reproduziu em CPU
 ## Alpha 10 · Guia X11
 
 Com Xvfb a 1280 × 720, a instalação temporária de `camoes-sala --overlay-service` ocupou 25 980 KiB de RSS numa leitura de `ps -o rss` após um segundo em espera. O sinal USR1 mostrou o guia. Os testes em `tests/test_overlay.py` verificam também a ocultação com temporizador reduzido e a notificação de prontidão num socket temporário. Esta medição exclui voz e modelos. Ainda falta validar o gestor systemd de utilizador e a sessão gráfica real no Acer.
+
+### Ensaio Cinematic
+
+Com áudio sintético do Piper Tugão Medium convertido para PCM mono a 16 kHz, o Whisper Base Q5_1 em modo rápido com contexto transcreveu «Lista de comandos» corretamente. Numa amostra de «Camões, dá-me a lista de comandos», produziu «Camões, rádio, lista de comandos». A segunda abriu sugestões automáticas, sem reconhecimento explícito da intenção. Estes dois exemplos não medem a qualidade do microfone do Acer.

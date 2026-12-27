@@ -1,0 +1,27 @@
+--- a/adega_ui/catalog.py
++++ b/adega_ui/catalog.py
+@@ -1,5 +1,6 @@
+ """Static catalogue. The bridge reads the first and last fields of each entry."""
+ from datetime import datetime
++from pathlib import Path
+ import shutil
+ import subprocess
+ 
+@@ -12,6 +13,8 @@
+ 
+ # Name, description, illustration, surface, light, ink, argv.
+ APPS = {
++    'camoes': ('CAMÕES', 'Guia de comandos', 'radio', '#164f34', '#112c25', '#54ee96',
++               [str(Path.home() / '.local/bin/camoes-sala'), '--shared']),
+     'kodi': ('Kodi', 'Cinema e séries', 'film', '#192831', '#345768', '#9ad9ef', ['kodi']),
+     'spotify': ('Spotify', 'Música e playlists', 'record', '#122b23', '#29583f', '#91e7ad', ['flatpak', 'run', 'com.spotify.Client']),
+     'youtube': ('YouTube', 'Vídeos e diretos', 'video', '#36191a', '#752c28', '#ff9988', web('https://www.youtube.com/')),
+@@ -44,7 +47,7 @@
+     'Television': ('Ver', 'cinema', 'NO GRANDE ECRÃ', 'Luzes ', 'baixas.', 'Dos canais em direto aos teus filmes preferidos.', 'Televisão e cinema',
+                    ('rtp', 'sic', 'tvi', 'youtube', 'kodi', 'vlc')),
+     'Music': ('Ouvir', 'musica', 'MÚSICA E RÁDIO', 'Dá o ', 'tom.', 'Escolhe a banda sonora deste momento.', 'Onde queres ouvir?',
+-              ('spotify', 'radio', 'antena', 'kodi_music')),
++              ('spotify', 'radio', 'antena', 'kodi_music', 'camoes')),
+     'Gaming': ('Jogar', 'xadrez', 'TEMPO DE JOGAR', 'É a tua ', 'vez.', 'Do primeiro comando à última partida.', 'Escolhe a plataforma',
+                ('steam', 'lutris', 'retroarch')),
+     'Party': ('Festa', 'xadrez', 'JOGOS EM GRUPO', 'A festa ', 'começa.', 'Abre um jogo e junta os telemóveis.', 'Jogos de festa',

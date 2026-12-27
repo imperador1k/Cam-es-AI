@@ -28,3 +28,11 @@ Instala o painel na conta que executa o lançador do quiosque. O caminho fixo é
 No Android, o botão usa a ação existente `app.launch` com o identificador `camoes`. Exige controlo ativo de OWNER ou ADMIN. O serviço continua responsável pela autorização. Fecha a aplicação ativa antes de abrir o painel. A confirmação de envio não comprova que a janela ficou visível.
 
 O modo partilhado só permite consultar os comandos e simular pedidos por texto ou pelas teclas. A aplicação Android pode delegar teclas e ponteiro a convidados. Por isso, o painel partilhado não abre o microfone, o histórico de correções ou as preferências. Usa a sessão pessoal para voz e aprendizagem. Não há transmissão do microfone do telemóvel.
+
+## ADEGA Cinematic 0.10.0
+
+A sessão com atualização por versões carrega o lançador de `/opt/adega-update/runtime/current/tv`. O antigo `os.patch` destina-se ao lançador 0.9.6. Para Cinematic, a referência é [31ff009](https://github.com/imperador1k/ADEGA-OS/tree/31ff00911e169013d971aea5a96a45cea0d0f17a). O [patch do catálogo](cinematic.patch) acrescenta o guia partilhado como quinto cartão em **Ouvir**. Preserva as oito posições de Início, o modo de manutenção e a verificação de disponibilidade. Não altera permissões do Android.
+
+Na raiz do Camões, `python3 scripts/cinematic.py` compara os três ficheiros da TV com a referência sem importar o código do ADEGA. Na sessão do quiosque, acrescenta `--voice-test` para dizer «Lista de comandos». O microfone abre até sete segundos e o áudio fica em memória. A transcrição aparece no terminal. Em caso de dúvida, o guia também pode aparecer automaticamente. O teste nunca inicia Spotify ou jogos.
+
+Aplica o patch apenas numa cópia de desenvolvimento da revisão de referência. Na raiz do Camões, usa `git -C ../ADEGA-OS apply --check "$PWD/integrations/cinematic.patch"` e depois o mesmo comando sem `--check`. Valida o menu e o regresso ao quiosque antes de preparar uma nova versão do ADEGA. Não edites a árvore ativa nem o apontador `current`.
