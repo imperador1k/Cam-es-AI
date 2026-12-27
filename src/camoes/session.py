@@ -8,7 +8,7 @@ from .catalog import ALIASES
 from .colloquial import follow_up
 from .dialogue import CANCEL, Pending, confirmation, music_choice, prompt
 from .intent import Intent, plan
-from .language import normalize, parse
+from .language import EXACT, normalize, parse
 from .learning import ALLOWED, NEGATIVE, Feedback, eligible, target
 from .patterns import match_family
 from .quantities import level
@@ -135,7 +135,7 @@ class Session:
         # Após normalização, «é» e «e» coincidem. Verificar primeiro a pergunta completa.
         parts = (
             [command]
-            if " e " in command and match_family(command)
+            if " e " in command and (command in EXACT or match_family(command))
             else SEPARATOR.split(command)
         )
         for part in parts:

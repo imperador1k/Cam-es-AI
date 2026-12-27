@@ -179,7 +179,7 @@ def page(games, players, start=0):
             if not games
             else f"Sem jogos confirmados para {players}. Sem dados de jogadores em {unknown} títulos."
         )
-        return {"status": "info", "message": note}
+        return {"status": "info", "local": True, "message": note}
     titles = ", ".join(g.title[:32] for g in matches[start : start + 3])
     choices = []
     if start:
@@ -192,6 +192,7 @@ def page(games, players, start=0):
         "message": f"{label} · {start + 1}–{min(start + 3, len(matches))} de {len(matches)} · {titles}",
         "choices": choices,
         "library": True,
+        "local": True,
     }
 
 

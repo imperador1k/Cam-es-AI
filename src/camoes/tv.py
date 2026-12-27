@@ -7,7 +7,7 @@ import threading
 import time
 import tkinter as tk
 
-from . import library
+from . import library, status
 from .adega import BUTTONS, controls_for
 from .assistant import Assistant, message
 from .guide import PAGES
@@ -133,6 +133,7 @@ class Panel:
                 self.wake
                 and not self.entry.get()
                 and not self.reply.get("controls")
+                and not self.reply.get("waiting")
                 and self.test is None
                 and (not self.reader or self.reader.poll() is not None)
             ):
@@ -151,7 +152,9 @@ class Panel:
         self.status.configure(
             text="ADEGA · CONTROLO MANUAL"
             if self.reply.get("controls")
-            else "SIMULAÇÃO  /  " + state
+            else ("CONSULTA LOCAL" if self.reply.get("local") else "SIMULAÇÃO")
+            + "  /  "
+            + state
         )
         self.root.after(150, self.tick)
 
@@ -199,6 +202,8 @@ class Panel:
         self.status.configure(
             text="ADEGA · CONTROLO MANUAL"
             if reply.get("controls")
+            else "CONSULTA LOCAL"
+            if reply.get("local")
             else "SIMULAÇÃO LOCAL"
         )
         page = reply.get("page")
@@ -273,7 +278,9 @@ class Panel:
             )
             self.buttons.append(b)
         self.select(self.offset if page else 0)
-        if self.args.speak:
+        if reply.get("waiting"):
+            self.stop_reader()
+        elif self.args.speak:
             spoken = message(reply)
             if page:
                 spoken += " " + " ".join(
@@ -415,15 +422,15 @@ class Panel:
         try:
             reply = self.bot.request(text, voice=voice)
             steps = reply.get("steps", [])
-            if (
-                not self.shared
-                and reply["status"] == "simulated"
-                and len(steps) == 1
-                and steps[0]["action"] == "games.list"
-            ):
-                self.list_games(steps[0]["args"].get("players"))
-            else:
-                self.display(reply)
+            if not self.shared and reply["status"] == "simulated" and len(steps) == 1:
+                action = steps[0]["action"]
+                if action == "games.list":
+                    self.list_games(steps[0]["args"].get("players"))
+                    return
+                if action in status.READINGS and not steps[0]["args"]:
+                    self.read_status(action)
+                    return
+            self.display(reply)
         except (OSError, sqlite3.Error):
             self.bot.reset()
             self.display(
@@ -433,14 +440,30 @@ class Panel:
                 }
             )
 
+    def read_status(self, action):
+        self.lookup(
+            "A consultar o Acer…",
+            lambda: status.describe(action),
+            lambda text: {"status": "info", "message": text, "local": True},
+        )
+
     def list_games(self, players):
-        waiting = {"status": "info", "message": "A consultar a biblioteca local…"}
+        def first_page(games):
+            self.games = games
+            self.players = players
+            self.game_index = 0
+            return library.page(games, players)
+
+        self.lookup("A consultar a biblioteca local…", library.scan, first_page)
+
+    def lookup(self, message, read, render):
+        waiting = {"status": "info", "message": message, "local": True, "waiting": True}
         self.display(waiting)
         results = queue.Queue()
 
         def scan():
             try:
-                results.put(library.scan())
+                results.put(read())
             except (OSError, ValueError, sqlite3.Error):
                 results.put(None)
 
@@ -450,13 +473,17 @@ class Panel:
             if results.empty():
                 self.root.after(100, finish)
                 return
-            self.games = results.get()
-            if self.games is None:
-                self.display({"status": "info", "message": "Biblioteca indisponível."})
-                return
-            self.players = players
-            self.game_index = 0
-            self.display(library.page(self.games, players))
+            value = results.get()
+            if value is None:
+                self.display(
+                    {
+                        "status": "info",
+                        "message": "Consulta indisponível.",
+                        "local": True,
+                    }
+                )
+            else:
+                self.display(render(value))
 
         threading.Thread(target=scan, daemon=True).start()
         self.root.after(100, finish)

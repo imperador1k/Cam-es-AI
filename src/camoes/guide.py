@@ -47,6 +47,13 @@ PAGES = {
         "Mostra o IP local",
         "Volta ao menu",
     ),
+    "Estado": (
+        "O que está a tocar no Spotify?",
+        "Qual é o volume atual?",
+        "Mostra o uso do processador",
+        "Quanta bateria tenho?",
+        "Mostra a RAM",
+    ),
     "Janelas": (
         "Maximiza a janela",
         "Minimiza a janela",
@@ -68,6 +75,7 @@ KEYWORDS = {
     "Aplicações": "aplicacoes aplicacao apps spotify youtube kodi rtp radio abrir abre",
     "Jogos": "jogos jogar jogo steam retroarch lutris jogadores",
     "Sistema": "computador memoria ram disco temperatura espaco ip sistema",
+    "Estado": "estado bateria processador cpu",
     "Janelas": "janelas janela fechar fecha maximiza minimiza",
     "Pessoal": "habitual pessoal correcoes aprender corrigir treinar preferencias",
 }
@@ -83,7 +91,7 @@ def category(text):
 
 def help_page(command):
     if re.fullmatch(
-        r"(?:ajuda(?:-me)?|o que (?:sabes|podes|consegues) fazer|(?:quais sao |da[- ]me |mostra(?:[- ]me)? |diz[- ]me |abre |lista )?(?:a |os )?(?:lista de )?comandos(?: disponiveis)?(?: (?:de |do |para )?(?:som|audio|musica|aplicacoes|jogos|sistema|janelas|volume|preferencias))?)",
+        r"(?:ajuda(?:-me)?|o que (?:sabes|podes|consegues) fazer|(?:quais sao |da[- ]me |mostra(?:[- ]me)? |diz[- ]me |abre |lista )?(?:a |os )?(?:lista de )?comandos(?: disponiveis)?(?: (?:de |do |para )?(?:som|audio|musica|estado|aplicacoes|jogos|sistema|janelas|volume|preferencias))?)",
         command,
     ):
         return category(command)
