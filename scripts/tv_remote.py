@@ -1,10 +1,12 @@
-"""Comando pessoal do ADEGA. Não recebe planos, transcrições nem argumentos do painel."""
+"""Cliente pessoal. Só um botão escolhido no terminal pode pedir controlo ao ADEGA."""
 
 import getpass
 import http.client
 import json
+import pwd
 import socket
 import ssl
+import subprocess
 import sys
 import time
 import unicodedata
@@ -22,6 +24,18 @@ APPS = {
     "retroarch": "RetroArch",
     "rtp": "RTP Play",
 }
+BUTTONS = {
+    key: ("app.launch", {"id": key}, f"Abrir {name}") for key, name in APPS.items()
+}
+for delta in range(1, 11):
+    for value in (delta, -delta):
+        BUTTONS[f"{value:+d}"] = (
+            "audio.volume",
+            {"delta": value},
+            f"Alterar volume em {value:+d} pontos",
+        )
+BUTTONS["seguinte"] = ("media.transport", {"operation": "next"}, "Faixa seguinte")
+BUTTONS["anterior"] = ("media.transport", {"operation": "previous"}, "Faixa anterior")
 ERRORS = {
     "SESSION_ACTIVE": "Conta já ligada. Termina a sessão anterior no ADEGA ou usa outra conta autorizada.",
     "CONTROL_BUSY": "Outro comando tem o controlo. Liberta-o primeiro.",
@@ -111,8 +125,14 @@ class Client:
             raise Problem("Perfil sem autorização.")
 
     def launch(self, app):
-        if app not in APPS or not self.token:
+        if app not in APPS:
+            raise Problem("Aplicação desconhecida.")
+        return self.press(app)
+
+    def press(self, app):
+        if app not in BUTTONS or not self.token:
             raise Problem("Pedido sem autorização.")
+        action, args, label = BUTTONS[app]
         status = self.call("status")
         if "controller" not in status or status["controller"] is not None:
             raise Problem(ERRORS["CONTROL_BUSY"])
@@ -129,18 +149,24 @@ class Client:
         try:
             response = self.call(
                 "actions",
-                {"generation": generation, "action": "app.launch", "args": {"id": app}},
+                {"generation": generation, "action": action, "args": args},
             )
             if (
                 response.get("status") == "accepted"
                 and response.get("mode") == "linux-pilot"
-                and response.get("action") == "app.launch"
+                and response.get("action") == action
                 and type(response.get("generation")) is int
                 and response["generation"] == generation
-                and response.get("dispatch") == "launched"
             ):
-                return f"O ADEGA iniciou o processo de {APPS[app]}. Confirma a imagem na TV."
-            raise Problem("Abertura não confirmada. Verifica a TV antes de repetir.")
+                if action == "app.launch" and response.get("dispatch") == "launched":
+                    return f"O ADEGA iniciou o processo de {APPS[app]}. Confirma a imagem na TV."
+                if (
+                    action != "app.launch"
+                    and response.get("dispatch") == "dispatched"
+                    and response.get("executed") is True
+                ):
+                    return f"Enviado ao ADEGA · {label}."
+            raise Problem("Ação não confirmada. Verifica a TV antes de repetir.")
         finally:
             try:
                 self.call("control/release", {"generation": generation})
@@ -209,14 +235,129 @@ def prompt(client):
         print(client.launch(app))
 
 
+def manual_choice(suggestion):
+    if not isinstance(suggestion, str) or suggestion not in BUTTONS:
+        return None
+    label = BUTTONS[suggestion][2]
+    start = time.monotonic()
+    answer = (
+        input(f"{label}? Escreve {suggestion} em 30 s ou Enter para cancelar › ")
+        .strip()
+        .casefold()
+    )
+    if time.monotonic() - start >= 30 or answer != suggestion:
+        return None
+    return answer
+
+
+def safe(text):
+    if not isinstance(text, str):
+        raise Problem("Resposta inválida.")
+    return "".join(c if c.isprintable() else " " for c in text)[:1500]
+
+
+def session(client, worker):
+    print("CAMÕES · Conversa e controlo · /voz para falar no Acer · /limpar · /sair")
+    while True:
+        text = input("Tu › ").strip()
+        if text == "/sair":
+            return
+        if not text:
+            continue
+        if text in {"/voz", "/alsa"}:
+            print("Fala no Acer agora. Até sete segundos.", flush=True)
+        worker.stdin.write(json.dumps(text) + "\n")
+        worker.stdin.flush()
+        line = worker.stdout.readline(32769)
+        if not line or len(line) > 32768:
+            raise Problem("Falha na ligação ao painel. Atualiza o Camões.")
+        reply = json.loads(line)
+        if not isinstance(reply, dict):
+            raise Problem("Resposta inesperada.")
+        if "heard" in reply:
+            print("Ouvi › " + safe(reply["heard"]))
+        print(
+            ("Chat › " if reply.get("generated") else "Camões › ")
+            + safe(reply.get("message"))
+        )
+        if reply.get("generated") or "suggestion" not in reply:
+            continue
+        selected = manual_choice(reply["suggestion"])
+        if not selected:
+            print("Cancelado. Nenhuma ação enviada.")
+            continue
+        try:
+            client.check()
+            if not client.token:
+                account = input("Conta ADEGA (admin ou owner) › ").strip().lower()
+                if account not in ("admin", "owner"):
+                    print("Conta inválida.")
+                    continue
+                with warnings.catch_warnings():
+                    warnings.simplefilter("error", getpass.GetPassWarning)
+                    client.login(account, getpass.getpass("Palavra-passe ADEGA › "))
+            print(client.press(selected))
+        except Problem as exc:
+            print(str(exc))
+        except FileNotFoundError:
+            print("Falta a autoridade do ADEGA em ~/.adega-identity-tls/ca.pem.")
+        except (OSError, http.client.HTTPException, ValueError, RecursionError):
+            print("Ligação ADEGA sem confirmação. Verifica a TV antes de repetir.")
+
+
+class LazyClient(Client):
+    """Permite conversar sem certificado enquanto não houver uma ação manual."""
+
+    def __init__(self):
+        self.token = None
+        self.context = None
+
+    def check(self):
+        if self.context is None:
+            super().__init__()
+        super().check()
+
+
+def integrated(client):
+    account = pwd.getpwnam("adega-kiosk")
+    runtime = f"/run/user/{account.pw_uid}"
+    cmd = [
+        "sudo",
+        "-n",
+        "-Hu",
+        "adega-kiosk",
+        "env",
+        "XDG_RUNTIME_DIR=" + runtime,
+        "DBUS_SESSION_BUS_ADDRESS=unix:path=" + runtime + "/bus",
+        str(Path(account.pw_dir) / ".local/bin/camoes-sala"),
+        "--worker",
+    ]
+    with subprocess.Popen(
+        cmd,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        encoding="utf-8",
+    ) as worker:
+        try:
+            session(client, worker)
+        finally:
+            worker.stdin.close()
+
+
 def main():
     if not sys.stdin.isatty() or not sys.stdout.isatty():
         raise SystemExit("Abre uma sessão SSH interativa.")
     client = None
     try:
-        client = Client()
-        client.check()
-        prompt(client)
+        if sys.argv[1:] == ["--assistente"]:
+            client = LazyClient()
+            integrated(client)
+        else:
+            client = Client()
+            client.check()
+            prompt(client)
     except Problem as exc:
         raise SystemExit(str(exc)) from None
     except (KeyboardInterrupt, EOFError):
