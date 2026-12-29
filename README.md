@@ -6,8 +6,8 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_15-c48227)
-![Modo](https://img.shields.io/badge/modo-simulação-6553a3)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_16-c48227)
+![Modo](https://img.shields.io/badge/TV-confirmação_manual-6553a3)
 
 [Sala e voz](docs/sala.md) · [Começar](#começar) · [Ensinar](docs/learning.md) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
 
@@ -15,9 +15,21 @@
 
 > **«Ó Camões, abre o Spotify e depois baixa o volume em três pontos.»**
 
-O CAMÕES divide o pedido em duas operações, identifica a aplicação e valida a variação do volume. Se uma das operações falhar a validação, rejeita o plano inteiro. A versão atual mostra o que faria e deixa o sistema intacto.
+O CAMÕES divide o pedido em duas operações, identifica a aplicação e valida a variação do volume. Se uma das operações falhar a validação, rejeita o plano inteiro. Este pedido composto fica em simulação. O comando pessoal da TV permite abrir uma aplicação de cada vez com confirmação explícita.
 
 O projeto nasceu para o [ADEGA OS](https://github.com/imperador1k/ADEGA-OS), um centro multimédia sobre Arch Linux. O equipamento de destino tem um Intel Core i3-6006U e 4 GB de RAM. A interpretação por regras funciona offline com a biblioteca padrão de Python. O laboratório de aprendizagem automática instala-se em separado.
+
+## Alpha 16 · O que posso fazer agora?
+
+Pergunta **«Consegues dizer-me o que posso fazer agora?»**. Escolhe vídeo, música, jogos ou uma consulta do Acer. Podes responder «jogar» ou escolher um número.
+
+| No terminal SSH | Para quê |
+|---|---|
+| [`~/camoes tv`](docs/televisao.md) | Escreve «abre o YouTube», entra no ADEGA e confirma a abertura na televisão |
+| [`~/camoes conversar`](docs/atualizar.md) | Consulta o computador e explora sugestões sem instalar um modelo de chat |
+| [`~/camoes chat`](docs/chat.md) | Experimenta conversa livre com o Qwen3 local e memória curta |
+
+**[Instala o novo atalho uma vez](docs/atualizar.md)** para teres os três modos. A voz, o painel e o chat não enviam ações. O controlo real é manual e exige uma conta ADEGA autorizada.
 
 ## Alpha 15 · Conversa pelo telemóvel
 

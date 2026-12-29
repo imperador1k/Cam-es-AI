@@ -285,3 +285,11 @@ Nas três resoluções, o quinto cartão abriu o painel partilhado. O botão de 
 Os testes em `tests/test_conversation.py` cobrem o pedido com erro de escrita, a seleção explícita, negações, perguntas compostas, o contexto de 60 segundos, o filtro de jogadores, a voz a pedido e o limite da captação. O teste do executável usa uma pasta pessoal temporária.
 
 No ensaio de voz, usei `tests/fixtures/lista.wav` em PCM mono a 16 kHz como saída de captadores simulados, com a entrada analógica indicada pelo Acer. O Whisper Base Q5_1 real em CPU transcreveu «lista de comandos.» e o assistente apresentou o guia. A seleção «1» simulou abrir o Spotify. Este exemplo não mede a precisão com fala espontânea. Faltam o ensaio físico do microfone e a reprodução no Acer.
+
+## Alpha 16 · Aplicações e conversa
+
+Passaram 143 testes com ecrã virtual e 11 testes de treino. Com Flask, OpenSSL e uma cópia local de [Adega na revisão 8760713](https://github.com/imperador1k/Adega/commit/87607132fecea9be60ae5d070af2b4d807ac0a92), o ensaio adicional é `python3 integrations/tv_api_trial.py ../Adega`.
+
+O ensaio usa uma porta local temporária, a implementação de identidade do ADEGA, uma CA e contas temporárias. Verifica a recusa de uma segunda sessão, o pedido de controlo, a entrega de um único pedido YouTube pelo socket Unix, a libertação e a saída. A função final que inicia a aplicação foi simulada. A imagem na TV e a instalação TLS do Acer continuam por verificar.
+
+Testei a geração em CPU com llama.cpp b6500 e dois modelos quantizados. O Qwen3 0.6B Q8 e o Qwen2.5 1.5B Q4_K_M deram respostas por vezes pouco naturais a uma pergunta sobre cinema. Escolhi o primeiro pelo tamanho menor. O ensaio do programa instalado incluiu uma pergunta preparada e duas respostas geradas sobre cinema e comida. Esta amostra não mede a precisão geral em português. A versão do pacote Arch e a latência no Acer não foram validadas.

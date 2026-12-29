@@ -4,6 +4,8 @@
 
 | Objetivo | Leitura |
 |---|---|
+| Abrir aplicações com confirmação | [Comando da TV](televisao.md) |
+| Conversa livre e sugestões | [Chat local](chat.md) |
 | Atualizar, voltar atrás e consultar jogos | [Atalho SSH](atualizar.md) |
 | Diagnosticar por SSH e testar o guia X11 | [Ensaio no Acer](acer.md) |
 | Ouvir as respostas em português europeu | [Piper e eSpeak NG](piper.md) |
@@ -17,7 +19,7 @@
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a15
+## Estado da versão 0.8.0a16
 
 | Área | Estado | Próxima verificação |
 |---|---|---|

@@ -4,7 +4,7 @@
 
 ## Instalar o atalho uma vez
 
-Executa na conta SSH pessoal. São necessários Git, Python e Tk. Se faltar a pasta do projeto na conta do quiosque, o atalho cria uma cópia do GitHub. O atalho usa sudo apenas para passar à conta do quiosque. O instalador reconhece o atalho original das Alphas 12 a 14 e recusa substituir ficheiros diferentes. Se já tens esse atalho e só queres atualizar o painel, basta executar `~/camoes`. Para acrescentar os novos comandos SSH, instala o atalho desta versão uma vez.
+Executa na conta SSH pessoal. São necessários Git, Python e Tk. Se faltar a pasta do projeto na conta do quiosque, o atalho cria uma cópia do GitHub. O atalho usa sudo apenas para passar à conta do quiosque. O instalador reconhece o atalho original das Alphas 12 a 15 e recusa substituir ficheiros diferentes. Se já tens esse atalho e só queres atualizar o painel, basta executar `~/camoes`. Para acrescentar os novos comandos SSH, instala o atalho desta versão uma vez.
 
 ```bash
 ficheiro=$(mktemp) &&
@@ -26,6 +26,10 @@ bash "$ficheiro" instalar
 O atualizador verifica a origem Git e exige uma atualização em linha direta e uma cópia de trabalho limpa. Prepara o painel numa pasta temporária, testa o arranque sem janela, a importação da interface e um pedido de ajuda. Guarda uma cópia do executável existente antes da substituição atómica. Se a atualização falhar, lê a mensagem antes de repetir. Não apagues alterações locais para forçar a operação.
 
 Fecha e reabre o painel para carregar a nova versão. O atalho não reinicia o ADEGA nem altera o seu catálogo. A reposição afeta apenas `camoes-sala`. A cópia Git, os testes e o atualizador continuam na versão mais recente. O comando de jogos requer um painel da Alpha 12 ou posterior. As instalações opcionais de [Piper](piper.md), Whisper e Vosk são independentes. As preferências e os modelos ficam fora da substituição. Não há atualização automática nem instalação de pacotes do sistema.
+
+## Alpha 16
+
+Volta a executar o bloco de instalação acima para obter as novas opções do atalho. Usa [`~/camoes tv`](televisao.md) para controlar a televisão, [`~/camoes inteligencia` e `~/camoes chat`](chat.md) para a conversa livre opcional. A atualização simples do painel não substitui o atalho da conta SSH.
 
 ## Conversa da Alpha 15
 

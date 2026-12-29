@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a16
+
+- Abertura manual de aplicações pela API HTTPS do ADEGA, com confirmação e verificação de sessão.
+- Sugestões de atividades em português e seleção por número ou palavra.
+- Chat experimental com Qwen3 local, limitado às duas últimas trocas e isolado do controlo.
+
 ## 0.8.0a15
 
 - Conversa pessoal por SSH com voz opcional, consultas locais e aprendizagem supervisionada.
