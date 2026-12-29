@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a17
+
+- Conversa, consultas e propostas de controlo na mesma sessão SSH.
+- Instalação opcional do motor de inferência na conta do quiosque quando o pacote do sistema está ausente.
+- Escolha explícita na conta pessoal para aplicações, volume relativo e mudança de faixa.
+
 ## 0.8.0a16
 
 - Abertura manual de aplicações pela API HTTPS do ADEGA, com confirmação e verificação de sessão.

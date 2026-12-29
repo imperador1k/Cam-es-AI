@@ -293,3 +293,9 @@ Passaram 143 testes com ecrã virtual e 11 testes de treino. Com Flask, OpenSSL 
 O ensaio usa uma porta local temporária, a implementação de identidade do ADEGA, uma CA e contas temporárias. Verifica a recusa de uma segunda sessão, o pedido de controlo, a entrega de um único pedido YouTube pelo socket Unix, a libertação e a saída. A função final que inicia a aplicação foi simulada. A imagem na TV e a instalação TLS do Acer continuam por verificar.
 
 Testei a geração em CPU com llama.cpp b6500 e dois modelos quantizados. O Qwen3 0.6B Q8 e o Qwen2.5 1.5B Q4_K_M deram respostas por vezes pouco naturais a uma pergunta sobre cinema. Escolhi o primeiro pelo tamanho menor. O ensaio do programa instalado incluiu uma pergunta preparada e duas respostas geradas sobre cinema e comida. Esta amostra não mede a precisão geral em português. A versão do pacote Arch e a latência no Acer não foram validadas.
+
+## Alpha 17 · Assistente integrado
+
+Passaram 153 testes do Camões e 11 do treino. Para repetir o ensaio da API com as dependências indicadas na Alpha 16, executa `python3 integrations/tv_api_trial.py ../Adega`. O painel empacotado comunicou por canais locais com o cliente pessoal. Uma confirmação genérica foi cancelada. Chegaram ao recetor de teste exatamente três ações, para YouTube, volume −5 e faixa seguinte.
+
+Em Linux x86-64 testei o download, a verificação e a execução local do motor CPU b6500 com o Qwen3 0.6B Q8. Ajustei o pedido de classificação após erros em exemplos de vídeos e música. O ensaio final do painel identificou vídeos de gatos, jazz e jogos com amigos e respondeu a uma pergunta de aritmética. Estes exemplos de desenvolvimento não estimam precisão em dados novos. As entradas dessa experiência foram escritas. O microfone físico, a voz na sala, o sudo na instalação real e os efeitos no Acer continuam por verificar.

@@ -4,6 +4,7 @@
 
 | Objetivo | Leitura |
 |---|---|
+| Conversar e agir no mesmo terminal | [Assistente](assistente.md) |
 | Abrir aplicações com confirmação | [Comando da TV](televisao.md) |
 | Conversa livre e sugestões | [Chat local](chat.md) |
 | Atualizar, voltar atrás e consultar jogos | [Atalho SSH](atualizar.md) |
@@ -19,7 +20,7 @@
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a16
+## Estado da versão 0.8.0a17
 
 | Área | Estado | Próxima verificação |
 |---|---|---|

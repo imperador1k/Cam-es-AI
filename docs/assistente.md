@@ -1,0 +1,43 @@
+# Assistente local · Alpha 17
+
+[Atualizar o atalho](atualizar.md) · [Configurar o ADEGA](televisao.md) · [Chat livre](chat.md)
+
+## Entrar pelo telemóvel
+
+Na conta SSH pessoal, reinstala o atalho da Alpha 17 uma vez. Depois executa
+
+```bash
+~/camoes inteligencia
+~/camoes assistente
+```
+
+O primeiro comando verifica o Qwen3 e o motor de inferência. O segundo abre a conversa integrada. **Não precisas de alternar entre chat e TV.** Os comandos conhecidos funcionam sem o Qwen. Para sair escreve `/sair`. Para apagar o contexto desta conversa usa `/limpar`.
+
+| Pedido | Resposta ou confirmação |
+|---|---|
+| Consegues dizer-me o que posso fazer agora? | Escolhe vídeo, música, jogos ou RAM |
+| Qual é o volume atual? | Leitura local quando disponível |
+| Apetece-me ver uns vídeos de gatos | Pode sugerir o YouTube. A escolha do vídeo fica contigo |
+| Abre o YouTube | Escreve `youtube` quando aparecer o pedido de confirmação |
+| Baixa o volume em três pontos | Escreve `-3` para enviar a alteração |
+| Próxima música | Escreve `seguinte` para enviar a tecla multimédia |
+| Explica-me o que é a gravidade | Resposta experimental do modelo local |
+
+**Enter cancela uma proposta.** Tens 30 segundos para escrever a opção indicada. «Sim» não autoriza ações neste modo. Na primeira ação confirmada, a conta pessoal verifica o certificado do ADEGA e pede uma conta admin ou owner disponível. Escreve a palavra-passe apenas no pedido oculto do terminal. Quando saíres, o cliente tenta terminar a sessão. O comando separado `~/camoes tv` mantém o procedimento anterior.
+
+## Voz
+
+Escreve `/voz` e fala junto do Acer. O Whisper transcreve uma frase. A resposta é lida em voz alta quando o leitor está instalado e a transcrição aparece no terminal. Usa `/alsa` para comparar com a entrada predefinida. A confirmação de ações é sempre escrita. Evita usar o modo pessoal na presença de convidados se não quiseres divulgar os títulos em reprodução ou outros dados pessoais.
+
+## Decisões e limites
+
+1. O Camões reconhece primeiro comandos locais, correções, opções de diálogo e perguntas de estado.
+2. Para certos pedidos informais de entretenimento, o Qwen3 escolhe entre vídeo, música, jogos ou outro. Só existe proposta quando as palavras do pedido apontam para uma só categoria e o modelo concorda. Em caso de dúvida, pede uma aplicação explícita.
+3. Perguntas livres usam a memória curta do chat. O texto gerado nunca é interpretado como uma ação.
+4. O cliente pessoal recebe uma sugestão e espera a escolha manual. Só envia ao ADEGA a opção escrita que coincida com a proposta. O processo do quiosque não recebe essa escolha, a palavra-passe ou o token.
+
+O controlo inclui as oito aplicações do menu pessoal, volume relativo de 1 a 10 pontos e faixa seguinte ou anterior. Pedidos compostos e outras alterações continuam em simulação. O registo de lançamento não garante que apareceu imagem na televisão.
+
+## Se o pacman responder com 404
+
+Um pacote que mudou de versão pode desaparecer dos espelhos. Não atualizes só as bases de dados com `pacman -Sy` para depois instalares pacotes isolados. O atalho `~/camoes inteligencia` usa o motor do sistema quando disponível. Se faltar, em Linux x86-64 descarrega o [llama.cpp b6500 para CPU](https://github.com/ggml-org/llama.cpp/releases/tag/b6500), verifica o SHA-256 e testa o executável numa pasta temporária antes de o instalar em `~/.local/share/camoes/llama-b6500` da conta do quiosque. O arquivo do motor ocupa cerca de 13 MB. O modelo ocupa 639 MB e é reutilizado quando já está instalado e válido. O instalador não altera os pacotes do Arch.

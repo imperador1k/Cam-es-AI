@@ -8,7 +8,7 @@ Em `~/camoes conversar`, pergunta «Consegues dizer-me o que posso fazer agora?�
 
 ## Chat livre experimental
 
-Com o atalho da Alpha 16 instalado, confirma se tens o programa `llama-completion` do pacote [llama-cpp](https://archlinux.org/packages/extra/x86_64/llama-cpp/) no Arch. Se faltar, instala-o numa sessão de manutenção do Acer com o sistema atualizado. O comando de instalação é `sudo pacman -S --needed llama-cpp`.
+Com o [atalho da Alpha 17](atualizar.md), o Camões instala um motor local verificado se faltar o pacote do Arch. Para combinar estes pedidos com controlo manual usa o [assistente integrado](assistente.md).
 
 ```bash
 ~/camoes inteligencia
