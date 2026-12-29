@@ -117,7 +117,7 @@ def main(spoken=False, free=False):
             if text == "/tv":
                 raise SystemExit(42)
             if text in {"/chat", "/comandos", "/limpar"}:
-                model.history.clear()
+                model = Chat()
                 chat = Conversation(Assistant(Feedback()))
                 if text != "/limpar":
                     free = text == "/chat"

@@ -10,6 +10,7 @@ from .learning import eligible, target
 from .nearby import nearby
 from .replies import render
 from .session import Session
+from .topics import Topics
 
 
 def wants_ideas(c):
@@ -26,6 +27,7 @@ def wants_ideas(c):
 class Assistant:
     def __init__(self, store=None, clock=monotonic):
         self.store = store
+        self.topics = Topics()
         self.clock = clock
         self.session = Session(clock=clock, feedback=store)
         self.page = "Início"
@@ -186,6 +188,10 @@ class Assistant:
             self.reset()
             return {"status": "rejected"}
         c = normalize(text)
+        if answer := self.topics.respond(c):
+            self.reset()
+            self.last = None
+            return {"status": "info", "message": answer, "restart": True}
         if c in CANCEL or c == "cancelar":
             self.reset()
             self.last = None
@@ -194,15 +200,12 @@ class Assistant:
         if options and now < self.deadline:
             index = number(c.removeprefix("opcao "))
             if self.previous.get("ideas"):
-                index = {
-                    "ver": 1,
-                    "ver um video": 1,
-                    "ouvir": 2,
-                    "ouvir musica": 2,
-                    "jogar": 3,
-                    "jogos": 3,
-                    "ram": 4,
-                }.get(c, index)
+                for position, (_, aliases) in enumerate(
+                    self.topics.choices().values(), 1
+                ):
+                    if c in aliases:
+                        index = position
+                        break
             if index and index <= len(options):
                 text = options[index - 1]
                 c = normalize(text)
@@ -210,14 +213,9 @@ class Assistant:
                     return self.guide("Pessoal")
         if wants_ideas(c):
             guide = self.guide("Início")
-            self.options = (
-                "Abre o YouTube",
-                "Quero ouvir música",
-                "Mostra os jogos",
-                "Mostra a RAM",
-            )
+            self.options = tuple(item[0] for item in self.topics.choices().values())
             guide.update(
-                message="Apetece-te ver um vídeo, ouvir música ou jogar? Também posso ajudar-te a consultar o Acer. Escolhe uma opção.",
+                message="Podes escolher uma destas opções ou fazer outra pergunta.",
                 choices=list(self.options),
                 ideas=True,
             )

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .assistant import wants_ideas
 from .language import normalize
+from .topics import Topics
 
 MODEL = "Qwen3-0.6B-Q8_0.gguf"
 DIGEST = "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
@@ -42,6 +43,7 @@ def turn(role, text):
 
 class Chat:
     def __init__(self):
+        self.topics = Topics()
         self.history = deque(maxlen=2)
         self.model = Path.home() / ".local/share/camoes/models" / MODEL
         self.checked = None
@@ -49,18 +51,29 @@ class Chat:
     def ask(self, text):
         if not text.strip() or len(text) > 400 or not text.isprintable():
             raise ValueError("Escreve uma pergunta de até 400 caracteres.")
-        if wants_ideas(normalize(text)):
+        key = normalize(text)
+        if response := self.topics.respond(key):
+            self.history.clear()
+            return response
+        if wants_ideas(key):
+            if self.topics.skipped:
+                return "Podes pedir uma destas opções. " + " · ".join(
+                    item[0] for item in self.topics.choices().values()
+                )
             answer = (
                 "Se te apetece relaxar, escolhe um vídeo no YouTube. Se tens companhia, "
                 "podemos pensar num jogo para o grupo. Preferes ver, ouvir ou jogar?"
             )
             self.history.append((text, answer))
             return answer
-        prompt = turn("system", SYSTEM)
-        prompt += turn("user", "Quero ouvir música com amigos.") + turn(
-            "assistant",
-            "Que tal escolherem uma música à vez? Começa com uma que todos conheçam.",
-        )
+        instructions = SYSTEM
+        if self.topics.skipped:
+            instructions += (
+                " Não sugiras estes temas recusados: "
+                + ", ".join(sorted(self.topics.skipped))
+                + "."
+            )
+        prompt = turn("system", instructions)
         for question, answer in self.history:
             prompt += turn("user", question[:180]) + turn("assistant", answer[:240])
         prompt += (
@@ -68,6 +81,11 @@ class Chat:
             + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
         )
         answer = self.generate(prompt)
+        if any(
+            normalize(answer) == normalize(previous) for _, previous in self.history
+        ):
+            self.history.clear()
+            return "Estava a repetir-me. Podes reformular a pergunta?"
         self.history.append((text, answer))
         return answer
 

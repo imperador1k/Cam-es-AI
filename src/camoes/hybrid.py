@@ -60,6 +60,7 @@ class Hybrid:
     def __init__(self):
         self.local = Conversation(Assistant(Feedback()))
         self.model = Chat()
+        self.model.topics = self.local.bot.topics
 
     def request(self, text, voice=False):
         if not text.isprintable() or not text.strip() or len(text) > 400:
@@ -75,6 +76,8 @@ class Hybrid:
             self.local.bot.reset()
             return {"message": self.model.ask(text), "generated": True}
         reply = self.local.request(text, voice)
+        if reply.get("restart") or reply.get("status") == "cancelled":
+            self.model.history.clear()
         if reply.get("unmatched"):
             self.local.bot.reset()
             signals = [

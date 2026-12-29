@@ -53,11 +53,15 @@ class ChatTests(unittest.TestCase):
             self.assertEqual(kw["cwd"], "/")
             self.assertNotIn("pergunta privada", str(args))
             prompts.append(os.pread(kw["pass_fds"][0], 10000, 0).decode())
-            return type("Response", (), {"stdout": b"Ideia. [end of text]"})()
+            return type(
+                "Response",
+                (),
+                {"stdout": f"Ideia {len(prompts)}. [end of text]".encode()},
+            )()
 
         run.side_effect = record
         for question in ("pergunta privada", "segunda", "terceira", "quarta"):
-            self.assertEqual(model.ask(question), "Ideia.")
+            self.assertEqual(model.ask(question), f"Ideia {len(prompts)}.")
         check.assert_called_once()
         self.assertIn("pergunta privada", prompts[1])
         self.assertNotIn("pergunta privada", prompts[-1])
