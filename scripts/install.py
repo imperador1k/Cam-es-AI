@@ -18,9 +18,9 @@ from pathlib import Path
 from camoes.voice import run
 
 args=sys.argv[1:]
-if args in (["--conversa"], ["--falar"]):
+if args in (["--conversa"], ["--falar"], ["--chat"]):
     from camoes.conversation import main
-    main(spoken=args == ["--falar"])
+    main(spoken=args == ["--falar"], free=args == ["--chat"])
     sys.exit(0)
 if args == ["--status"]:
     from camoes.status import report

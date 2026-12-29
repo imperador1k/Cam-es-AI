@@ -12,6 +12,17 @@ from .replies import render
 from .session import Session
 
 
+def wants_ideas(c):
+    return bool(
+        re.fullmatch(
+            r"(?:(?:consegues|podes)(?:[- ]me)? dizer(?:[- ]me)? |diz[- ]me )?"
+            r"(?:o que (?:e que )?(?:eu )?(?:posso|podemos) fazer(?: agora| hoje)?|"
+            r"o que (?:sugeres|recomendas)(?: agora)?|estou (?:aborrecido|sem ideias))",
+            c,
+        )
+    )
+
+
 class Assistant:
     def __init__(self, store=None, clock=monotonic):
         self.store = store
@@ -182,11 +193,35 @@ class Assistant:
         options, self.options = self.options, ()
         if options and now < self.deadline:
             index = number(c.removeprefix("opcao "))
+            if self.previous.get("ideas"):
+                index = {
+                    "ver": 1,
+                    "ver um video": 1,
+                    "ouvir": 2,
+                    "ouvir musica": 2,
+                    "jogar": 3,
+                    "jogos": 3,
+                    "ram": 4,
+                }.get(c, index)
             if index and index <= len(options):
                 text = options[index - 1]
                 c = normalize(text)
                 if voice and c == "rever correcoes":
                     return self.guide("Pessoal")
+        if wants_ideas(c):
+            guide = self.guide("Início")
+            self.options = (
+                "Abre o YouTube",
+                "Quero ouvir música",
+                "Mostra os jogos",
+                "Mostra a RAM",
+            )
+            guide.update(
+                message="Apetece-te ver um vídeo, ouvir música ou jogar? Também posso ajudar-te a consultar o Acer. Escolhe uma opção.",
+                choices=list(self.options),
+                ideas=True,
+            )
+            return guide
         if page := help_page(c):
             return self.guide(page)
         correct = c in (

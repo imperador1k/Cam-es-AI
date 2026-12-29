@@ -8,6 +8,7 @@ from types import SimpleNamespace
 
 from . import library, status
 from .assistant import Assistant, message
+from .chat import Chat
 from .learning import Feedback
 from .reader import Reader, command
 from .recommend import Recommendations
@@ -96,17 +97,34 @@ def speak(reply):
         print("Leitura indisponível. Verifica a instalação da voz.")
 
 
-def main(spoken=False):
-    print("CAMÕES · Conversa pessoal · ações em simulação")
+def main(spoken=False, free=False):
+    print(
+        "CAMÕES · Chat local experimental · sem ações"
+        if free
+        else "CAMÕES · Conversa pessoal · ações em simulação"
+    )
     print(
         "Escreve um pedido ou «comandos». /voz usa o microfone do Acer, /sair termina."
     )
     if spoken:
         print("Enter grava uma frase no Acer. As respostas são lidas na sala.")
+    print("/tv abre o controlo real. /chat conversa livre. /comandos volta ao guia.")
+    model = Chat()
     chat = Conversation(Assistant(Feedback()))
     while True:
         try:
-            text = input("Tu › ").strip()
+            text = input("Chat local › " if free else "Tu › ").strip()
+            if text == "/tv":
+                raise SystemExit(42)
+            if text in {"/chat", "/comandos", "/limpar"}:
+                model.history.clear()
+                chat = Conversation(Assistant(Feedback()))
+                if text != "/limpar":
+                    free = text == "/chat"
+                print(
+                    "Conversa livre sem ações." if free else "Guia e consultas locais."
+                )
+                continue
             if text == "/sair":
                 return
             if not text and spoken:
@@ -117,16 +135,32 @@ def main(spoken=False):
             if voice:
                 text = microphone("acer" if text == "/voz" else "default")
                 show("Ouvi › " + text)
-            reply = chat.request(text, voice)
+            if free:
+                print("A pensar no Acer…", flush=True)
+                reply = {"status": "info", "message": model.ask(text)}
+            else:
+                reply = chat.request(text, voice)
             show("Camões › " + message(reply))
             for i, option in enumerate(reply.get("choices", []), 1):
                 prefix = f"{i}." if reply.get("page") else "·"
                 show(f"  {prefix} {option}")
+            if (
+                not free
+                and reply.get("steps")
+                and reply["steps"][0]["action"] == "app.launch"
+            ):
+                print("Para abrir na televisão, escreve /tv e escolhe a aplicação.")
             if spoken:
                 speak(reply)
         except (KeyboardInterrupt, EOFError):
             return
-        except (OSError, sqlite3.Error, subprocess.SubprocessError, ValueError) as exc:
+        except subprocess.SubprocessError:
+            print(
+                "Falha na geração local. Verifica llama-cpp e a memória disponível."
+                if free
+                else "Falha na captação ou transcrição."
+            )
+        except (OSError, sqlite3.Error, ValueError) as exc:
             chat = Conversation(Assistant(Feedback()))
             show(
                 str(exc)

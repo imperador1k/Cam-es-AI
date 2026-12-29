@@ -58,3 +58,11 @@ class Shortcut(unittest.TestCase):
 
     def test_model_only(self):
         self.assertIn("--model-only", self.invoke("modelo").stdout)
+
+    def test_chat_and_tv(self):
+        self.assertIn("--chat", self.invoke("chat").stdout)
+        self.assertIn("chat_model.py", self.invoke("inteligencia").stdout)
+        rejected = self.invoke("tv")
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("não verificado", rejected.stderr)
+        self.assertFalse(list(self.home.glob(".camoes-tv.*")))

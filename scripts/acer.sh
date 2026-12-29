@@ -9,7 +9,7 @@ if [[ ${1:-} == instalar && $# == 1 ]]; then
     fi
     if [[ -f "$destino" ]] && ! cmp -s "$0" "$destino"; then
         anterior=$(sha256sum < "$destino" | cut -d" " -f1)
-        if [[ "$anterior" != c2af74706d29eb34af7b206e15f73d366049925558ba606edd4f4f4a68824847 && "$anterior" != 72f942ef6c46aa2114fb0537f2eb0fce5581f6ce68cb854fdfb537ff978967b3 ]]; then
+        if [[ "$anterior" != 2657d2a7bfbe6c6d241f822801b4964be17ccd09d8e642f952ccbe3793252785 && "$anterior" != c2af74706d29eb34af7b206e15f73d366049925558ba606edd4f4f4a68824847 && "$anterior" != 72f942ef6c46aa2114fb0537f2eb0fce5581f6ce68cb854fdfb537ff978967b3 ]]; then
             echo 'Já existe um ficheiro diferente em ~/camoes. Não foi substituído.' >&2
             exit 1
         fi
@@ -46,11 +46,28 @@ case "${1:-atualizar}" in
         exec sudo -Hu "$conta" python3 -I -B "$projeto/scripts/install.py" --model-only ;;
     testar)
         exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$(id -u "$conta")" python3 -I -B "$projeto/scripts/cinematic.py" --self-test ;;
-    conversar|falar)
+    tv)
+        # O cliente que lê a senha corre na conta pessoal. Verificar antes de executar.
+        cliente=$(mktemp "$HOME/.camoes-tv.XXXXXXXX")
+        trap 'rm -f -- "$cliente"' EXIT
+        sudo -Hu "$conta" git -C "$projeto" show 9ea575c67a3331c44ac7101364c8aeb855a25938:scripts/tv_remote.py > "$cliente"
+        digest=$(sha256sum < "$cliente" | cut -d" " -f1)
+        if [[ "$digest" != dc40afe07389cfac900b74f601588b5d7369393912263ab3049f3a200690197b ]]; then
+            echo "Cliente de TV não verificado. Atualiza o Camões." >&2
+            exit 1
+        fi
+        python3 -I -B "$cliente" ;;
+    inteligencia)
+        exec sudo -Hu "$conta" python3 -I -B "$projeto/scripts/chat_model.py" ;;
+    conversar|falar|chat)
         modo=--conversa
+        if [[ "$1" == chat ]]; then modo=--chat; fi
         if [[ "$1" == falar ]]; then modo=--falar; fi
         uid=$(id -u "$conta")
-        exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$casa/.local/bin/camoes-sala" "$modo" ;;
+        codigo=0
+        sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$casa/.local/bin/camoes-sala" "$modo" || codigo=$?
+        if [[ "$codigo" == 42 ]]; then exec bash "$0" tv; fi
+        exit "$codigo" ;;
     estado)
         uid=$(id -u "$conta")
         exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$casa/.local/bin/camoes-sala" --status ;;
@@ -68,5 +85,5 @@ case "${1:-atualizar}" in
         exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" systemd-run --user --quiet --collect --wait --pipe "${tarefa[@]}" ;;
     jogos)
         exec sudo -Hu "$conta" "$casa/.local/bin/camoes-sala" --games ;;
-    *) echo 'Opções disponíveis — atualizar, ver, voltar, testar, estado, jogos, guia, microfone, acer, sala, conversar, falar, modelo' >&2; exit 2 ;;
+    *) echo 'Opções disponíveis — atualizar, ver, voltar, testar, estado, jogos, guia, microfone, acer, sala, conversar, falar, modelo, tv, inteligencia, chat' >&2; exit 2 ;;
 esac
