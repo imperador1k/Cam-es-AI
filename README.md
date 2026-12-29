@@ -6,7 +6,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_13-c48227)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_14-c48227)
 ![Modo](https://img.shields.io/badge/modo-simulação-6553a3)
 
 [Sala e voz](docs/sala.md) · [Começar](#começar) · [Ensinar](docs/learning.md) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
@@ -18,6 +18,14 @@
 O CAMÕES divide o pedido em duas operações, identifica a aplicação e valida a variação do volume. Se uma das operações falhar a validação, rejeita o plano inteiro. A versão atual mostra o que faria e deixa o sistema intacto.
 
 O projeto nasceu para o [ADEGA OS](https://github.com/imperador1k/ADEGA-OS), um centro multimédia sobre Arch Linux. O equipamento de destino tem um Intel Core i3-6006U e 4 GB de RAM. A interpretação por regras funciona offline com a biblioteca padrão de Python. O laboratório de aprendizagem automática instala-se em separado.
+
+## Alpha 14 · Camões na televisão
+
+Em **Ouvir → CAMÕES**, usa as setas e OK para explorar os comandos. O botão **← ADEGA** devolve o foco ao cartão. Este [painel partilhado](docs/adega-painel.png) simula os pedidos e mantém o microfone desligado.
+
+![Menu Ouvir com o cartão Camões selecionado em Xvfb](docs/adega-camoes.png)
+
+A imagem mostra uma sessão virtual. A [integração da TV](https://github.com/imperador1k/ADEGA-OS/tree/feature/camoes-alpha14) aguarda distribuição pelo ADEGA. [Atualizar o painel por SSH](docs/atualizar.md) é independente dessa distribuição.
 
 ## Alpha 13 · Estado do Acer e do Spotify
 

@@ -1,13 +1,13 @@
 # Ligação ao ADEGA
 
-Estas alterações são opcionais. O repositório CAMÕES contém os dois patches de menu e um [guia opcional para a sessão X11](../docs/acer.md). A sua instalação no painel não modifica os projetos externos.
+Estas alterações são opcionais. O repositório CAMÕES contém os patches de menu e um [guia opcional para a sessão X11](../docs/acer.md). A sua instalação no painel não modifica os projetos externos.
 
 | Projeto e revisão testada | Alteração |
 |---|---|
 | [Adega](https://github.com/imperador1k/Adega/commit/df83344847e3fc4f628cd862a33e6016a1a620e9) | [android.patch](android.patch) acrescenta **Abrir CAMÕES na TV** às opções do Remote e reconhece o identificador no serviço |
 | [ADEGA-OS](https://github.com/imperador1k/ADEGA-OS/commit/defcbdc287d131c13272de5904ca6844c90fa3c1) | [os.patch](os.patch) regista o painel no lançador GTK e no adaptador |
 
-## Verificar em cópias de desenvolvimento
+## Verificar os patches antigos em cópias de desenvolvimento
 
 A partir da raiz do CAMÕES, com os três projetos em pastas vizinhas nas revisões acima e sem alterações locais, verifica os dois patches antes de os aplicar.
 
@@ -31,8 +31,10 @@ O modo partilhado só permite consultar os comandos e simular pedidos por texto 
 
 ## ADEGA Cinematic 0.10.0
 
+A [branch da Alpha 14](https://github.com/imperador1k/ADEGA-OS/tree/feature/camoes-alpha14) já inclui o cartão, o ícone, os testes e o manifesto. Nesta branch não voltes a aplicar o patch. Para testar com uma cópia local de confiança usa `bash integrations/gtk_trial.sh ../ADEGA-OS` na raiz do Camões. Requer Linux, Python com Tk, GTK 3 e PyGObject no Python do sistema, Xvfb, xauth, D-Bus, Xfwm4 e wmctrl. O ensaio instala o painel numa pasta temporária e inicia uma sessão gráfica isolada. Para guardar imagens com ImageMagick, define `CAMOES_SCREENSHOTS` com o caminho absoluto de uma pasta existente.
+
 A sessão com atualização por versões carrega o lançador de `/opt/adega-update/runtime/current/tv`. O antigo `os.patch` destina-se ao lançador 0.9.6. Para Cinematic, a referência é [31ff009](https://github.com/imperador1k/ADEGA-OS/tree/31ff00911e169013d971aea5a96a45cea0d0f17a). O [patch do catálogo](cinematic.patch) acrescenta o guia partilhado como quinto cartão em **Ouvir**. Preserva as oito posições de Início, o modo de manutenção e a verificação de disponibilidade. Não altera permissões do Android.
 
-Na raiz do Camões, `python3 scripts/cinematic.py` compara os três ficheiros da TV com a referência sem importar o código do ADEGA. Na sessão do quiosque, acrescenta `--voice-test` para dizer «Lista de comandos». O microfone abre até sete segundos e o áudio fica em memória. A transcrição aparece no terminal. Em caso de dúvida, o guia também pode aparecer automaticamente. O teste nunca inicia Spotify ou jogos.
+Na raiz do Camões, `python3 scripts/cinematic.py` compara o lançador, o ecrã, o catálogo e, na versão integrada, o ícone sem importar o código do ADEGA. Na sessão do quiosque, acrescenta `--voice-test` para dizer «Lista de comandos». O microfone abre até sete segundos e o áudio fica em memória. O terminal omite a transcrição do microfone. Em caso de dúvida, o guia também pode aparecer automaticamente. O teste nunca inicia Spotify ou jogos.
 
 Aplica o patch apenas numa cópia de desenvolvimento da revisão de referência. Na raiz do Camões, usa `git -C ../ADEGA-OS apply --check "$PWD/integrations/cinematic.patch"` e depois o mesmo comando sem `--check`. Valida o menu e o regresso ao quiosque antes de preparar uma nova versão do ADEGA. Não edites a árvore ativa nem o apontador `current`.

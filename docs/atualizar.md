@@ -27,6 +27,14 @@ O atualizador verifica a origem Git e exige uma atualização em linha direta e 
 
 Fecha e reabre o painel para carregar a nova versão. O atalho não reinicia o ADEGA nem altera o seu catálogo. A reposição afeta apenas `camoes-sala`. A cópia Git, os testes e o atualizador continuam na versão mais recente. O comando de jogos requer um painel da Alpha 12 ou posterior. As instalações opcionais de [Piper](piper.md), Whisper e Vosk são independentes. As preferências e os modelos ficam fora da substituição. Não há atualização automática nem instalação de pacotes do sistema.
 
+## Cartão da Alpha 14
+
+Executa `~/camoes` e depois `~/camoes testar`. O diagnóstico lê os ficheiros da versão ativa sem iniciar o lançador.
+
+- **Compatível, ainda sem cartão** indica que o menu continua na versão Cinematic de referência. Podes usar `~/camoes guia` enquanto aguardas a atualização do ADEGA.
+- **Cartão CAMÕES integrado em Ouvir** indica que o catálogo e o ícone coincidem com a integração. Se o painel estiver indisponível, confirma a instalação na conta do quiosque.
+- **Versão por confirmar** indica ficheiros diferentes ou inacessíveis. O autoteste do Whisper continua independente. Não alteres a pasta da versão ativa.
+
 ## Consultas da Alpha 13
 
 No painel pessoal, escolhe **Estado** ou diz «Comandos de estado». Podes perguntar «O que está a tocar no Spotify?», «Qual é o volume atual?», «Quanta bateria tenho?» ou «Mostra o uso do processador». Na página Sistema também podes consultar RAM, temperatura e disco. O painel partilhado e os pedidos compostos ficam em simulação. O IP não é consultado.

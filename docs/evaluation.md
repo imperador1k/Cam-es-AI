@@ -265,3 +265,17 @@ Um repositório Git temporário permite repetir a atualização, a tentativa sem
 Em Linux, o teste do executável instalado consultou o sistema de ficheiros, a memória e o processador. Os testes de sensores simulam leituras de bateria e temperatura, incluindo um sensor de disco que deve ser ignorado. Num barramento D-Bus isolado, um serviço de teste com o nome MPRIS do Spotify publicou estado, faixa e artista. O leitor recebeu os três campos e a consulta de terminal omitiu os metadados. O ensaio com Xvfb verificou a exclusão do modo partilhado e de pedidos compostos e o descarte de respostas tardias.
 
 Os testes do atalho simulam a passagem à conta do quiosque. A saída real do WirePlumber, a sessão Spotify do Acer, as unidades transitórias na TV e a captação de voz continuam por validar no equipamento.
+
+## Alpha 14 · Menu da televisão
+
+Na revisão [9594c54 do ADEGA-OS](https://github.com/imperador1k/ADEGA-OS/commit/9594c5487c53c9d3601f4f3892f40d954ebd8876), passaram 73 testes e a verificação de 50 ficheiros do manifesto. A seleção de ficheiros do distribuidor incluiu o ícone. No Camões passaram 119 testes com ecrã virtual e 11 testes de treino.
+
+Para repetir o [ensaio gráfico](../integrations/README.md#adega-cinematic-0100) com o lançador GTK e o painel Tk instalados numa sessão temporária, executa a partir da raiz do Camões.
+
+```bash
+for size in 1280x720 1366x768 1920x1080; do
+    SIZE="$size" bash integrations/gtk_trial.sh ../ADEGA-OS || exit 1
+done
+```
+
+Nas três resoluções, o quinto cartão abriu o painel partilhado. O botão de regresso fechou o processo, ocultou a barra e devolveu o foco ao cartão. O ensaio usa eventos GTK em Xvfb com Xfwm4. A distribuição assinada, o comando físico e a captação de voz no Acer continuam por validar.

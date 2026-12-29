@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.8.0a14
+
+- Cartão em Ouvir, ícone e manifesto para o ADEGA Cinematic numa branch separada.
+- Diagnóstico do catálogo e do ícone via SSH.
+- Instruções para o comando no modo partilhado e espaço para o botão de regresso.
+- Ensaio gráfico de abertura e regresso ao cartão em X11.
+
 ## 0.8.0a13
 
 - Consultas locais de bateria, CPU, temperatura, RAM, disco, volume e Spotify.

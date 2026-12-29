@@ -1,3 +1,24 @@
+diff --git a/adega_ui/assets/art/camoes.svg b/adega_ui/assets/art/camoes.svg
+new file mode 100644
+index 0000000..9acf51a
+--- /dev/null
++++ b/adega_ui/assets/art/camoes.svg
+@@ -0,0 +1,13 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" color="#ffffff">
++  <defs>
++    <linearGradient id="glass" x2="0.8" y2="1">
++      <stop stop-color="currentColor" stop-opacity=".48"/>
++      <stop offset="1" stop-color="currentColor" stop-opacity=".08"/>
++    </linearGradient>
++  </defs>
++  <ellipse cx="92" cy="158" rx="50" ry="5" opacity=".18"/>
++  <path d="M37 121C4 80 37 31 88 31c43 0 72 22 72 56s-32 58-74 58c-9 0-19-2-26-5l-33 10z" fill="#10232a"/>
++  <path d="M37 114C4 73 37 24 88 24c43 0 72 22 72 56s-32 58-74 58c-9 0-19-2-26-5l-33 10z" fill="url(#glass)" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
++  <path d="M51 77v10m13-24v38m13-53v66m13-46v26m13-38v52m13-43v33m13-22v11" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
++  <path d="M142 10q2 18 18 20-16 2-18 20-2-18-18-20 16-2 18-20" fill="#ffe5ab"/>
++</svg>
+diff --git a/adega_ui/catalog.py b/adega_ui/catalog.py
+index 4f9eafa..480e432 100644
 --- a/adega_ui/catalog.py
 +++ b/adega_ui/catalog.py
 @@ -1,5 +1,6 @@
@@ -7,16 +28,16 @@
  import shutil
  import subprocess
  
-@@ -12,6 +13,8 @@
+@@ -12,6 +13,8 @@ def web(url):
  
  # Name, description, illustration, surface, light, ink, argv.
  APPS = {
-+    'camoes': ('CAMÕES', 'Guia de comandos', 'radio', '#164f34', '#112c25', '#54ee96',
++    'camoes': ('CAMÕES', 'Guia de comandos', 'camoes', '#164f34', '#112c25', '#54ee96',
 +               [str(Path.home() / '.local/bin/camoes-sala'), '--shared']),
      'kodi': ('Kodi', 'Cinema e séries', 'film', '#192831', '#345768', '#9ad9ef', ['kodi']),
      'spotify': ('Spotify', 'Música e playlists', 'record', '#122b23', '#29583f', '#91e7ad', ['flatpak', 'run', 'com.spotify.Client']),
      'youtube': ('YouTube', 'Vídeos e diretos', 'video', '#36191a', '#752c28', '#ff9988', web('https://www.youtube.com/')),
-@@ -44,7 +47,7 @@
+@@ -44,7 +47,7 @@ PAGES = {
      'Television': ('Ver', 'cinema', 'NO GRANDE ECRÃ', 'Luzes ', 'baixas.', 'Dos canais em direto aos teus filmes preferidos.', 'Televisão e cinema',
                     ('rtp', 'sic', 'tvi', 'youtube', 'kodi', 'vlc')),
      'Music': ('Ouvir', 'musica', 'MÚSICA E RÁDIO', 'Dá o ', 'tom.', 'Escolhe a banda sonora deste momento.', 'Onde queres ouvir?',
@@ -25,3 +46,44 @@
      'Gaming': ('Jogar', 'xadrez', 'TEMPO DE JOGAR', 'É a tua ', 'vez.', 'Do primeiro comando à última partida.', 'Escolhe a plataforma',
                 ('steam', 'lutris', 'retroarch')),
      'Party': ('Festa', 'xadrez', 'JOGOS EM GRUPO', 'A festa ', 'começa.', 'Abre um jogo e junta os telemóveis.', 'Jogos de festa',
+diff --git a/scripts/release.json b/scripts/release.json
+index 02cf1f5..98f5c9c 100644
+--- a/scripts/release.json
++++ b/scripts/release.json
+@@ -6,6 +6,7 @@
+   "adega_ui/assets/arch.svg": "94cb48acb108933f84837249a9b90a5fceb79d9d14a1e099fe22ce4d58a52717",
+   "adega_ui/assets/art/antenna.svg": "4ada578c32fd8d21ac8ff922ab44e164c47b7e12b1d5b79ff11a52780d65e8b1",
+   "adega_ui/assets/art/arcade.svg": "76e4b0681945e8dc38cc16c2d5095553a29e6ef622f3a941eff10b5842475232",
++  "adega_ui/assets/art/camoes.svg": "2965017e6d14ed74d5ac142519acc68f3299c17098638e82997367cc494b806b",
+   "adega_ui/assets/art/cone.svg": "faf11ad1f47fb5cc8f703de298b24453e05e5ebbd2764048041194464c056470",
+   "adega_ui/assets/art/console.svg": "e46dbebaaf0a7bb2515890caf6d9929ae533099dbfc659b0ec93272715a53d18",
+   "adega_ui/assets/art/film.svg": "411380f426c349a07387eccb66b6ed9572052e8f7631e4c3e2ba914ffb6ca632",
+@@ -26,7 +27,7 @@
+   "adega_ui/assets/type/AdegaSerif-Regular.ttf": "fb2d58baf5f02011097863f0f4b19f684c1294916b26af3f9ecec2bd88a25baf",
+   "adega_ui/assets/type/Cormorant-LICENSE.txt": "732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73",
+   "adega_ui/assets/type/Manrope-LICENSE.txt": "638bcd49dc65d44e9b7c427147ace7929dce7f1b51ea36c841c00c1fd500df21",
+-  "adega_ui/catalog.py": "93ed12d8a594fae5cc9f0b2e4ddff855258930ec071aa742826f03b10bba1c13",
++  "adega_ui/catalog.py": "711eea75b1f83daa28dbef352f7707d944d7c67330bc15432a823242f1fc17d0",
+   "adega_ui/console.py": "9a580e82fd6dc5c33e06534509c3a1db13ec7f89104b71e4f7b46577a272c6dc",
+   "adega_ui/display_trial.py": "db8d6d9fe6194512c7753f8dfff0e5e8396c76c99269c575f3fbb3acee5b5d3b",
+   "adega_ui/local.py": "135af3daa65a4813ec785472a06507a66d8221a94299f3b07d70bde909f4e2fe",
+diff --git a/tests/test_core.py b/tests/test_core.py
+index 587c6f0..b3cea7d 100644
+--- a/tests/test_core.py
++++ b/tests/test_core.py
+@@ -20,9 +20,13 @@ from session import supervise
+ 
+ class Catalogue(unittest.TestCase):
+     def test_exact_baseline_arguments(self):
++        self.assertEqual(APPS['camoes'][-1], [str(Path.home() / '.local/bin/camoes-sala'), '--shared'])
++        self.assertEqual(PAGES['Music'][-1], ('spotify', 'radio', 'antena', 'kodi_music', 'camoes'))
++        self.assertEqual(neighbour(3, 'right', 5, 5), 4)
++        baseline = {key: value for key, value in APPS.items() if key != 'camoes'}
+         extra = set(PAGES['Party'][-1] + PAGES['Cards'][-1])
+-        actual = json.dumps({key: value[-1] for key, value in APPS.items() if key not in extra}, sort_keys=True)
+-        complete = json.dumps({key: value[-1] for key, value in APPS.items()}, sort_keys=True)
++        actual = json.dumps({key: value[-1] for key, value in baseline.items() if key not in extra}, sort_keys=True)
++        complete = json.dumps({key: value[-1] for key, value in baseline.items()}, sort_keys=True)
+         self.assertEqual(hashlib.sha256(complete.encode()).hexdigest(), '1357ee4954f6c79e2cfc12cdbef8278b99e9ecc71cf27233fda486116078d9f9')
+         self.assertEqual(hashlib.sha256(actual.encode()).hexdigest(), 'afa8e8047470f54d3feda6002ac16205b8dab6e885ee9876e65fda470c146087')
+         self.assertEqual({key for page in PAGES.values() for key in page[-1]}, APPS.keys())
