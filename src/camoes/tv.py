@@ -13,6 +13,7 @@ from .assistant import Assistant, message
 from .guide import PAGES
 from .learning import Feedback
 from .reader import Reader
+from .recommend import Recommendations
 from .room_test import RoomTest
 from .voice import listen
 from .wake import Detector, wait_for_call
@@ -46,6 +47,7 @@ class Panel:
         self.args = args
         self.store = None if self.shared else Feedback()
         self.bot = Assistant(self.store)
+        self.picks = Recommendations()
         self.results = queue.Queue()
         self.busy = False
         self.reader = None
@@ -350,6 +352,7 @@ class Panel:
         elif k == "Escape":
             self.entry.delete(0, "end")
             self.bot.request("cancelar")
+            self.picks.reset()
             self.display(self.bot.guide("Início"))
         elif k == "Tab":
             self.choose(0)
@@ -429,6 +432,10 @@ class Panel:
     def send(self, text, voice=False):
         self.entry.delete(0, "end")
         try:
+            if not self.shared and not self.bot.pending and self.picks.accepts(text):
+                self.bot.reset()
+                self.lookup("A escolher um jogo…", library.scan, self.picks.suggest)
+                return
             reply = self.bot.request(text, voice=voice)
             steps = reply.get("steps", [])
             if not self.shared and reply["status"] == "simulated" and len(steps) == 1:

@@ -7,6 +7,7 @@ from .dialogue import CANCEL, MUSIC
 from .guide import PAGES, category, help_page
 from .language import normalize, number
 from .learning import eligible, target
+from .nearby import nearby
 from .replies import render
 from .session import Session
 
@@ -263,7 +264,14 @@ class Assistant:
         self.last_until = now + 60
         reply = self.session.request(text)
         if reply["status"] == "rejected":
-            return self.guide(category(text), True)
+            guide = self.guide(category(text), True)
+            if matches := nearby(text):
+                self.options = tuple(matches) + ("Cancelar",)
+                guide.update(
+                    message="Querias dizer isto? Escolhe uma opção ou cancela.",
+                    choices=list(self.options),
+                )
+            return guide
         return reply
 
 
