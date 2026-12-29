@@ -66,6 +66,7 @@ class Install(unittest.TestCase):
                 root, SimpleNamespace(windowed=True, speak=False, shared=True)
             )
             self.addCleanup(panel.close)
+            self.assertIn("setas", panel.answer.cget("text"))
             panel.choose(0)
             panel.send("rever correções")
             panel.send("comandos de preferências")

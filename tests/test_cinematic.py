@@ -25,6 +25,28 @@ class Cinematic(unittest.TestCase):
             launcher.write_bytes(b"changed")
             self.assertFalse(cinematic.compare(root))
 
+    def test_card_requires_matching_icon(self):
+        def digest(data):
+            return hashlib.sha256(data).hexdigest()
+
+        catalog = cinematic.CATALOG
+        card = {catalog: digest(b"new"), "icon.svg": digest(b"icon")}
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(cinematic, "REFERENCE", {catalog: digest(b"old")}),
+            patch.object(cinematic, "CARD", card),
+        ):
+            root = Path(tmp)
+            (root / catalog).parent.mkdir()
+            (root / catalog).write_bytes(b"old")
+            self.assertTrue(cinematic.compare(root))
+            (root / catalog).write_bytes(b"new")
+            self.assertFalse(cinematic.compare(root))
+            (root / "icon.svg").write_bytes(b"icon")
+            self.assertTrue(cinematic.compare(root))
+            (root / "icon.svg").write_bytes(b"changed")
+            self.assertFalse(cinematic.compare(root))
+
     @patch("camoes.mic_test.source_status", return_value="entrada de teste")
     @patch("scripts.cinematic.subprocess.run")
     @patch("scripts.cinematic.shutil.which", return_value="available")

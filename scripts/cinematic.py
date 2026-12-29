@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import os
 import shutil
 import subprocess
 import sys
@@ -15,16 +16,37 @@ REFERENCE = {
 }
 
 
+CATALOG = "adega_ui/catalog.py"
+CARD = {
+    CATALOG: "711eea75b1f83daa28dbef352f7707d944d7c67330bc15432a823242f1fc17d0",
+    "adega_ui/assets/art/camoes.svg": "2965017e6d14ed74d5ac142519acc68f3299c17098638e82997367cc494b806b",
+}
+
+
 def compare(root):
     root = root.resolve()
-    matches = True
-    for name, expected in REFERENCE.items():
+    hashes = {}
+    for name in REFERENCE.keys() | CARD.keys():
         try:
-            ok = hashlib.sha256((root / name).read_bytes()).hexdigest() == expected
+            hashes[name] = hashlib.sha256((root / name).read_bytes()).hexdigest()
         except OSError:
-            ok = False
+            hashes[name] = None
+    integrated = hashes[CATALOG] == CARD[CATALOG]
+    expected = REFERENCE | CARD if integrated else REFERENCE
+    matches = True
+    for name, digest in expected.items():
+        ok = hashes[name] == digest
         print(name, "coincide" if ok else "diferente ou inacessível")
         matches &= ok
+    if not matches:
+        print("ADEGA · versão por confirmar")
+    elif integrated:
+        print("ADEGA · cartão CAMÕES integrado em Ouvir")
+        panel = Path.home() / ".local/bin/camoes-sala"
+        if not panel.is_file() or not os.access(panel, os.X_OK):
+            print("Painel indisponível nesta conta.")
+    else:
+        print("ADEGA · compatível, ainda sem cartão")
     return matches
 
 

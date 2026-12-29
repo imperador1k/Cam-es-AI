@@ -60,7 +60,14 @@ class Panel:
         self.unit = max(11, int(min(w / 57, h / 32)))
         self.label("CAMÕES   /   SALA", 0.05, 0.03, 0.45, 0.06, MINT, 1.15)
         self.status = self.label(
-            "SIMULAÇÃO LOCAL", 0.57, 0.03, 0.38, 0.06, GOLD, 0.72, "e"
+            "SIMULAÇÃO LOCAL",
+            0.50,
+            0.03,
+            0.35 if self.shared else 0.45,
+            0.06,
+            GOLD,
+            0.72,
+            "e",
         )
         self.title = self.label("", 0.05, 0.10, 0.9, 0.085, TEXT, 1.65)
         self.answer = self.label("", 0.05, 0.19, 0.9, 0.13, DIM, 1)
@@ -213,6 +220,8 @@ class Panel:
             else "CAMÕES"
         )
         answer = message(reply)
+        if self.shared and answer == "Escolhe uma opção ou diz o número.":
+            answer = "Usa as setas para escolher e confirma com OK."
         self.answer.configure(text=answer, font=self.font(1))
         if (
             self.answer.winfo_reqheight() > self.root.winfo_height() * 0.13
