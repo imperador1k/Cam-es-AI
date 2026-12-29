@@ -56,16 +56,6 @@ class Chat:
             )
             self.history.append((text, answer))
             return answer
-        binary = shutil.which("llama-completion") or shutil.which("llama-cli")
-        if not binary or not self.model.is_file():
-            raise ValueError(
-                "Instala llama-cpp e executa ~/camoes inteligencia para ativar o chat."
-            )
-        info = self.model.stat()
-        stamp = (info.st_ino, info.st_size, info.st_mtime_ns)
-        if stamp != self.checked:
-            verify(self.model)
-            self.checked = stamp
         prompt = turn("system", SYSTEM)
         prompt += turn("user", "Quero ouvir música com amigos.") + turn(
             "assistant",
@@ -77,6 +67,36 @@ class Chat:
             turn("user", text + " /no_think")
             + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
         )
+        answer = self.generate(prompt)
+        self.history.append((text, answer))
+        return answer
+
+    def category(self, text):
+        prompt = turn(
+            "system",
+            "Classify each request in Portuguese. VIDEO = ver, assistir a vídeos ou filmes. MUSICA = ouvir música ou canções. JOGOS = jogar. OUTRO = unrelated.",
+        )
+        for example, label in [
+            ("Quero jogar futebol", "JOGOS"),
+            ("Apetece-me ouvir rock", "MUSICA"),
+            ("Gostava de ver vídeos engraçados", "VIDEO"),
+        ]:
+            prompt += turn("user", example) + turn("assistant", label)
+        prompt += turn("user", text) + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+        return self.generate(prompt, classify=True)
+
+    def generate(self, prompt, *, classify=False):
+        binary = shutil.which("llama-completion") or shutil.which("llama-cli")
+        if not binary:
+            portable = self.model.parent.parent / "llama-b6500/llama-cli"
+            binary = str(portable) if portable.is_file() else None
+        if not binary or not self.model.is_file():
+            raise ValueError("Executa ~/camoes inteligencia para ativar o chat.")
+        info = self.model.stat()
+        stamp = (info.st_ino, info.st_size, info.st_mtime_ns)
+        if stamp != self.checked:
+            verify(self.model)
+            self.checked = stamp
         with os.fdopen(os.memfd_create("conversa"), "w+b") as stream:
             stream.write(prompt.encode())
             stream.seek(0)
@@ -90,7 +110,12 @@ class Chat:
                     "-c",
                     "2048",
                     "-n",
-                    "128",
+                    "10" if classify else "128",
+                    *(
+                        ["--grammar", 'root ::= "VIDEO" | "MUSICA" | "JOGOS" | "OUTRO"']
+                        if classify
+                        else []
+                    ),
                     "-t",
                     "2",
                     "-no-cnv",
@@ -99,7 +124,7 @@ class Chat:
                     "--seed",
                     "42",
                     "--temp",
-                    "0.45",
+                    "0" if classify else "0.45",
                     "--repeat-penalty",
                     "1.1",
                 ],
@@ -120,5 +145,4 @@ class Chat:
             raise ValueError(
                 "Não obtive uma resposta legível. Tenta uma pergunta mais curta."
             )
-        self.history.append((text, answer))
         return answer

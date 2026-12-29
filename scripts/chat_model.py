@@ -1,16 +1,21 @@
 """Transfere exclusivamente a versão verificada do modelo de conversa."""
 
 import shutil
+import subprocess
 import sys
 import tempfile
 import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from portable import ensure
+
 from camoes.chat import MODEL, URL, verify
 
 
 def install():
+    ensure()
     root = Path.home() / ".local/share/camoes/models"
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     target = root / MODEL
@@ -29,12 +34,10 @@ def install():
             temp.chmod(0o600)
             temp.replace(target)
     print("Modelo de conversa verificado.")
-    if not (shutil.which("llama-completion") or shutil.which("llama-cli")):
-        print("Falta o pacote llama-cpp no Arch Linux.")
 
 
 if __name__ == "__main__":
     try:
         install()
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
         raise SystemExit(f"Instalação interrompida · {exc}") from None
