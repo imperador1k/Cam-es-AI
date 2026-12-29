@@ -306,6 +306,8 @@ class Assistant:
                     message="Querias dizer isto? Escolhe uma opção ou cancela.",
                     choices=list(self.options),
                 )
+            else:
+                guide["unmatched"] = True
             return guide
         return reply
 

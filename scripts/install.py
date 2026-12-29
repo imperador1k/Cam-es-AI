@@ -18,6 +18,10 @@ from pathlib import Path
 from camoes.voice import run
 
 args=sys.argv[1:]
+if args == ["--worker"]:
+    from camoes.hybrid import worker
+    worker()
+    sys.exit(0)
 if args in (["--conversa"], ["--falar"], ["--chat"]):
     from camoes.conversation import main
     main(spoken=args == ["--falar"], free=args == ["--chat"])

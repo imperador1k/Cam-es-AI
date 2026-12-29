@@ -1,6 +1,7 @@
 """Ensaio com o servidor ADEGA real, contas temporárias e um lançador simulado."""
 
 import os
+import subprocess
 import sys
 import tempfile
 import threading
@@ -22,13 +23,14 @@ def main():
     from backend.core_v2.server import create_app
     from deployment.identity_tls import init
 
-    from scripts.tv_remote import Client, Problem
+    from scripts.install import install
+    from scripts.tv_remote import Client, Problem, session
 
     launched = []
 
     def launch(action, args):
         launched.append((action, args))
-        return "launched"
+        return "launched" if action == "app.launch" else "dispatched"
 
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp):
         root = Path(tmp)
@@ -71,10 +73,37 @@ def main():
                     assert "já ligada" in str(exc)
                 else:
                     raise AssertionError("Substituição de sessão")
-                assert "iniciou" in client.launch("youtube")
+                panel = install(root)
+                with (
+                    subprocess.Popen(
+                        [panel, "--worker"],
+                        stdin=subprocess.PIPE,
+                        stdout=subprocess.PIPE,
+                        text=True,
+                    ) as worker,
+                    patch(
+                        "builtins.input",
+                        side_effect=[
+                            "Abre o youtube",
+                            "sim",
+                            "Abre o youtube",
+                            "youtube",
+                            "Baixa o som",
+                            "-5",
+                            "Próxima música",
+                            "seguinte",
+                            "/sair",
+                        ],
+                    ),
+                ):
+                    session(client, worker)
                 assert client.call("status")["controller"] is None
                 client.call("auth/logout", {})
-                assert launched == [("app.launch", {"id": "youtube"})]
+                assert launched == [
+                    ("app.launch", {"id": "youtube"}),
+                    ("audio.volume", {"delta": -5}),
+                    ("media.transport", {"operation": "next"}),
+                ]
                 print(
                     "OK · TLS → conta → controlo → app.launch → socket → libertação → saída"
                 )
