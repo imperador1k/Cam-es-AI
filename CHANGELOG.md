@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.8.0a15
+
+- Conversa pessoal por SSH com voz opcional, consultas locais e aprendizagem supervisionada.
+- Recomendações a partir da biblioteca instalada e sugestões de frases próximas.
+- Captação pela entrada analógica do Acer com verificação de mute.
+- Instalação inicial pelo atalho e verificação independente do modelo de voz.
+
 ## 0.8.0a14
 
 - Cartão em Ouvir, ícone e manifesto para o ADEGA Cinematic numa branch separada.

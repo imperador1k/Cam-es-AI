@@ -6,7 +6,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_14-c48227)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_15-c48227)
 ![Modo](https://img.shields.io/badge/modo-simulação-6553a3)
 
 [Sala e voz](docs/sala.md) · [Começar](#começar) · [Ensinar](docs/learning.md) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
@@ -18,6 +18,19 @@
 O CAMÕES divide o pedido em duas operações, identifica a aplicação e valida a variação do volume. Se uma das operações falhar a validação, rejeita o plano inteiro. A versão atual mostra o que faria e deixa o sistema intacto.
 
 O projeto nasceu para o [ADEGA OS](https://github.com/imperador1k/ADEGA-OS), um centro multimédia sobre Arch Linux. O equipamento de destino tem um Intel Core i3-6006U e 4 GB de RAM. A interpretação por regras funciona offline com a biblioteca padrão de Python. O laboratório de aprendizagem automática instala-se em separado.
+
+## Alpha 15 · Conversa pelo telemóvel
+
+[Instala o atalho SSH](docs/atualizar.md) e usa **`~/camoes conversar`** para escrever ou **`~/camoes falar`** para ouvir respostas nas colunas do Acer. Cada pressão em Enter com a linha vazia no modo falado inicia uma captação curta no Acer.
+
+| Pede | O que acontece |
+|---|---|
+| «Abre o spotifi» | O guia sugere a frase correta. Escolhe «1» para simular. |
+| «Sugere um jogo para dois» → «Outro» → «E para três?» | Filtra a biblioteca por número de jogadores e evita repetir jogos do mesmo grupo. |
+| «Mostra a RAM» | Consulta a memória disponível no computador. |
+| «Define o habitual» | Pergunta a aplicação e o volume. A gravação exige confirmação manual. |
+
+O modo pessoal usa regras e sugestões locais. O classificador experimental do Kaggle continua separado. O microfone do telemóvel não é utilizado.
 
 ## Alpha 14 · Camões na televisão
 

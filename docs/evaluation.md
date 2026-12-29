@@ -279,3 +279,9 @@ done
 ```
 
 Nas três resoluções, o quinto cartão abriu o painel partilhado. O botão de regresso fechou o processo, ocultou a barra e devolveu o foco ao cartão. O ensaio usa eventos GTK em Xvfb com Xfwm4. A distribuição assinada, o comando físico e a captação de voz no Acer continuam por validar.
+
+## Alpha 15 · Conversa e voz
+
+Os testes em `tests/test_conversation.py` cobrem o pedido com erro de escrita, a seleção explícita, negações, perguntas compostas, o contexto de 60 segundos, o filtro de jogadores, a voz a pedido e o limite da captação. O teste do executável usa uma pasta pessoal temporária.
+
+No ensaio de voz, usei `tests/fixtures/lista.wav` em PCM mono a 16 kHz como saída de captadores simulados, com a entrada analógica indicada pelo Acer. O Whisper Base Q5_1 real em CPU transcreveu «lista de comandos.» e o assistente apresentou o guia. A seleção «1» simulou abrir o Spotify. Este exemplo não mede a precisão com fala espontânea. Faltam o ensaio físico do microfone e a reprodução no Acer.

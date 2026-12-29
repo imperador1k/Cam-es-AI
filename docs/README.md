@@ -17,7 +17,7 @@
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a14
+## Estado da versão 0.8.0a15
 
 | Área | Estado | Próxima verificação |
 |---|---|---|

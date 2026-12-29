@@ -4,7 +4,7 @@
 
 ## Instalar o atalho uma vez
 
-Para a instalação existente em `~adega-kiosk/.local/share/camoes/projeto`, executa na conta SSH pessoal. O atalho usa sudo apenas para passar à conta do quiosque. O instalador reconhece o atalho original da Alpha 12 e recusa substituir ficheiros diferentes. Se já tens esse atalho e só queres atualizar o painel, basta executar `~/camoes`. Para acrescentar os novos comandos SSH, instala o atalho desta versão uma vez.
+Executa na conta SSH pessoal. São necessários Git, Python e Tk. Se faltar a pasta do projeto na conta do quiosque, o atalho cria uma cópia do GitHub. O atalho usa sudo apenas para passar à conta do quiosque. O instalador reconhece o atalho original das Alphas 12 a 14 e recusa substituir ficheiros diferentes. Se já tens esse atalho e só queres atualizar o painel, basta executar `~/camoes`. Para acrescentar os novos comandos SSH, instala o atalho desta versão uma vez.
 
 ```bash
 ficheiro=$(mktemp) &&
@@ -26,6 +26,23 @@ bash "$ficheiro" instalar
 O atualizador verifica a origem Git e exige uma atualização em linha direta e uma cópia de trabalho limpa. Prepara o painel numa pasta temporária, testa o arranque sem janela, a importação da interface e um pedido de ajuda. Guarda uma cópia do executável existente antes da substituição atómica. Se a atualização falhar, lê a mensagem antes de repetir. Não apagues alterações locais para forçar a operação.
 
 Fecha e reabre o painel para carregar a nova versão. O atalho não reinicia o ADEGA nem altera o seu catálogo. A reposição afeta apenas `camoes-sala`. A cópia Git, os testes e o atualizador continuam na versão mais recente. O comando de jogos requer um painel da Alpha 12 ou posterior. As instalações opcionais de [Piper](piper.md), Whisper e Vosk são independentes. As preferências e os modelos ficam fora da substituição. Não há atualização automática nem instalação de pacotes do sistema.
+
+## Conversa da Alpha 15
+
+Na primeira utilização, instala o atalho acima, mesmo que já tenhas o anterior. Para o texto basta executar `~/camoes conversar`. Para a voz, instala o pacote Arch `whisper-cpp` se faltar `whisper-cli`. Executa `~/camoes modelo` para descarregar o Whisper Base Q5_1 se necessário e verificar o ficheiro. Depois usa `~/camoes testar` para o ensaio silencioso.
+
+| Atalho | Quando usar |
+|---|---|
+| `~/camoes conversar` | Escrever no telemóvel. Só `/voz` e `/alsa` captam áudio. |
+| `~/camoes falar` | Ouvir as respostas na sala. Enter numa linha vazia grava uma frase no Acer. Usa Piper calmo quando instalado ou eSpeak NG. |
+| `~/camoes acer` | Medir o sinal da entrada analógica com «Lista de comandos». Pode mostrar o guia na televisão. |
+| `~/camoes sala` | Abrir o painel pessoal na televisão até escolheres Sair. Quem tiver o comando pode aceder às funções pessoais. |
+
+Em conversa, usa `/sair` para terminar. A transcrição aparece no terminal e pode permanecer no histórico visual do cliente SSH. Podes escrever «Corrige o último pedido» e escolher a correção. Só guardas os exemplos que confirmares. A voz pode ler títulos e dados do computador em voz alta. Usa o modo pessoal em privado.
+
+A opção `/voz` procura a entrada `alsa_input.pci-0000_00_1f.3.analog-stereo` do Acer e verifica o mute sem mudar o misturador. Usa `parec` ou, se faltar, `arecord -D pulse` com o módulo de `alsa-plugins`. Cada pedido capta até sete segundos em memória. Se falhar, compara com `/alsa`, que usa a entrada ALSA predefinida. Se ambas as rotas derem silêncio, experimenta com a tampa aberta e a televisão sem som.
+
+Para recomendações, pergunta «O que vamos jogar?» ou «Sugere um jogo para dois». «Outro» mantém o filtro durante 60 segundos. «E para três?» inicia outra seleção. A contagem tem de estar confirmada nos metadados para incluir o título num grupo. As recomendações não iniciam os jogos.
 
 ## Cartão da Alpha 14
 
