@@ -3,6 +3,7 @@
 import hashlib
 import platform
 import shutil
+import signal
 import subprocess
 import tempfile
 import urllib.request
@@ -25,7 +26,29 @@ FILES = (
 
 
 def test(binary):
-    subprocess.run([binary, "--version"], capture_output=True, timeout=10, check=True)
+    # O sudo -H muda HOME, mas o ggml também inspeciona a pasta corrente.
+    try:
+        proc = subprocess.run(
+            [binary, "--version"],
+            cwd="/",
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            timeout=10,
+            check=False,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError("O motor não respondeu a --version em 10 segundos.") from exc
+    if proc.returncode:
+        code = proc.returncode
+        reason = signal.Signals(-code).name if code < 0 else f"código {code}"
+        lines = (proc.stderr or proc.stdout).decode(errors="replace").splitlines()
+        detail = " | ".join(
+            "".join(c for c in line if c.isprintable())[:220]
+            for line in (lines if len(lines) <= 5 else lines[:2] + lines[-3:])
+        )
+        raise ValueError(
+            f"{Path(binary).name} --version · {reason} · {detail or 'sem diagnóstico'}"
+        )
 
 
 def unpack(archive, dest):

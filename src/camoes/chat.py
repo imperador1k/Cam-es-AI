@@ -128,6 +128,8 @@ class Chat:
                     "--repeat-penalty",
                     "1.1",
                 ],
+                # A pasta herdada do SSH pode estar vedada ao quiosque.
+                cwd="/",
                 pass_fds=(stream.fileno(),),
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.PIPE,

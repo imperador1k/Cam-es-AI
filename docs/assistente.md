@@ -38,6 +38,10 @@ Escreve `/voz` e fala junto do Acer. O Whisper transcreve uma frase. A resposta 
 
 O controlo inclui as oito aplicações do menu pessoal, volume relativo de 1 a 10 pontos e faixa seguinte ou anterior. Pedidos compostos e outras alterações continuam em simulação. O registo de lançamento não garante que apareceu imagem na televisão.
 
+## Se o teste de arranque terminar com SIGABRT
+
+Na Alpha 17, o motor podia abortar ao tentar consultar a pasta de onde lançaste o comando SSH. Com o atalho da Alpha 17 já instalado, executa `~/camoes && ~/camoes inteligencia && ~/camoes assistente`. A partir da Alpha 18 o motor arranca em `/`, sem mudar as permissões das pastas pessoais. Se continuar a falhar, verifica o diagnóstico que acompanha o sinal.
+
 ## Se o pacman responder com 404
 
 Um pacote que mudou de versão pode desaparecer dos espelhos. Não atualizes só as bases de dados com `pacman -Sy` para depois instalares pacotes isolados. O atalho `~/camoes inteligencia` usa o motor do sistema quando disponível. Se faltar, em Linux x86-64 descarrega o [llama.cpp b6500 para CPU](https://github.com/ggml-org/llama.cpp/releases/tag/b6500), verifica o SHA-256 e testa o executável numa pasta temporária antes de o instalar em `~/.local/share/camoes/llama-b6500` da conta do quiosque. O arquivo do motor ocupa cerca de 13 MB. O modelo ocupa 639 MB e é reutilizado quando já está instalado e válido. O instalador não altera os pacotes do Arch.

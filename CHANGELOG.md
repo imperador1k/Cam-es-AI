@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.8.0a18
+
+- O teste de arranque e a geração de respostas do llama.cpp usam uma pasta acessível à conta do quiosque.
+- Quando o teste falha, o instalador mostra o código ou sinal e um excerto do diagnóstico do motor.
+
 ## 0.8.0a17
 
 - Conversa, consultas e propostas de controlo na mesma sessão SSH.

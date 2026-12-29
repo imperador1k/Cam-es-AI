@@ -50,6 +50,7 @@ class ChatTests(unittest.TestCase):
         prompts = []
 
         def record(args, **kw):
+            self.assertEqual(kw["cwd"], "/")
             self.assertNotIn("pergunta privada", str(args))
             prompts.append(os.pread(kw["pass_fds"][0], 10000, 0).decode())
             return type("Response", (), {"stdout": b"Ideia. [end of text]"})()
