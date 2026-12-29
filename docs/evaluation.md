@@ -303,3 +303,7 @@ Em Linux x86-64 testei o download, a verificação e a execução local do motor
 ## Alpha 18 · Arranque a partir de uma pasta privada
 
 Passaram 155 testes do Camões e 11 do treino. Num diretório temporário sem permissões para a conta de teste, o motor portátil b6500 terminou com SIGABRT ao herdar a pasta corrente. O mesmo executável devolveu zero com `cwd="/"`. Mantendo a pasta original inacessível, a instalação de raiz transferiu e verificou o motor, reutilizou o Qwen3 verificado, sugeriu YouTube e respondeu «Dois mais dois é quatro». O ensaio reproduziu a falha em Linux no ambiente de desenvolvimento. A causa concreta no Acer precisa de confirmação no equipamento.
+
+## Alpha 19 · Recusas e repetição
+
+Passaram 160 testes do Camões e 11 do treino. A sequência «olá», «eu nao quero musica», «nenhuma» recebeu respostas locais sem invocar o Qwen. Ao pedir ideias em seguida, a lista excluiu música e a opção 2 passou a corresponder aos jogos. O ensaio do modelo real respondeu corretamente a uma pergunta de aritmética mas usou «Lisbon» em vez de «Lisboa». A melhoria das recusas não garante fluência geral em português europeu.

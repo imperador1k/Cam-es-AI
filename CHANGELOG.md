@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a19
+
+- Retirado o exemplo de música que acompanhava todas as perguntas do chat.
+- Saudações e recusas comuns recebem respostas locais. Os temas recusados ficam fora da lista de atividades durante a conversa.
+- Se o modelo repetir uma das duas últimas respostas, o chat limpa o histórico curto e pede uma reformulação.
+
 ## 0.8.0a18
 
 - O teste de arranque e a geração de respostas do llama.cpp usam uma pasta acessível à conta do quiosque.
