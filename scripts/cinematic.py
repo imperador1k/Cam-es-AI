@@ -73,7 +73,9 @@ def trial(*, sample=False, device="default", threshold=250):
             Path(__file__).resolve().parents[1] / "tests/fixtures/lista.wav", 250
         )
     else:
-        if not shutil.which("arecord"):
+        if not (device == "acer" and shutil.which("parec")) and not shutil.which(
+            "arecord"
+        ):
             raise ValueError("Falta arecord.")
         audio = capture(device, threshold)
     print("A transcrever localmente com o Whisper…", flush=True)
@@ -122,7 +124,7 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--device",
-        choices=("default", "pulse", "pipewire", "plughw:PCH,0"),
+        choices=("acer", "default", "pulse", "pipewire", "plughw:PCH,0"),
         default="default",
     )
     parser.add_argument("--threshold", type=int, default=250)

@@ -9,7 +9,7 @@ if [[ ${1:-} == instalar && $# == 1 ]]; then
     fi
     if [[ -f "$destino" ]] && ! cmp -s "$0" "$destino"; then
         anterior=$(sha256sum < "$destino" | cut -d" " -f1)
-        if [[ "$anterior" != 72f942ef6c46aa2114fb0537f2eb0fce5581f6ce68cb854fdfb537ff978967b3 ]]; then
+        if [[ "$anterior" != c2af74706d29eb34af7b206e15f73d366049925558ba606edd4f4f4a68824847 && "$anterior" != 72f942ef6c46aa2114fb0537f2eb0fce5581f6ce68cb854fdfb537ff978967b3 ]]; then
             echo 'Já existe um ficheiro diferente em ~/camoes. Não foi substituído.' >&2
             exit 1
         fi
@@ -27,7 +27,12 @@ case "${1:-atualizar}" in
     atualizar|ver|voltar)
         exec sudo -Hu "$conta" bash -c '
             set -euo pipefail
-            cd "$HOME/.local/share/camoes/projeto"
+            pasta="$HOME/.local/share/camoes/projeto"
+            if [[ "$1" == atualizar && ! -e "$pasta" && ! -L "$pasta" ]]; then
+                umask 077
+                git clone --quiet --single-branch --branch main https://github.com/imperador1k/Cam-es-AI.git "$pasta"
+            fi
+            cd "$pasta"
             if [[ -f scripts/update.py ]]; then
                 exec python3 -I -B scripts/update.py "$1"
             fi
@@ -37,14 +42,25 @@ case "${1:-atualizar}" in
             git fetch --quiet --no-tags origin refs/heads/main
             git show 32273d33c9fa1ef17ec238111801434abd8d367f:scripts/update.py | python3 -I -B - "$1"
         ' camoes "${1:-atualizar}" ;;
+    modelo)
+        exec sudo -Hu "$conta" python3 -I -B "$projeto/scripts/install.py" --model-only ;;
     testar)
         exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$(id -u "$conta")" python3 -I -B "$projeto/scripts/cinematic.py" --self-test ;;
+    conversar|falar)
+        modo=--conversa
+        if [[ "$1" == falar ]]; then modo=--falar; fi
+        uid=$(id -u "$conta")
+        exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$casa/.local/bin/camoes-sala" "$modo" ;;
     estado)
         uid=$(id -u "$conta")
         exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$casa/.local/bin/camoes-sala" --status ;;
-    microfone|guia)
+    microfone|acer|sala|guia)
         uid=$(id -u "$conta")
-        if [[ "$1" == microfone ]]; then
+        if [[ "$1" == acer ]]; then
+            tarefa=(python3 -I -B "$projeto/scripts/cinematic.py" --voice-test --device acer)
+        elif [[ "$1" == sala ]]; then
+            tarefa=("$casa/.local/bin/camoes-sala" --device acer)
+        elif [[ "$1" == microfone ]]; then
             tarefa=(python3 -I -B "$projeto/scripts/cinematic.py" --voice-test)
         else
             tarefa=("$casa/.local/bin/camoes-sala" --overlay)
@@ -52,5 +68,5 @@ case "${1:-atualizar}" in
         exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" systemd-run --user --quiet --collect --wait --pipe "${tarefa[@]}" ;;
     jogos)
         exec sudo -Hu "$conta" "$casa/.local/bin/camoes-sala" --games ;;
-    *) echo 'Opções disponíveis — atualizar, ver, voltar, testar, estado, jogos, guia, microfone' >&2; exit 2 ;;
+    *) echo 'Opções disponíveis — atualizar, ver, voltar, testar, estado, jogos, guia, microfone, acer, sala, conversar, falar, modelo' >&2; exit 2 ;;
 esac

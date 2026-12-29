@@ -47,8 +47,14 @@ class Shortcut(unittest.TestCase):
 
     def test_separate_commands(self):
         self.assertIn("--status", self.invoke("estado").stdout)
+        self.assertIn("--conversa", self.invoke("conversar").stdout)
+        self.assertIn("--falar", self.invoke("falar").stdout)
+        self.assertIn("--device\nacer", self.invoke("acer").stdout)
         self.assertIn("--voice-test", self.invoke("microfone").stdout)
         self.assertIn("--overlay", self.invoke("guia").stdout)
         for action in ("guia", "estado", "testar", "jogos", "ver"):
             self.assertNotIn("--voice-test", self.invoke(action).stdout)
         self.assertNotEqual(self.invoke("microfone extra").returncode, 0)
+
+    def test_model_only(self):
+        self.assertIn("--model-only", self.invoke("modelo").stdout)

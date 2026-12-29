@@ -5,7 +5,7 @@ import os
 import subprocess
 from array import array
 
-from .voice import FRAME, RATE, NoSpeech, speech
+from .voice import FRAME, RATE, NoSpeech, record, speech
 
 
 def measure(pcm, threshold=250):
@@ -36,6 +36,10 @@ def measure(pcm, threshold=250):
 
 
 def capture(device="default", threshold=250):
+    if device == "acer":
+        print("Acer · entrada analógica · diz «Lista de comandos» agora.", flush=True)
+        return measure(record(device, threshold, full=True), threshold)
+    env = dict(os.environ, LC_ALL="C")
     print(
         f"ALSA · {device} · sete segundos. Fala agora · Lista de comandos", flush=True
     )
@@ -60,7 +64,7 @@ def capture(device="default", threshold=250):
             capture_output=True,
             stdin=subprocess.DEVNULL,
             timeout=10,
-            env=dict(os.environ, LC_ALL="C"),
+            env=env,
             check=False,
         )
     except subprocess.TimeoutExpired as exc:

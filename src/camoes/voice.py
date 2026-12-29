@@ -10,6 +10,7 @@ import wave
 from array import array
 from pathlib import Path
 
+from .acer_audio import SOURCE, route
 from .assistant import Assistant, message
 
 RATE = 16000
@@ -40,9 +41,21 @@ def speech(frames, threshold=250):
     return bytes(audio)
 
 
-def record(device, threshold, stop=None):
+def record(device, threshold, stop=None, *, full=False):
+    direct = device == "acer" and shutil.which("parec")
+    device, env = route(device)
     with subprocess.Popen(
         [
+            "parec",
+            "--raw",
+            "--format=s16le",
+            "--rate=16000",
+            "--channels=1",
+            "--latency-msec=100",
+            f"--device={SOURCE}",
+        ]
+        if direct
+        else [
             "arecord",
             "-q",
             "-D",
@@ -58,30 +71,43 @@ def record(device, threshold, stop=None):
             "-d",
             "7",
         ],
+        env=env,
+        stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
     ) as proc:
 
         def frames():
-            end = time.monotonic() + 9
+            end = time.monotonic() + (7 if direct else 9)
+            remaining = 7 * RATE * 2
             buf = b""
-            while time.monotonic() < end:
+            while remaining and time.monotonic() < end:
                 if stop is not None and stop.is_set():
                     return
-                if not select.select([proc.stdout], [], [], 1.5)[0]:
+                wait = min(1.5, max(0, end - time.monotonic()))
+                if not select.select([proc.stdout], [], [], wait)[0]:
+                    if time.monotonic() >= end:
+                        return
                     raise ValueError("Microfone sem resposta.")
                 part = os.read(proc.stdout.fileno(), FRAME - len(buf))
                 if not part:
                     if proc.wait(timeout=1):
-                        raise ValueError("Microfone indisponível. Verifica --diagnose.")
+                        if direct:
+                            raise ValueError(
+                                "Falha na entrada do Acer. Verifica o PipeWire na sessão do quiosque."
+                            )
+                        raise ValueError(
+                            "Microfone indisponível. Para a rota Acer verifica se alsa-plugins está instalado."
+                        )
                     return
+                remaining -= len(part)
                 buf += part
                 if len(buf) == FRAME:
                     yield buf
                     buf = b""
 
         try:
-            return speech(frames(), threshold)
+            return b"".join(frames()) if full else speech(frames(), threshold)
         finally:
             if proc.poll() is None:
                 proc.kill()
