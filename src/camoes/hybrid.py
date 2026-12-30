@@ -66,6 +66,16 @@ class Hybrid:
         if not text.isprintable() or not text.strip() or len(text) > 400:
             return {"message": "Usa uma frase até 400 caracteres."}
         key = normalize(text)
+        if re.fullmatch(
+            r"(?:nao (?:abras|abram|abras mais|quero abrir|quero)|nunca abras|nem abras)"
+            r" (?:[oa] )?(?:youtube|you tube|spotify|steam|kodi|radio|rtp(?: play)?|lutris|retro ?arch|nada)(?: agora)?",
+            key,
+        ):
+            self.local.bot.reset()
+            self.local.bot.last = None
+            self.local.games = None
+            self.model.history.clear()
+            return {"message": "Está bem, não vou abrir nada."}
         if (
             key in {"sim", "confirmo", "confirmar"}
             and not self.local.bot.session.question_kind

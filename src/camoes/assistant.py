@@ -10,7 +10,7 @@ from .learning import eligible, target
 from .nearby import nearby
 from .replies import render
 from .session import Session
-from .topics import Topics
+from .topics import Topics, activity_menu, menu_index
 
 
 def wants_ideas(c):
@@ -199,6 +199,8 @@ class Assistant:
         options, self.options = self.options, ()
         if options and now < self.deadline:
             index = number(c.removeprefix("opcao "))
+            if self.previous.get("activity") or self.previous.get("ideas"):
+                index = index or menu_index(c, options)
             if self.previous.get("ideas"):
                 for position, (_, aliases) in enumerate(
                     self.topics.choices().values(), 1
@@ -211,6 +213,14 @@ class Assistant:
                 c = normalize(text)
                 if voice and c == "rever correcoes":
                     return self.guide("Pessoal")
+        if menu := activity_menu(c):
+            question, choices = menu
+            guide = self.guide("Início")
+            self.options = choices
+            guide.update(
+                status="clarify", message=question, choices=list(choices), activity=True
+            )
+            return guide
         if wants_ideas(c):
             guide = self.guide("Início")
             self.options = tuple(item[0] for item in self.topics.choices().values())
