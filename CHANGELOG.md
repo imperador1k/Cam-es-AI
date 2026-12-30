@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a25
+
+- «Abre esse» usa o último jogo escolhido ou recomendado enquanto a referência estiver válida.
+- Confirmação pessoal por identificador Steam e deteção do protocolo do servidor.
+- «Abre o lançador» para Steam, Lutris e RetroArch.
+
 ## 0.8.0a24
 
 - Pesquisa local de jogos por nome completo ou parcial.

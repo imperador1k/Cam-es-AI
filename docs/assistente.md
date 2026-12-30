@@ -1,10 +1,10 @@
-# Assistente local · Alpha 24
+# Assistente local · Alpha 25
 
 [Atualizar o atalho](atualizar.md) · [Configurar o ADEGA](televisao.md) · [Chat livre](chat.md)
 
 ## Entrar pelo telemóvel
 
-Se já instalaste o atalho da Alpha 21, fecha o assistente com `/sair` e executa `~/camoes && ~/camoes assistente`. Para versões anteriores, [atualiza o atalho](atualizar.md) para incluir a correção TLS. Numa instalação nova, para acrescentar conversa livre, executa
+[Reinstala o atalho da Alpha 25](atualizar.md) uma vez para atualizar o cliente de confirmação pessoal. Depois usa `~/camoes diagnostico` e `~/camoes assistente`. Se já tens o modelo podes mantê-lo. Numa instalação nova, para acrescentar conversa livre, executa
 
 ```bash
 ~/camoes inteligencia
@@ -24,6 +24,16 @@ O primeiro comando verifica o Qwen3 e o motor de inferência. O segundo abre a c
 | Explica-me o que é a gravidade | Resposta experimental do modelo local |
 
 **Enter cancela uma proposta.** Tens 30 segundos para escrever a opção indicada. «Sim» não autoriza ações neste modo. Na primeira ação confirmada, a conta pessoal verifica o certificado do ADEGA e pede uma conta admin ou owner disponível. Escreve a palavra-passe apenas no pedido oculto do terminal. Quando saíres, o cliente tenta terminar a sessão. O comando separado `~/camoes tv` mantém o procedimento anterior.
+
+## Abrir o jogo escolhido
+
+1. Pergunta «Temos o BombSquad?» ou diz «sugere um jogo». Se aparecerem várias entradas, escolhe pela posição.
+2. Dentro de 60 segundos diz «abre esse». Para um jogo Steam identificado, verifica o título e escreve o identificador numérico apresentado no telemóvel em 30 segundos. Enter cancela. A voz e «sim» não autorizam o pedido.
+3. Para abrir só a plataforma, diz «abre o lançador». A Steam, o Lutris e o RetroArch pedem confirmação pelo nome do lançador. Para PS2 usa o menu da TV.
+
+O lançamento individual experimental requer [servidor](https://github.com/imperador1k/Adega/tree/feature/camoes-steam), agente com o mesmo validador e [TV atualizada](https://github.com/imperador1k/ADEGA-OS/tree/feature/camoes-alpha14). O atalho só atualiza o Camões. A linha de diagnóstico «Servidor · protocolo de jogos Steam» indica se o servidor conhece o pedido. A TV valida separadamente o título e o identificador contra o manifesto local da Steam nativa. Se o servidor ainda não suportar a extensão, o cliente interrompe o pedido antes do login. Não há segunda tentativa automática.
+
+Os jogos sem identificador Steam inequívoco ficam limitados ao lançador. Confirma o arranque na TV. A criação do processo Steam não comprova que o jogo abriu.
 
 ## Perguntar por um jogo
 

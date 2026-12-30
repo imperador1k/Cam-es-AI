@@ -341,3 +341,9 @@ Num ensaio separado do painel instalado com `--worker`, uma pasta temporária co
 Passaram 196 testes do Camões com ecrã virtual e 11 de treino. O Ruff passou. Para repetir os oito testes específicos, executa `python -m unittest discover -s tests -p test_game_details.py -v`. Incluem títulos repetidos em plataformas diferentes, filtros, mudança de página, expiração e perguntas após recomendações.
 
 Num ensaio do painel instalado com cinco entradas PS2 temporárias, a segunda tinha um intervalo de um a quatro jogadores. A consulta respondeu afirmativamente para dois e negativamente para cinco. Depois de «mais», «e o segundo?» identificou a quinta entrada e assinalou a falta de informação. Não houve pedidos de controlo. O ensaio usou texto e dados sintéticos.
+
+## Alpha 25 · Lançamento de jogos Steam
+
+Passaram 204 testes do Camões e 11 de treino. O Ruff passou. O ensaio `ADEGA_TEST_STEAM=1 python integrations/tv_api_trial.py /caminho/para/Adega` com a branch `feature/camoes-steam` usou HTTPS, conta temporária e socket local com o destino final simulado. «Sim» cancelou e o identificador correto produziu um único pedido de jogo. O ensaio habitual também passou com o servidor anterior.
+
+Passaram 54 testes selecionados do servidor. No ADEGA-OS, 61 testes passaram e 15 testes gráficos foram omitidos na execução sem ecrã. O novo teste GTK passou separadamente em Xvfb com criação de processo simulada. O ensaio rejeitou um título divergente e conferiu os argumentos Steam do jogo válido. Falta a instalação coordenada no Acer e a validação física do arranque e do regresso ao menu.
