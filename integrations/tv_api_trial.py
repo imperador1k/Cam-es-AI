@@ -28,6 +28,12 @@ def main():
     from scripts.tv_remote import Client, Problem, session
 
     steam = os.environ.get("ADEGA_TEST_STEAM") == "1"
+    agent_type = KioskAgent
+    if steam:
+        sys.path.insert(0, str(Path(sys.argv[2]).resolve()))
+        from adega_ui.game_agent import GameAgent
+
+        agent_type = GameAgent
     game = {"id": "steam_game", "appid": 123, "title": "Example"}
     launched = []
     windows = []
@@ -60,7 +66,7 @@ def main():
         db = IdentityService(root / "identity.sqlite")
         db.bootstrap("test-owner-1234", "test-admin-1234")
         path = root / "trial.sock"
-        agent = KioskAgent(launch, path, os.getuid()).start()
+        agent = agent_type(launch, path, os.getuid()).start()
         adapter = KioskAdapter(path, os.getuid())
         app = create_app(db, adapter)
 
@@ -87,6 +93,7 @@ def main():
             with patch("socket.create_connection", redirect):
                 client = Client()
                 client.check()
+                assert client.steam_enabled == steam
                 client.login("admin", "test-admin-1234")
                 try:
                     Client().login("admin", "test-admin-1234")

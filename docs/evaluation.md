@@ -347,3 +347,20 @@ Num ensaio do painel instalado com cinco entradas PS2 temporárias, a segunda ti
 Passaram 204 testes do Camões e 11 de treino. O Ruff passou. O ensaio `ADEGA_TEST_STEAM=1 python integrations/tv_api_trial.py /caminho/para/Adega` com a branch `feature/camoes-steam` usou HTTPS, conta temporária e socket local com o destino final simulado. «Sim» cancelou e o identificador correto produziu um único pedido de jogo. O ensaio habitual também passou com o servidor anterior.
 
 Passaram 54 testes selecionados do servidor. No ADEGA-OS, 61 testes passaram e 15 testes gráficos foram omitidos na execução sem ecrã. O novo teste GTK passou separadamente em Xvfb com criação de processo simulada. O ensaio rejeitou um título divergente e conferiu os argumentos Steam do jogo válido. Falta a instalação coordenada no Acer e a validação física do arranque e do regresso ao menu.
+
+## Integração Steam · candidato RC10
+
+O diagnóstico do Acer confirmou a identidade TLS antiga, HTTPS em modo real, acesso ao quiosque, X11, Firefox e volume de 25%. A instalação ainda não anuncia suporte ao lançamento de um jogo Steam individual.
+
+A base beta 2 corresponde à revisão 31ff009 da TV com o servidor 8760713. O candidato usa a [TV 4a4a0ac](https://github.com/imperador1k/ADEGA-OS/commit/4a4a0ac2032f1c37bb256e5f00715d9f75387ea6) e o [servidor daefa94](https://github.com/imperador1k/Adega/commit/daefa9429c22b4fdceb40e0669774108061d574e). As partes `os,core` alteram dez ficheiros. O agente incluído na TV confirma a capacidade de lançamento ao servidor por socket local. A versão anterior do agente continua disponível para pedidos tradicionais.
+
+Para repetir o ensaio com Flask e OpenSSL, usa as duas revisões indicadas.
+
+```bash
+PYTHONPATH="" python integrations/tv_api_trial.py ../Adega
+ADEGA_TEST_STEAM=1 python integrations/tv_api_trial.py ../Adega ../ADEGA-OS
+```
+
+Ambos os ensaios passaram com o processo final simulado. No primeiro, o agente antigo manteve a capacidade Steam desativada. No segundo, a consulta confirmou o novo agente e o pedido chegou uma única vez. No ADEGA-OS passaram 64 testes e ficaram de fora 16 testes gráficos. No Adega passaram os 54 testes selecionados do servidor, 12 de atualização e um de rotação de chave.
+
+O ensaio separado de instalação reconstruiu os ficheiros da RC10 a partir das duas primeiras distribuições beta. Usou uma chave descartável, uma pasta temporária e serviços simulados. A aplicação da beta 3, a reversão manual e a recuperação de uma falha de ativação passaram. O candidato de distribuição continua sem assinatura do proprietário. Faltam verificar o Windows, os serviços no Acer e a abertura real de um jogo.
