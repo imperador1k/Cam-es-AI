@@ -6,7 +6,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-326891?logo=python&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-pt--PT-19735c)
-![Versão](https://img.shields.io/badge/0.8.0-alpha_19-c48227)
+![Versão](https://img.shields.io/badge/0.8.0-alpha_20-c48227)
 ![Modo](https://img.shields.io/badge/TV-confirmação_manual-6553a3)
 
 [Sala e voz](docs/sala.md) · [Começar](#começar) · [Ensinar](docs/learning.md) · [Exemplos](#exemplos) · [Arquitetura](docs/architecture.md) · [Experiências](training/README.md) · [Resultados](docs/evaluation.md)
@@ -18,6 +18,10 @@
 O CAMÕES divide o pedido em duas operações, identifica a aplicação e valida a variação do volume. Se uma das operações falhar a validação, rejeita o plano inteiro. Este pedido composto fica em simulação. O comando pessoal da TV permite abrir uma aplicação de cada vez com confirmação explícita.
 
 O projeto nasceu para o [ADEGA OS](https://github.com/imperador1k/ADEGA-OS), um centro multimédia sobre Arch Linux. O equipamento de destino tem um Intel Core i3-6006U e 4 GB de RAM. A interpretação por regras funciona offline com a biblioteca padrão de Python. O laboratório de aprendizagem automática instala-se em separado.
+
+## Alpha 20 · O que aconteceu na TV?
+
+[Atualiza o atalho](docs/atualizar.md) e executa `~/camoes diagnostico` por SSH. Podes verificar a ligação ao ADEGA, a sessão gráfica, o Firefox e o volume sem abrir aplicações. Ao confirmares **«Abre o YouTube»**, o Camões indica se apareceu uma nova janela do Firefox. [Como interpretar o resultado](docs/televisao.md)
 
 ## Alpha 19 · Conversa e preferências da sessão
 

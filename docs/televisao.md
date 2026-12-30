@@ -4,9 +4,19 @@
 
 A Alpha 16 acrescenta um comando pessoal por SSH. Usa o serviço do ADEGA já instalado. Funciona independentemente do cartão experimental em **Ouvir** e não exige trocar a versão da televisão.
 
+## Alpha 20 · Verificar pelo telemóvel
+
+Depois de atualizar o atalho, executa `~/camoes diagnostico` por SSH ou escreve `/diagnostico` no assistente. O atalho pode pedir a palavra-passe de sudo no Acer. A verificação consulta o certificado, o modo de execução e a ligação ao quiosque sem iniciar sessão no ADEGA. Também consulta o X11, os executáveis e o volume, sem ligar o microfone.
+
+- Se a ligação falhar, verifica o certificado e os serviços indicados pelo diagnóstico antes de tentar abrir aplicações.
+- Se a consulta X11 falhar, confirma que a sessão gráfica de `adega-kiosk` está ativa. O Camões prefere `xprop` e recorre a `wmctrl -lx` se necessário.
+- Uma nova janela compatível em duas leituras seguidas é um sinal de abertura. YouTube, rádio e RTP Play usam Firefox. Confirma a página na TV.
+- Se a janela surgir apenas uma vez, desaparecer ou demorar mais de sete segundos, verifica a TV antes de repetir. Uma janela reutilizada também pode passar despercebida. O Camões só envia o pedido uma vez.
+- Ao alterar o volume, compara as leituras da saída predefinida antes e depois. A percentagem não garante som audível.
+
 ## Primeiro ensaio
 
-1. Reinstala o atalho da Alpha 16 na conta SSH pessoal do Acer. Fecha a aplicação ativa e volta ao menu do ADEGA.
+1. Reinstala o atalho da Alpha 20 na conta SSH pessoal do Acer. Fecha a aplicação ativa e volta ao menu do ADEGA.
 2. Executa `~/camoes tv` numa sessão interativa ou escreve `/tv` na conversa. Ao mudar para TV, a conversa anterior termina.
 3. Escreve **abre o YouTube**. O comando também aceita Spotify, Kodi, Rádio, Steam, Lutris, RetroArch e RTP Play.
 4. Escolhe uma conta ADEGA livre, **admin** ou **owner**. Introduz a palavra-passe apenas no pedido oculto do terminal. Não a envies no chat. Uma sessão existente com a mesma conta impede a entrada. O ADEGA regista um dispositivo a cada novo login.

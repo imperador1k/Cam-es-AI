@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a20
+
+- Novo diagnóstico por SSH e dentro do assistente.
+- Observação das janelas X11 e do volume após confirmação manual. Os títulos das janelas ficam no quiosque.
+- Atualização do atalho pessoal das Alphas 12 a 19.
+
 ## 0.8.0a19
 
 - Retirado o exemplo de música que acompanhava todas as perguntas do chat.

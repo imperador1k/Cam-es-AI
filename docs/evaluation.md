@@ -307,3 +307,11 @@ Passaram 155 testes do Camões e 11 do treino. Num diretório temporário sem pe
 ## Alpha 19 · Recusas e repetição
 
 Passaram 160 testes do Camões e 11 do treino. A sequência «olá», «eu nao quero musica», «nenhuma» recebeu respostas locais sem invocar o Qwen. Ao pedir ideias em seguida, a lista excluiu música e a opção 2 passou a corresponder aos jogos. O ensaio do modelo real respondeu corretamente a uma pergunta de aritmética mas usou «Lisbon» em vez de «Lisboa». A melhoria das recusas não garante fluência geral em português europeu.
+
+## Alpha 20 · Efeito observado no quiosque
+
+Passaram 169 testes com ecrã virtual e 11 testes de treino. O Ruff passou. Para repetir o ensaio da Alpha 16 numa sessão Xvfb com xfwm4, Tk e xprop, executa `ADEGA_TEST_XVFB=1 python3 integrations/tv_api_trial.py /caminho/para/ADEGA-OS` com a revisão `8760713` do ADEGA.
+
+O servidor HTTPS e o socket local processaram um lançamento confirmado, uma alteração de volume e um pedido de faixa seguinte. O lançador de teste criou uma janela Tk com classe Firefox ao lado do menu de teste. O painel detetou a nova janela em duas leituras sem divulgar o título. O volume de 25% para 20% foi simulado. O ensaio substitui a passagem entre utilizadores por uma chamada local ao painel.
+
+Neste ambiente, `wmctrl -lx` terminou com SIGSEGV. A leitura por `xprop` funcionou. A disponibilidade de um executável por si só não garante o seu funcionamento. Faltam validar o comando via sudo e systemd no Acer, a página real do YouTube e a saída de áudio.

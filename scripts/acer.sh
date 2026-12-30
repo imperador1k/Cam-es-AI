@@ -9,7 +9,7 @@ if [[ ${1:-} == instalar && $# == 1 ]]; then
     fi
     if [[ -f "$destino" ]] && ! cmp -s "$0" "$destino"; then
         anterior=$(sha256sum < "$destino" | cut -d" " -f1)
-        if [[ "$anterior" != 7100945e9dd6144c790da555bf6f5d6f5365f5231c5fe86f6aed72d3d7f33da9 && "$anterior" != 2657d2a7bfbe6c6d241f822801b4964be17ccd09d8e642f952ccbe3793252785 && "$anterior" != c2af74706d29eb34af7b206e15f73d366049925558ba606edd4f4f4a68824847 && "$anterior" != 72f942ef6c46aa2114fb0537f2eb0fce5581f6ce68cb854fdfb537ff978967b3 ]]; then
+        if [[ "$anterior" != bc61dd829f357b93219832109782df1aec46915b046ea3dc5d4b77f867f97e53 && "$anterior" != 7100945e9dd6144c790da555bf6f5d6f5365f5231c5fe86f6aed72d3d7f33da9 && "$anterior" != 2657d2a7bfbe6c6d241f822801b4964be17ccd09d8e642f952ccbe3793252785 && "$anterior" != c2af74706d29eb34af7b206e15f73d366049925558ba606edd4f4f4a68824847 && "$anterior" != 72f942ef6c46aa2114fb0537f2eb0fce5581f6ce68cb854fdfb537ff978967b3 ]]; then
             echo 'Já existe um ficheiro diferente em ~/camoes. Não foi substituído.' >&2
             exit 1
         fi
@@ -46,17 +46,18 @@ case "${1:-atualizar}" in
         exec sudo -Hu "$conta" python3 -I -B "$projeto/scripts/install.py" --model-only ;;
     testar)
         exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$(id -u "$conta")" python3 -I -B "$projeto/scripts/cinematic.py" --self-test ;;
-    tv|assistente)
+    tv|assistente|diagnostico)
         # O cliente que lê a senha corre na conta pessoal. Verificar antes de executar.
         cliente=$(mktemp "$HOME/.camoes-tv.XXXXXXXX")
         trap 'rm -f -- "$cliente"' EXIT
-        sudo -Hu "$conta" git -C "$projeto" show b61fced97b078e6fc161b5bb6220bdc7aca7aeca:scripts/tv_remote.py > "$cliente"
+        sudo -Hu "$conta" git -C "$projeto" show 2120fbbcbcd2bf547d331bee8ff6e3c69eb1136d:scripts/tv_remote.py > "$cliente"
         digest=$(sha256sum < "$cliente" | cut -d" " -f1)
-        if [[ "$digest" != 9580d970c339685144e525569b0884eed0040bace8dafae10c1aba66892260bf ]]; then
+        if [[ "$digest" != 7fd93ba58aed9afbd88330905b3b13d5f075e0642c04017c58eef44c4395bd21 ]]; then
             echo "Cliente de TV não verificado. Atualiza o Camões." >&2
             exit 1
         fi
         opcoes=()
+        if [[ "$1" == diagnostico ]]; then opcoes=(--diagnostico); fi
         if [[ "$1" == assistente ]]; then opcoes=(--assistente); fi
         python3 -I -B "$cliente" "${opcoes[@]}" ;;
     inteligencia)
@@ -87,5 +88,5 @@ case "${1:-atualizar}" in
         exec sudo -Hu "$conta" env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" systemd-run --user --quiet --collect --wait --pipe "${tarefa[@]}" ;;
     jogos)
         exec sudo -Hu "$conta" "$casa/.local/bin/camoes-sala" --games ;;
-    *) echo 'Opções disponíveis — atualizar, ver, voltar, testar, estado, jogos, guia, microfone, acer, sala, conversar, falar, modelo, tv, inteligencia, chat, assistente' >&2; exit 2 ;;
+    *) echo 'Opções disponíveis — atualizar, ver, voltar, testar, estado, jogos, guia, microfone, acer, sala, conversar, falar, modelo, tv, inteligencia, chat, assistente, diagnostico' >&2; exit 2 ;;
 esac

@@ -20,10 +20,11 @@
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a19
+## Estado da versão 0.8.0a20
 
 | Área | Estado | Próxima verificação |
 |---|---|---|
+| Observação da TV | Ensaio com X11 virtual e volume simulado | [Confirmar no Acer](televisao.md) |
 | Aprendizagem pessoal | Testada com exemplos sintéticos | Validar com frases espontâneas e consentidas |
 | Interpretação textual e contexto | Testados em simulação | Pedidos espontâneos de vários falantes |
 | TF-IDF, MiniLM e detetor afinado | Executados em CPU | Reduzir as rejeições de pedidos válidos |
