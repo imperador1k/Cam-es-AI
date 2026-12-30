@@ -5,6 +5,7 @@ from random import choice
 from time import monotonic
 
 from . import library
+from .game_details import details
 from .language import normalize, number
 
 FUN = re.compile(
@@ -30,6 +31,21 @@ class Recommendations:
         self.until = 0
         self.players = None
         self.seen = set()
+        self.last = None
+
+    def follow_up(self, text):
+        now = self.clock()
+        if (
+            not self.last
+            or now >= self.until
+            or not text.isprintable()
+            or len(text) > 240
+        ):
+            return None
+        if reply := details(self.last, normalize(text)):
+            self.until = now + 60
+            return reply
+        return None
 
     def accepts(self, text):
         current = self.clock()
@@ -57,6 +73,7 @@ class Recommendations:
         return True
 
     def suggest(self, games):
+        self.last = None
         matches = library.select(games, self.players)
         if not matches:
             return library.page(games, self.players)
@@ -68,6 +85,7 @@ class Recommendations:
                 "message": "Já sugeri todos os jogos compatíveis. Pede uma nova seleção.",
             }
         game = choice(available)
+        self.last = game
         self.seen.add(game)
         group = f" para {self.players}" if self.players else ""
         return {

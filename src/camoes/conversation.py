@@ -9,6 +9,7 @@ from types import SimpleNamespace
 from . import library, status
 from .assistant import Assistant, message
 from .chat import Chat
+from .game_details import GROUP, info
 from .game_dialogue import GameDialogue
 from .language import normalize
 from .learning import Feedback
@@ -35,7 +36,7 @@ def microphone(device):
 class Conversation:
     def __init__(self, bot):
         self.bot = bot
-        self.picks = Recommendations()
+        self.picks = Recommendations(bot.clock)
         self.browse = GameDialogue(bot.clock)
 
     def request(self, text, voice=False):
@@ -54,6 +55,12 @@ class Conversation:
                 "local": True,
                 "message": "Que tal inventares uma história em três frases? Começa com «Hoje o meu frigorífico pediu férias.»",
             }
+        if reply := self.picks.follow_up(text):
+            return reply
+        if len(text) <= 240 and text.isprintable() and GROUP.fullmatch(normalize(text)):
+            return info(
+                "De que jogo estás a falar? Diz «procura o jogo» seguido do nome."
+            )
         if not self.bot.pending and self.picks.accepts(text):
             self.bot.reset()
             return self.picks.suggest(library.scan())
