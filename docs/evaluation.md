@@ -364,3 +364,19 @@ ADEGA_TEST_STEAM=1 python integrations/tv_api_trial.py ../Adega ../ADEGA-OS
 Ambos os ensaios passaram com o processo final simulado. No primeiro, o agente antigo manteve a capacidade Steam desativada. No segundo, a consulta confirmou o novo agente e o pedido chegou uma única vez. No ADEGA-OS passaram 64 testes e ficaram de fora 16 testes gráficos. No Adega passaram os 54 testes selecionados do servidor, 12 de atualização e um de rotação de chave.
 
 O ensaio separado de instalação reconstruiu os ficheiros da RC10 a partir das duas primeiras distribuições beta. Usou uma chave descartável, uma pasta temporária e serviços simulados. A aplicação da beta 3, a reversão manual e a recuperação de uma falha de ativação passaram. O candidato de distribuição continua sem assinatura do proprietário. Faltam verificar o Windows, os serviços no Acer e a abertura real de um jogo.
+
+## Alpha 26 · Chamada por voz no assistente SSH
+
+Passaram 219 testes do Camões e 11 de treino. O Ruff passou. Os 15 testes em `tests/test_call.py` cobrem a seleção das frases, a paragem, o prazo, o fecho do canal SSH, as seis tentativas e o fim da escuta antes de confirmar uma ação. A captura nestes testes é simulada.
+
+Para repetir o ensaio sintético, instala a voz Piper Tugão no perfil calmo, FFmpeg e whisper-cli. Executa `PYTHONPATH=src python benchmarks/call.py ~/.local/share/camoes/models/ggml-base-q5_1.bin`. Cada configuração recebe quatro pedidos dirigidos ao Camões, três controlos sem chamada e um pedido de paragem. Os resultados da tabela usam a transcrição completa dos quatro pedidos, sem contar a paragem.
+
+| Pistas no Whisper Base Q5_1 | Pedidos transcritos corretamente | Ativações indevidas nos controlos |
+|---|---|---|
+| Sem pistas | 0 de 4 | 0 de 3 |
+| Contexto de /voz com o nome | 2 de 4 | 1 de 3 |
+| Contexto de /escuta sem o nome | 1 de 4 | 0 de 3 |
+
+Com o nome nas pistas, «Abre o YouTube» tornou-se «Camões, YouTube». Retirámos o nome das pistas da escuta. O pedido reconhecido foi «Camões, lista de comandos». Noutra passagem com silêncio antes e depois, o modelo produziu «listas de comandos», variante também aceite. As frases de paragem toleram o nome mal reconhecido quando terminam em «para de ouvir». Usar Ctrl+C se o reconhecimento falhar.
+
+A amostra é pequena e sintética. O ensaio não mede a precisão para a voz do utilizador, o ruído da televisão ou a tampa fechada. Falta a validação física no Acer.

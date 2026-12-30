@@ -1,10 +1,10 @@
-# Assistente local · Alpha 25
+# Assistente local · Alpha 26
 
 [Atualizar o atalho](atualizar.md) · [Configurar o ADEGA](televisao.md) · [Chat livre](chat.md)
 
 ## Entrar pelo telemóvel
 
-[Reinstala o atalho da Alpha 25](atualizar.md) uma vez para atualizar o cliente de confirmação pessoal. Depois usa `~/camoes diagnostico` e `~/camoes assistente`. Se já tens o modelo podes mantê-lo. Numa instalação nova, para acrescentar conversa livre, executa
+[Reinstala o atalho da Alpha 26](atualizar.md) uma vez para atualizar o cliente de confirmação pessoal. Depois usa `~/camoes diagnostico` e `~/camoes assistente`. Se já tens o modelo podes mantê-lo. Numa instalação nova, para acrescentar conversa livre, executa
 
 ```bash
 ~/camoes inteligencia
@@ -81,6 +81,21 @@ Responde no turno seguinte, dentro de 60 segundos. A posição refere-se às op�
 O menu apresenta sugestões fixas. A disponibilidade real de cada aplicação depende da instalação do ADEGA. Estas frases funcionam no assistente integrado sem carregar o Qwen.
 
 ## Voz
+
+Para experimentar uma única chamada com o atalho da Alpha 25, basta atualizar o painel com `~/camoes` e voltar a abrir `~/camoes assistente`. Para o modo de vários turnos, [reinstala o atalho da Alpha 26](atualizar.md).
+
+| Comando escrito | O que acontece |
+|---|---|
+| `/escuta` | Espera até 30 segundos por uma chamada como «Camões, lista de comandos». |
+| `/continuo` | Repete a escuta até seis vezes. Cada janela sem resposta também conta. |
+| `/voz` | Grava um pedido direto, sem precisar de chamar pelo nome. |
+| `Ctrl+C` | Termina o assistente e regressa ao terminal SSH. |
+
+Fala junto do Acer e diz o nome e o pedido na mesma frase, sem uma pausa longa. Aguarda a mensagem do microfone antes de cada novo pedido. A captação usa blocos de até sete segundos e pausa durante a transcrição e a resposta. O processamento pode demorar além do prazo de captação. Para terminar o modo contínuo diz **«Camões, para de ouvir»**. Se não resultar, usa Ctrl+C.
+
+A escuta requer `whisper-cli` e o modelo de voz de `~/camoes modelo`. O Whisper transcreve localmente os trechos com som antes de verificar o nome. A gravação fica em memória. Só o pedido reconhecido após o nome segue para o assistente. Uma frase de paragem pode encerrar a escuta mesmo sem o nome. As respostas são lidas na sala quando há voz instalada. A TV ou outras pessoas também podem ativar o reconhecimento. Usa este modo apenas com o conhecimento de quem estiver presente.
+
+Uma proposta de ação termina o ciclo antes da confirmação escrita. A escuta não arranca com o computador. Os comandos de escuta pertencem à sessão pessoal SSH e são independentes da chamada isolada por Vosk no painel gráfico.
 
 Escreve `/voz` e fala junto do Acer. O Whisper transcreve uma frase. A resposta é lida em voz alta quando o leitor está instalado e a transcrição aparece no terminal. Usa `/alsa` para comparar com a entrada predefinida. A confirmação de ações é sempre escrita. Evita usar o modo pessoal na presença de convidados se não quiseres divulgar os títulos em reprodução ou outros dados pessoais.
 

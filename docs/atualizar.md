@@ -4,7 +4,7 @@
 
 ## Instalar o atalho uma vez
 
-Executa na conta SSH pessoal. São necessários Git, Python e Tk. Se faltar a pasta do projeto na conta do quiosque, o atalho cria uma cópia do GitHub. O atalho usa sudo apenas para passar à conta do quiosque. O instalador reconhece o atalho original das Alphas 12 a 24 e recusa substituir ficheiros diferentes. Se já tens esse atalho e só queres atualizar o painel, basta executar `~/camoes`. Para acrescentar os novos comandos SSH, instala o atalho desta versão uma vez.
+Executa na conta SSH pessoal. São necessários Git, Python e Tk. Se faltar a pasta do projeto na conta do quiosque, o atalho cria uma cópia do GitHub. O atalho usa sudo apenas para passar à conta do quiosque. O instalador reconhece o atalho original das Alphas 12 a 25 e recusa substituir ficheiros diferentes. Se já tens esse atalho e só queres atualizar o painel, basta executar `~/camoes`. Para acrescentar os novos comandos SSH, instala o atalho desta versão uma vez.
 
 ```bash
 ficheiro=$(mktemp) &&
@@ -12,7 +12,7 @@ curl -fsSL https://raw.githubusercontent.com/imperador1k/Cam-es-AI/main/scripts/
 bash "$ficheiro" instalar
 ```
 
-Na Alpha 25, reinstala o atalho para atualizar também o cliente pessoal. Se já tens o modelo de conversa, podes mantê-lo. Fecha a sessão antiga do assistente antes de voltar a entrar.
+Na Alpha 26, reinstala o atalho para atualizar também o cliente pessoal. Se já tens o modelo de conversa, podes mantê-lo. Fecha a sessão antiga do assistente antes de voltar a entrar.
 
 | Comando | Resultado |
 |---|---|

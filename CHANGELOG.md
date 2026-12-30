@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a26
+
+- Escuta local opcional com `/escuta` e até seis turnos com `/continuo`.
+- Paragem por voz, por interrupção e antes de cada confirmação manual.
+- Ensaio de transcrições com e sem pistas dadas ao Whisper.
+
 ## 0.8.0a25
 
 - «Abre esse» usa o último jogo escolhido ou recomendado enquanto a referência estiver válida.
