@@ -20,7 +20,7 @@
 | Consultar a origem das frases | [Dados](../datasets/README.md) |
 | Analisar a fronteira com o sistema operativo | [Segurança](../SECURITY.md) |
 
-## Estado da versão 0.8.0a22
+## Estado da versão 0.8.0a23
 
 | Área | Estado | Próxima verificação |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Assistente local · Alpha 22
+# Assistente local · Alpha 23
 
 [Atualizar o atalho](atualizar.md) · [Configurar o ADEGA](televisao.md) · [Chat livre](chat.md)
 
@@ -24,6 +24,23 @@ O primeiro comando verifica o Qwen3 e o motor de inferência. O segundo abre a c
 | Explica-me o que é a gravidade | Resposta experimental do modelo local |
 
 **Enter cancela uma proposta.** Tens 30 segundos para escrever a opção indicada. «Sim» não autoriza ações neste modo. Na primeira ação confirmada, a conta pessoal verifica o certificado do ADEGA e pede uma conta admin ou owner disponível. Escreve a palavra-passe apenas no pedido oculto do terminal. Quando saíres, o cliente tenta terminar a sessão. O comando separado `~/camoes tv` mantém o procedimento anterior.
+
+## Explorar os jogos
+
+No `~/camoes assistente`, experimenta **«Apetece-me fazer algo engraçado, o que tens?»**. O Camões sugere um jogo encontrado na conta do quiosque. Diz **«outro»** para receber uma sugestão diferente. Se recusaste jogos nesta conversa ou a biblioteca estiver vazia, recebes uma ideia para inventar uma história.
+
+| Pedido | Resultado |
+|---|---|
+| Quero jogar → 1 | Primeiros três jogos da biblioteca |
+| Mais / próxima página | Três títulos seguintes |
+| Anteriores / volta | Página anterior |
+| Primeira página / última página | Saltar para uma extremidade da lista |
+| Quantos jogos temos disponíveis? | Total de entradas e contagem por plataforma |
+| Quais são? | Mostrar a lista desde o início |
+| Quantos jogos temos para dois? | Contar apenas títulos com suporte confirmado para duas pessoas |
+| Quantos são? | Contar os títulos do filtro em uso |
+
+A navegação expira ao fim de 60 segundos sem interação ou ao mudar de assunto. A consulta reutiliza a lista em memória. Diz «mostra os jogos» para voltar a ler a biblioteca. Um título presente em duas plataformas conta duas vezes. A presença na lista não garante que o jogo arranque. Nenhuma destas consultas inicia um jogo.
 
 ## Escolhas por nome, número ou posição
 

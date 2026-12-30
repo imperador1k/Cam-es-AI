@@ -329,3 +329,9 @@ O ensaio da API ADEGA da Alpha 16 passou com os dois perfis de certificado e lan
 Passaram 181 testes do Camões com ecrã virtual e 11 de treino. O Ruff passou. Os sete casos de `python -m unittest discover -s tests -p test_activities.py -v` cobrem os três menus, as posições após recusa, o cancelamento, o prazo de 60 segundos e os pedidos compostos. A voz foi testada com texto já transcrito.
 
 O painel empacotado devolveu as propostas RTP Play, rádio e RetroArch sem carregar o modelo. O ensaio da API com o servidor ADEGA e lançador simulado passou. Ainda falta validar o microfone, a ligação TLS e a abertura real das aplicações no Acer.
+
+## Alpha 23 · Conversa sobre a biblioteca
+
+Passaram 188 testes do Camões com ecrã virtual e 11 de treino. O Ruff passou. Para repetir os sete testes de conversa, executa `python -m unittest discover -s tests -p test_game_dialogue.py -v`. A sequência com 20 entradas sintéticas bloqueia chamadas ao chat e ao classificador.
+
+Num ensaio separado do painel instalado com `--worker`, uma pasta temporária com 20 ficheiros de teste de 32 KiB simulou o inventário PS2. «Mais» avançou de 1–3 para 4–6. A pergunta pelo total devolveu 20 e o pedido seguinte avançou para 7–9. A última página manteve 19–20 quando se pediu mais. Nenhum jogo foi iniciado. A contagem da conta real depende do inventário local.

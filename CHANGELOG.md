@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a23
+
+- O assistente interpreta «mais» e «anteriores» durante a consulta da biblioteca e conserva a posição quando perguntas pelo total.
+- Contagens locais por plataforma e por número de jogadores.
+- Sugestões de jogos instalados para pedidos de diversão, com alternativa quando o utilizador recusa jogos.
+
 ## 0.8.0a22
 
 - Escolha de vídeo, música e jogos por posição, número ou nome no assistente.
