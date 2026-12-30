@@ -502,7 +502,7 @@ def safe(text):
 
 
 def session(client, worker):
-    print("CAMÕES · /voz · /escuta · /continuo · /limpar · /sair")
+    print("CAMÕES · /testevoz · /voz · /escuta · /continuo · /limpar · /sair")
     remaining = 0
     while True:
         text = "/escuta" if remaining else input("Tu › ").strip()
@@ -524,6 +524,8 @@ def session(client, worker):
         if text == "/diagnostico":
             diagnose()
             continue
+        if text == "/testevoz":
+            print("Teste de 7 s. Diz «Camões, lista de comandos» no Acer agora.", flush=True)
         if text in {"/voz", "/alsa"}:
             print("Fala no Acer agora. Até sete segundos.", flush=True)
         worker.stdin.write(json.dumps(text) + "\n")
