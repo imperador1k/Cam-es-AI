@@ -91,7 +91,7 @@ def category(text):
 
 def help_page(command):
     if re.fullmatch(
-        r"(?:ajuda(?:-me)?|o que (?:sabes|podes|consegues) fazer|(?:quais sao |da[- ]me |mostra(?:[- ]me)? |diz[- ]me |abre |lista )?(?:a |os )?(?:lista de )?comandos(?: disponiveis)?(?: (?:de |do |para )?(?:som|audio|musica|estado|aplicacoes|jogos|sistema|janelas|volume|preferencias))?)",
+        r"(?:ajuda(?:-me)?|o que (?:sabes|podes|consegues) fazer|(?:quais sao |da[- ]me |mostra(?:[- ]me)? |diz[- ]me |abre |lista )?(?:a |os )?(?:listas? de )?comandos(?: disponiveis)?(?: (?:de |do |para )?(?:som|audio|musica|estado|aplicacoes|jogos|sistema|janelas|volume|preferencias))?)",
         command,
     ):
         return category(command)

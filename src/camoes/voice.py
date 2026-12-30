@@ -135,7 +135,9 @@ def decode(audio, model, stream, context, fast):
     hints = (
         [
             "--prompt",
-            "Português europeu. Camões, lista de comandos, ajuda, volume, Spotify, YouTube, jogos, rádio, Kodi.",
+            "Português europeu. Lista de comandos, ajuda, volume, Spotify, YouTube, jogos, rádio, Kodi."
+            if context == "call"
+            else "Português europeu. Camões, lista de comandos, ajuda, volume, Spotify, YouTube, jogos, rádio, Kodi.",
         ]
         if context
         else []
