@@ -62,13 +62,53 @@ class Hybrid:
         self.model = Chat()
         self.model.topics = self.local.bot.topics
 
+    def game_request(self, launcher):
+        browse, picks = self.local.browse, self.local.picks
+        now = self.local.bot.clock()
+        game = browse.focus if now < browse.until else None
+        if not game and now < picks.until:
+            game = picks.last
+        if not game:
+            return {
+                "message": "Escolhe primeiro um título da lista ou pede uma sugestão de jogo."
+            }
+        if game.source == "Steam" and game.steam_id and not launcher:
+            return {
+                "message": f"Jogo escolhido · {game.title} (Steam). Requer a extensão de jogos do ADEGA.",
+                "suggestion": {
+                    "id": "steam_game",
+                    "appid": game.steam_id,
+                    "title": game.title,
+                },
+            }
+        app = {"Steam": "steam", "Lutris": "lutris", "RetroArch": "retroarch"}.get(
+            game.source
+        )
+        if app:
+            return {
+                "message": f"Posso abrir apenas {game.source}. Escolhe {game.title} no lançador.",
+                "suggestion": app,
+            }
+        return {
+            "message": f"Escolhe {game.title} no menu {game.source} da TV. Não enviei nenhum pedido."
+        }
+
     def request(self, text, voice=False):
         if not text.isprintable() or not text.strip() or len(text) > 400:
             return {"message": "Usa uma frase até 400 caracteres."}
         key = normalize(text)
+        if key in {
+            "abre esse",
+            "abre esse jogo",
+            "abre este",
+            "inicia esse jogo",
+            "quero jogar esse",
+            "abre o lancador",
+        }:
+            return self.game_request(key == "abre o lancador")
         if re.fullmatch(
             r"(?:nao (?:abras|abram|abras mais|quero abrir|quero)|nunca abras|nem abras)"
-            r" (?:[oa] )?(?:youtube|you tube|spotify|steam|kodi|radio|rtp(?: play)?|lutris|retro ?arch|nada)(?: agora)?",
+            r" (?:[oa] )?(?:youtube|you tube|spotify|steam|kodi|radio|rtp(?: play)?|lutris|retro ?arch|esse(?: jogo)?|este(?: jogo)?|nada)(?: agora)?",
             key,
         ):
             self.local.bot.reset()

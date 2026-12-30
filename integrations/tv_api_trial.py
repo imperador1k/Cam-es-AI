@@ -27,6 +27,8 @@ def main():
     from scripts.install import install
     from scripts.tv_remote import Client, Problem, session
 
+    steam = os.environ.get("ADEGA_TEST_STEAM") == "1"
+    game = {"id": "steam_game", "appid": 123, "title": "Example"}
     launched = []
     windows = []
 
@@ -47,6 +49,12 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp):
         root = Path(tmp)
+        if steam:
+            apps = root / ".local/share/Steam/steamapps"
+            (apps / "common/Example").mkdir(parents=True)
+            (apps / "appmanifest_123.acf").write_text(
+                '"appid" "123"\n"name" "Example"\n"StateFlags" "4"\n"installdir" "Example"\n'
+            )
         folder = root / ".adega-identity-tls"
         init(folder)
         db = IdentityService(root / "identity.sqlite")
@@ -136,6 +144,17 @@ def main():
                             "-5",
                             "Próxima música",
                             "seguinte",
+                            *(
+                                [
+                                    "Temos o Example?",
+                                    "abre esse",
+                                    "sim",
+                                    "abre esse",
+                                    "123",
+                                ]
+                                if steam
+                                else []
+                            ),
                             "/sair",
                         ],
                     ),
@@ -148,6 +167,7 @@ def main():
                     ("app.launch", {"id": "youtube"}),
                     ("audio.volume", {"delta": -5}),
                     ("media.transport", {"operation": "next"}),
+                    *([("app.launch", game)] if steam else []),
                 ]
                 print(
                     "OK · TLS → conta → controlo → app.launch → socket → libertação → saída"

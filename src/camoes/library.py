@@ -15,6 +15,7 @@ class Game:
     source: str
     title: str
     players: tuple[int, ...] = ()
+    steam_id: int | None = None
 
 
 def limits(value):
@@ -75,7 +76,7 @@ def steam(home):
                 with suppress(OSError, ValueError):
                     data = dict(
                         re.findall(
-                            r'^\s*"(name|StateFlags|installdir)"\s+"([^"]+)"',
+                            r'^\s*"(appid|name|StateFlags|installdir)"\s+"([^"]+)"',
                             read(path),
                             re.MULTILINE,
                         )
@@ -88,7 +89,18 @@ def steam(home):
                         and int(data.get("StateFlags", "0")) & 4
                         and (folder / "common" / name).is_dir()
                     ):
-                        yield Game("Steam", data.get("name", ""))
+                        appid = data.get("appid", "")
+                        valid = (
+                            re.fullmatch(r"[1-9][0-9]{0,9}", appid)
+                            and int(appid) < 2**32
+                            and path.name == f"appmanifest_{appid}.acf"
+                            and ".var/app/com.valvesoftware.Steam" not in str(folder)
+                        )
+                        yield Game(
+                            "Steam",
+                            data.get("name", ""),
+                            steam_id=int(appid) if valid else None,
+                        )
 
 
 def lutris(home):
@@ -162,7 +174,10 @@ def scan():
             title = title.strip()
             key = f"{game.source}/{title}"
             players = limits(known[key]) if key in known else game.players
-            games[key] = Game(game.source, title, players)
+            appid = game.steam_id
+            if key in games and games[key].steam_id != appid:
+                appid = None
+            games[key] = Game(game.source, title, players, appid)
     return sorted(games.values(), key=lambda g: (g.title.casefold(), g.source))
 
 
