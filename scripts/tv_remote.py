@@ -37,6 +37,7 @@ for delta in range(1, 11):
 BUTTONS["seguinte"] = ("media.transport", {"operation": "next"}, "Faixa seguinte")
 BUTTONS["anterior"] = ("media.transport", {"operation": "previous"}, "Faixa anterior")
 ERRORS = {
+    "INVALID_ACTION_ARGS": "Pedido recusado pelo ADEGA. Para jogos Steam, verifica a extensão de jogos ou pede «abre o lançador».",
     "SESSION_ACTIVE": "Conta já ligada. Termina a sessão anterior no ADEGA ou usa outra conta autorizada.",
     "CONTROL_BUSY": "Outro comando tem o controlo. Liberta-o primeiro.",
     "APP_ALREADY_OPEN": "A aplicação já está aberta.",
@@ -74,6 +75,20 @@ def tls_context(**trust):
     ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     ctx.verify_flags |= ssl.VERIFY_X509_STRICT
     return ctx
+
+
+def steam_game(value):
+    return (
+        isinstance(value, dict)
+        and set(value) == {"id", "appid", "title"}
+        and value["id"] == "steam_game"
+        and type(value["appid"]) is int
+        and 0 < value["appid"] < 2**32
+        and isinstance(value["title"], str)
+        and 1 <= len(value["title"]) <= 200
+        and value["title"].isprintable()
+        and value["title"].strip() == value["title"]
+    )
 
 
 class Client:
@@ -200,9 +215,14 @@ class Client:
         return self.press(app)
 
     def press(self, app):
-        if app not in BUTTONS or not self.token:
+        if not self.token:
             raise Problem("Pedido sem autorização.")
-        action, args, label = BUTTONS[app]
+        if steam_game(app):
+            action, args, label = "app.launch", app.copy(), "Steam"
+        elif isinstance(app, str) and app in BUTTONS:
+            action, args, label = BUTTONS[app]
+        else:
+            raise Problem("Pedido sem autorização.")
         status = self.call("status")
         if "controller" not in status or status["controller"] is not None:
             raise Problem(ERRORS["CONTROL_BUSY"])
@@ -229,6 +249,8 @@ class Client:
                 and response["generation"] == generation
             ):
                 if action == "app.launch" and response.get("dispatch") == "launched":
+                    if steam_game(app):
+                        return "Pedido entregue ao processo da Steam. Confirma na TV se o jogo arrancou."
                     return f"O ADEGA iniciou o processo de {APPS[app]}. Confirma a imagem na TV."
                 if (
                     action != "app.launch"
@@ -319,6 +341,9 @@ def level(data):
 
 
 def observed(client, key, *, tv=False):
+    if steam_game(key):
+        print(client.press(key), flush=True)
+        return
     action, args, _ = BUTTONS[key]
     app = (
         key
@@ -445,18 +470,23 @@ def prompt(client):
 
 
 def manual_choice(suggestion):
-    if not isinstance(suggestion, str) or suggestion not in BUTTONS:
+    if steam_game(suggestion):
+        label = f"Abrir «{suggestion['title']}» na Steam"
+        expected = str(suggestion["appid"])
+    elif isinstance(suggestion, str) and suggestion in BUTTONS:
+        label = BUTTONS[suggestion][2]
+        expected = suggestion
+    else:
         return None
-    label = BUTTONS[suggestion][2]
     start = time.monotonic()
     answer = (
-        input(f"{label}? Escreve {suggestion} em 30 s ou Enter para cancelar › ")
+        input(f"{label}? Escreve {expected} em 30 s ou Enter para cancelar › ")
         .strip()
         .casefold()
     )
-    if time.monotonic() - start >= 30 or answer != suggestion:
+    if time.monotonic() - start >= 30 or answer != expected:
         return None
-    return answer
+    return suggestion
 
 
 def safe(text):
