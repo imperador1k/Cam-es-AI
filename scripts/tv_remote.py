@@ -207,6 +207,143 @@ def select(text):
     return None
 
 
+def probe(app, before=None):
+    """Leitura opcional no systemd da conta gráfica. Nunca repetir a ação."""
+    try:
+        account = pwd.getpwnam("adega-kiosk")
+        runtime = f"/run/user/{account.pw_uid}"
+        proc = subprocess.run(
+            [
+                "sudo",
+                "-n",
+                "-Hu",
+                "adega-kiosk",
+                "env",
+                "XDG_RUNTIME_DIR=" + runtime,
+                "DBUS_SESSION_BUS_ADDRESS=unix:path=" + runtime + "/bus",
+                "systemd-run",
+                "--user",
+                "--quiet",
+                "--collect",
+                "--wait",
+                "--pipe",
+                str(Path(account.pw_dir) / ".local/bin/camoes-sala"),
+                "--observe",
+            ],
+            input=json.dumps({"app": app, "before": before}).encode() + b"\n",
+            capture_output=True,
+            check=True,
+            timeout=12 if before is not None else 5,
+        )
+        if len(proc.stdout) > 16384:
+            return {}
+        data = json.loads(proc.stdout)
+        return data if isinstance(data, dict) else {}
+    except (KeyError, OSError, subprocess.SubprocessError, ValueError, RecursionError):
+        return {}
+
+
+def level(data):
+    value = data.get("volume")
+    return value if type(value) is int and 0 <= value <= 1000 else None
+
+
+def observed(client, key, *, tv=False):
+    action, args, _ = BUTTONS[key]
+    app = (
+        key
+        if action == "app.launch"
+        else "volume"
+        if action == "audio.volume"
+        else None
+    )
+    before = probe(app) if app else {}
+    # Só há um envio. O cliente liberta a geração antes de observar o efeito.
+    result = client.launch(key) if tv else client.press(key)
+    print(result, flush=True)
+    if app == "volume":
+        old = level(before)
+        new = level(probe(app))
+        if old is not None and new is not None:
+            expected = max(0, min(100, old + args["delta"]))
+            print(
+                f"Volume medido · {old}% → {new}%"
+                + ("." if expected == new else f" · esperado {expected}%.")
+            )
+        else:
+            print("Leitura do volume indisponível.")
+    elif key in APPS:
+        ids = before.get("ids")
+        if not isinstance(ids, list) or not all(
+            type(i) is int and 0 < i <= 0xFFFFFFFF for i in ids
+        ):
+            print("Sem leitura inicial das janelas. Usa ~/camoes diagnostico.")
+            return
+        status = probe(key, ids).get("window")
+        if status == "new":
+            if key in {"youtube", "radio", "rtp"}:
+                print(
+                    "Nova janela do Firefox detetada. A página e a reprodução ficam por confirmar."
+                )
+            else:
+                print(f"Nova janela compatível com {APPS[key]} detetada.")
+        elif status == "brief":
+            print("Janela detetada numa única leitura. Verifica se ficou aberta.")
+        elif status == "unknown":
+            print(
+                "Sem nova janela compatível em 7 s. A aplicação pode ter reutilizado uma janela ou ainda estar a abrir."
+            )
+        else:
+            print("Observação X11 indisponível. Verifica a TV antes de repetir.")
+
+
+def diagnose():
+    print(
+        "CAMÕES · diagnóstico de leitura · sem login, microfone ou abertura de aplicações"
+    )
+    ok = True
+    try:
+        client = Client()
+        client.check()
+        print("ADEGA · HTTPS verificado · modo real · ligação ao quiosque disponível")
+    except FileNotFoundError:
+        print("Falta ~/.adega-identity-tls/ca.pem na conta SSH.")
+        ok = False
+    except ssl.SSLError:
+        print("Falha na validação TLS. Confirma o relógio e o certificado do ADEGA.")
+        ok = False
+    except Problem as exc:
+        print(str(exc))
+        ok = False
+    except (OSError, http.client.HTTPException, ValueError, RecursionError):
+        print(
+            "Sem resposta válida do ADEGA. Verifica adega-kiosk-core e adega-kiosk-tls."
+        )
+        ok = False
+    data = probe("diagnostico")
+    if not data:
+        print(
+            "Sem resposta da sessão gráfica. Verifica o painel e a sessão adega-kiosk."
+        )
+        return False
+    print(
+        "Ferramentas X11 ·",
+        ", ".join(name for name in ("xprop", "wmctrl") if data.get(name) is True)
+        or "nenhuma",
+    )
+    for field, label in (
+        ("wmctrl", "Executável wmctrl"),
+        ("x11", "Consulta X11"),
+        ("firefox", "Firefox do ADEGA"),
+    ):
+        present = data.get(field) is True
+        print(label, "· disponível" if present else "· indisponível")
+        ok &= present
+    current = level(data)
+    print("Volume ·", f"{current}%" if current is not None else "leitura indisponível")
+    return ok and current is not None
+
+
 def prompt(client):
     print("TV · controlo real pelo ADEGA · /sair termina")
     menu = "Escolhe uma aplicação — " + ", ".join(APPS.values())
@@ -232,7 +369,7 @@ def prompt(client):
         if answer.strip().casefold() != "sim" or time.monotonic() - start >= 30:
             print("Pedido cancelado ou expirado.")
             continue
-        print(client.launch(app))
+        observed(client, app, tv=True)
 
 
 def manual_choice(suggestion):
@@ -263,6 +400,9 @@ def session(client, worker):
         if text == "/sair":
             return
         if not text:
+            continue
+        if text == "/diagnostico":
+            diagnose()
             continue
         if text in {"/voz", "/alsa"}:
             print("Fala no Acer agora. Até sete segundos.", flush=True)
@@ -296,7 +436,7 @@ def session(client, worker):
                 with warnings.catch_warnings():
                     warnings.simplefilter("error", getpass.GetPassWarning)
                     client.login(account, getpass.getpass("Palavra-passe ADEGA › "))
-            print(client.press(selected))
+            observed(client, selected)
         except Problem as exc:
             print(str(exc))
         except FileNotFoundError:
@@ -347,6 +487,8 @@ def integrated(client):
 
 
 def main():
+    if sys.argv[1:] == ["--diagnostico"]:
+        raise SystemExit(0 if diagnose() else 1)
     if not sys.stdin.isatty() or not sys.stdout.isatty():
         raise SystemExit("Abre uma sessão SSH interativa.")
     client = None
