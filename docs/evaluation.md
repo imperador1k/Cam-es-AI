@@ -380,3 +380,17 @@ Para repetir o ensaio sintético, instala a voz Piper Tugão no perfil calmo, FF
 Com o nome nas pistas, «Abre o YouTube» tornou-se «Camões, YouTube». Retirámos o nome das pistas da escuta. O pedido reconhecido foi «Camões, lista de comandos». Noutra passagem com silêncio antes e depois, o modelo produziu «listas de comandos», variante também aceite. As frases de paragem toleram o nome mal reconhecido quando terminam em «para de ouvir». Usar Ctrl+C se o reconhecimento falhar.
 
 A amostra é pequena e sintética. O ensaio não mede a precisão para a voz do utilizador, o ruído da televisão ou a tampa fechada. Falta a validação física no Acer.
+
+## Alpha 27 · Duração da transcrição
+
+Reutilizámos os oito áudios sintéticos da Alpha 26, em PCM mono a 16 kHz. Para repetir a comparação, gera cada frase de `benchmarks/call.py` uma vez com `synthesize`, ordena por comprimento da frase e depois pelo texto e usa os mesmos áudios em cada ronda. Mede com `time.monotonic()` a duração de cada chamada a `transcribe` com `context="call"` e `fast=True`, acrescentando `-ac 384`, `-ac 512` ou `-ac 0` ao whisper-cli. Inclui o carregamento do modelo Base Q5_1. Uma execução por ficheiro e configuração no ambiente de desenvolvimento.
+
+| Contexto de áudio | Mediana | Pedidos corretos | Ativações indevidas |
+|---|---|---|---|
+| 384 | 1,82 s | 1 de 4 | 0 de 3 |
+| 512 | 1,86 s | 0 de 4 | 0 de 3 |
+| Predefinido (0) | 6,66 s | 1 de 4 | 0 de 3 |
+
+A frase de paragem foi identificada nas três rondas. Com 384 houve repetições extensas em dois áudios. Mantivemos o contexto predefinido. Esta amostra não permite estimar a precisão em uso normal.
+
+Num ensaio separado com o painel instalado, simulámos a entrada analógica com 300 ms de silêncio, a frase sintética «Camões, lista de comandos» e silêncio até perfazer sete segundos. O Whisper reconheceu a frase em 7,5 s após a captura. Falta medir a captação e a latência no Acer físico.

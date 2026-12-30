@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a27
+
+- Novo `/testevoz` no assistente com medição do sinal, tempo do Whisper e verificação da frase sem executar ações.
+- A escuta sugere o teste em caso de silêncio ou falha no reconhecimento do nome.
+- O atalho atualizado anuncia a frase de teste antes da captação.
+
 ## 0.8.0a26
 
 - Escuta local opcional com `/escuta` e até seis turnos com `/continuo`.

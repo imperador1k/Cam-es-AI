@@ -1,10 +1,25 @@
-# Assistente local · Alpha 26
+# Assistente local · Alpha 27
 
 [Atualizar o atalho](atualizar.md) · [Configurar o ADEGA](televisao.md) · [Chat livre](chat.md)
 
+## Testar a voz
+
+Se já usas o assistente da Alpha 25 ou 26, fecha a sessão anterior e executa `~/camoes && ~/camoes assistente`. Escreve `/testevoz`, carrega em Enter e diz logo **«Camões, lista de comandos»** perto do Acer. Os atalhos antigos aceitam o teste mesmo sem o anunciarem. A captura demora até sete segundos e a transcrição pode levar mais alguns segundos.
+
+| Resultado | Como proceder |
+|---|---|
+| Entrada silenciada ou indisponível | Confirma a entrada analógica e o mute da conta adega-kiosk. |
+| Silêncio digital ou nível baixo | Repete mais perto e compara com a tampa aberta. |
+| Sinal contínuo ou pico no limite | Baixa o som da TV e testa novamente. |
+| Modelo em falta | Confirma que tens whisper-cli e executa `~/camoes modelo` fora da conversa. |
+| Nome ausente | Usa `/voz` e diz apenas «lista de comandos». |
+| Frase reconhecida | Experimenta `/escuta` com a mesma frase para receber a lista. |
+
+O nível RMS mede a intensidade em blocos de 100 ms. Ruído também pode passar o limiar de 250. O tempo indicado para o Whisper exclui a captura. O teste usa a entrada do quiosque, sem mudar o ganho, guardar o áudio, imprimir a transcrição livre ou enviar pedidos à TV.
+
 ## Entrar pelo telemóvel
 
-[Reinstala o atalho da Alpha 26](atualizar.md) uma vez para atualizar o cliente de confirmação pessoal. Depois usa `~/camoes diagnostico` e `~/camoes assistente`. Se já tens o modelo podes mantê-lo. Numa instalação nova, para acrescentar conversa livre, executa
+[Reinstala o atalho da Alpha 27](atualizar.md) uma vez para atualizar o cliente de confirmação pessoal. Depois usa `~/camoes diagnostico` e `~/camoes assistente`. Se já tens o modelo podes mantê-lo. Numa instalação nova, para acrescentar conversa livre, executa
 
 ```bash
 ~/camoes inteligencia
