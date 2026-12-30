@@ -81,7 +81,8 @@ class HybridTest(unittest.TestCase):
                 self.assertIsNone(manual_choice("youtube"))
         self.assertIsNone(manual_choice("terminal"))
 
-    def test_session(self):
+    @patch("scripts.tv_remote.probe", return_value={})
+    def test_session(self, probe):
         proc = Mock(
             stdin=io.StringIO(),
             stdout=io.StringIO(

@@ -18,6 +18,10 @@ from pathlib import Path
 from camoes.voice import run
 
 args=sys.argv[1:]
+if args == ["--observe"]:
+    from camoes.observe import main
+    main()
+    sys.exit(0)
 if args == ["--worker"]:
     from camoes.hybrid import worker
     worker()

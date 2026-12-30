@@ -30,7 +30,8 @@ class TVRemote(unittest.TestCase):
             prompt(client)
         client.launch.assert_not_called()
 
-    def test_manual(self):
+    @patch("scripts.tv_remote.probe", return_value={})
+    def test_manual(self, probe):
         client = Mock(token="test")
         with patch("builtins.input", side_effect=["abre o youtube", "sim", "/sair"]):
             prompt(client)

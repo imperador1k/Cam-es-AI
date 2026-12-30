@@ -1,5 +1,6 @@
 """Ensaio com o servidor ADEGA real, contas temporárias e um lançador simulado."""
 
+import json
 import os
 import subprocess
 import sys
@@ -27,9 +28,21 @@ def main():
     from scripts.tv_remote import Client, Problem, session
 
     launched = []
+    windows = []
 
     def launch(action, args):
         launched.append((action, args))
+        if action == "app.launch" and os.environ.get("ADEGA_TEST_XVFB") == "1":
+            windows.append(
+                subprocess.Popen(
+                    [
+                        sys.executable,
+                        "-c",
+                        'import tkinter as tk; w=tk.Tk(className="Firefox"); w.title("private"); w.after(12000,w.destroy); w.mainloop()',
+                    ]
+                )
+            )
+
         return "launched" if action == "app.launch" else "dispatched"
 
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp):
@@ -74,6 +87,37 @@ def main():
                 else:
                     raise AssertionError("Substituição de sessão")
                 panel = install(root)
+                if os.environ.get("ADEGA_TEST_XVFB") == "1":
+                    import tkinter as tk
+
+                    menu = tk.Tk(className="Adega")
+                    menu.update()
+
+                def local_probe(app, before=None):
+                    if app == "volume":
+                        return {
+                            "volume": 20
+                            if any(a == "audio.volume" for a, _ in launched)
+                            else 25
+                        }
+                    if os.environ.get("ADEGA_TEST_XVFB") != "1":
+                        return {}
+                    result = subprocess.run(
+                        [panel, "--observe"],
+                        input=json.dumps({"app": app, "before": before}),
+                        text=True,
+                        capture_output=True,
+                        timeout=12,
+                        check=True,
+                    )
+                    assert "private" not in result.stdout
+                    reply = json.loads(result.stdout)
+                    if before is not None:
+                        assert reply == {"window": "new"}, reply
+                    else:
+                        assert "ids" in reply
+                    return reply
+
                 with (
                     subprocess.Popen(
                         [panel, "--worker"],
@@ -95,6 +139,7 @@ def main():
                             "/sair",
                         ],
                     ),
+                    patch("scripts.tv_remote.probe", local_probe),
                 ):
                     session(client, worker)
                 assert client.call("status")["controller"] is None
@@ -108,10 +153,16 @@ def main():
                     "OK · TLS → conta → controlo → app.launch → socket → libertação → saída"
                 )
         finally:
+            if "menu" in locals():
+                menu.destroy()
             server.shutdown()
             server.server_close()
             thread.join()
             agent.close()
+            for window in windows:
+                if window.poll() is None:
+                    window.terminate()
+                window.wait(timeout=3)
 
 
 if __name__ == "__main__":
