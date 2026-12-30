@@ -73,9 +73,12 @@ class Hybrid:
         ):
             self.local.bot.reset()
             self.local.bot.last = None
-            self.local.games = None
+            self.local.browse.clear()
+            self.local.picks.reset()
             self.model.history.clear()
             return {"message": "Está bem, não vou abrir nada."}
+        if key in {"sim", "confirmo", "confirmar"} or len(text) > 240:
+            self.local.browse.clear()
         if (
             key in {"sim", "confirmo", "confirmar"}
             and not self.local.bot.session.question_kind

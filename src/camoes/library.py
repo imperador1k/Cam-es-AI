@@ -170,6 +170,9 @@ def select(games, players):
     return [g for g in games if players is None or players in g.players]
 
 
+PAGE_SIZE = 3
+
+
 def page(games, players, start=0):
     matches = select(games, players)
     if not matches:
@@ -180,16 +183,16 @@ def page(games, players, start=0):
             else f"Sem jogos confirmados para {players}. Sem dados de jogadores em {unknown} títulos."
         )
         return {"status": "info", "local": True, "message": note}
-    titles = ", ".join(g.title[:32] for g in matches[start : start + 3])
+    titles = ", ".join(g.title[:32] for g in matches[start : start + PAGE_SIZE])
     choices = []
     if start:
         choices.append("Anteriores")
-    if start + 3 < len(matches):
+    if start + PAGE_SIZE < len(matches):
         choices.append("Mais jogos")
     label = f"Para {players}" if players else "Biblioteca"
     return {
         "status": "info",
-        "message": f"{label} · {start + 1}–{min(start + 3, len(matches))} de {len(matches)} · {titles}",
+        "message": f"{label} · {start + 1}–{min(start + PAGE_SIZE, len(matches))} de {len(matches)} · {titles}",
         "choices": choices,
         "library": True,
         "local": True,

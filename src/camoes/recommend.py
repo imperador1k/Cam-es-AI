@@ -7,6 +7,12 @@ from time import monotonic
 from . import library
 from .language import normalize, number
 
+FUN = re.compile(
+    r"(?:(?:apetece[- ]me|quero|queria|gostava de|vamos|bora) fazer "
+    r"(?:algo|alguma coisa|qualquer coisa) (?:de )?(?:engracad[oa]|divertid[oa])"
+    r"(?:[,?.]? (?:o que (?:tens|sugeres|recomendas)|tens (?:alguma )?ideias?))?"
+    r"|(?:estou|tou) (?:sem nada para fazer|aborrecida|com seca))"
+)
 REQUEST = re.compile(
     r"(?:sugere(?:-me)? um jogo|recomenda(?:-me)? um jogo|escolhe um jogo|"
     r"o que (?:vamos|podemos) jogar|que jogo (?:sugeres|recomendas))"
@@ -36,7 +42,7 @@ class Recommendations:
             self.reset()
         if not match and self.until:
             match = FOLLOW.fullmatch(key)
-            if key in {"outro", "outra sugestao", "sugere outro", "outro jogo"}:
+            if key in {"outro", "mais", "outra sugestao", "sugere outro", "outro jogo"}:
                 self.until = current + 60
                 return True
         self.reset()

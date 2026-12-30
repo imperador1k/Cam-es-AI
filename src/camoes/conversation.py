@@ -9,9 +9,11 @@ from types import SimpleNamespace
 from . import library, status
 from .assistant import Assistant, message
 from .chat import Chat
+from .game_dialogue import GameDialogue
+from .language import normalize
 from .learning import Feedback
 from .reader import Reader, command
-from .recommend import Recommendations
+from .recommend import FUN, Recommendations
 from .voice import listen
 
 
@@ -34,17 +36,24 @@ class Conversation:
     def __init__(self, bot):
         self.bot = bot
         self.picks = Recommendations()
-        self.games = None
-        self.start = 0
-        self.players = None
+        self.browse = GameDialogue(bot.clock)
 
     def request(self, text, voice=False):
-        if self.games is not None and text.casefold() in ("mais jogos", "anteriores"):
-            new = self.start + (3 if text.casefold() == "mais jogos" else -3)
-            if 0 <= new < len(library.select(self.games, self.players)):
-                self.start = new
-                return library.page(self.games, self.players, new)
-        self.games = None
+        if result := self.browse.request(text):
+            self.bot.reset()
+            self.picks.reset()
+            return result
+        if len(text) <= 240 and text.isprintable() and FUN.fullmatch(normalize(text)):
+            self.bot.reset()
+            self.picks.reset()
+            if "jogos" not in self.bot.topics.skipped and (games := library.scan()):
+                self.picks.accepts("sugere um jogo")
+                return self.picks.suggest(games)
+            return {
+                "status": "info",
+                "local": True,
+                "message": "Que tal inventares uma história em três frases? Começa com «Hoje o meu frigorífico pediu férias.»",
+            }
         if not self.bot.pending and self.picks.accepts(text):
             self.bot.reset()
             return self.picks.suggest(library.scan())
@@ -59,10 +68,8 @@ class Conversation:
                     "local": True,
                 }
             if action == "games.list":
-                self.games = library.scan()
-                self.players = args.get("players")
-                self.start = 0
-                return library.page(self.games, self.players)
+                self.browse.load(args.get("players"))
+                return self.browse.page()
         return reply
 
 
