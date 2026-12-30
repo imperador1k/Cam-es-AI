@@ -9,7 +9,7 @@ if [[ ${1:-} == instalar && $# == 1 ]]; then
     fi
     if [[ -f "$destino" ]] && ! cmp -s "$0" "$destino"; then
         anterior=$(sha256sum < "$destino" | cut -d" " -f1)
-        if [[ "$anterior" != bfc919c6b47104bed917501bdf982a61ca99bb194ce3b096859e8272c184a89a && "$anterior" != ff5acd15c116827f4515f7a98f5ee7a5b1ac85cd1dabbd00551125445cfd502b && "$anterior" != 68f0151478c95fa5d5e4cf4ceaf33405bef0f87008311bd1a78868aaac9ff32a && "$anterior" != bc61dd829f357b93219832109782df1aec46915b046ea3dc5d4b77f867f97e53 && "$anterior" != 7100945e9dd6144c790da555bf6f5d6f5365f5231c5fe86f6aed72d3d7f33da9 && "$anterior" != 2657d2a7bfbe6c6d241f822801b4964be17ccd09d8e642f952ccbe3793252785 && "$anterior" != c2af74706d29eb34af7b206e15f73d366049925558ba606edd4f4f4a68824847 && "$anterior" != 72f942ef6c46aa2114fb0537f2eb0fce5581f6ce68cb854fdfb537ff978967b3 ]]; then
+        if [[ "$anterior" != 2551ee116184f6c4451d222303ae2c04c18ea8ac097a7762eff51db12abc944b && "$anterior" != bfc919c6b47104bed917501bdf982a61ca99bb194ce3b096859e8272c184a89a && "$anterior" != ff5acd15c116827f4515f7a98f5ee7a5b1ac85cd1dabbd00551125445cfd502b && "$anterior" != 68f0151478c95fa5d5e4cf4ceaf33405bef0f87008311bd1a78868aaac9ff32a && "$anterior" != bc61dd829f357b93219832109782df1aec46915b046ea3dc5d4b77f867f97e53 && "$anterior" != 7100945e9dd6144c790da555bf6f5d6f5365f5231c5fe86f6aed72d3d7f33da9 && "$anterior" != 2657d2a7bfbe6c6d241f822801b4964be17ccd09d8e642f952ccbe3793252785 && "$anterior" != c2af74706d29eb34af7b206e15f73d366049925558ba606edd4f4f4a68824847 && "$anterior" != 72f942ef6c46aa2114fb0537f2eb0fce5581f6ce68cb854fdfb537ff978967b3 ]]; then
             echo 'Já existe um ficheiro diferente em ~/camoes. Não foi substituído.' >&2
             exit 1
         fi
@@ -50,9 +50,9 @@ case "${1:-atualizar}" in
         # O cliente que lê a senha corre na conta pessoal. Verificar antes de executar.
         cliente=$(mktemp "$HOME/.camoes-tv.XXXXXXXX")
         trap 'rm -f -- "$cliente"' EXIT
-        sudo -Hu "$conta" git -C "$projeto" show 75705dfa98e410f4fb7449475dc206edba64f951:scripts/tv_remote.py > "$cliente"
+        sudo -Hu "$conta" git -C "$projeto" show cf94632f9eff866985539972fd6f95133656dcfb:scripts/tv_remote.py > "$cliente"
         digest=$(sha256sum < "$cliente" | cut -d" " -f1)
-        if [[ "$digest" != 50fc4827472eec9b26a9c20610483ad99b3d54434d62474bfdf5fb5978419516 ]]; then
+        if [[ "$digest" != 476279742747266a5a2c89885b332577d306fd7d1898e6d4703f201c5ddf0f61 ]]; then
             echo "Cliente de TV não verificado. Atualiza o Camões." >&2
             exit 1
         fi

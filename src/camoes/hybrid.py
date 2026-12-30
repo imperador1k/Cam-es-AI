@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 from .assistant import Assistant, message
-from .call import listen_once
+from .call import check_voice, listen_once
 from .catalog import APPS
 from .chat import Chat
 from .conversation import Conversation, microphone, speak
@@ -172,7 +172,9 @@ def worker():
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 text = json.loads(line)
-                if text == "/escuta":
+                if text == "/testevoz":
+                    result = check_voice()
+                elif text == "/escuta":
                     result = listen_once(bot)
                     if "heard" in result:
                         speak(result)

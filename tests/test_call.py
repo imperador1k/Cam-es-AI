@@ -164,3 +164,43 @@ class CallTests(unittest.TestCase):
             ),
             ['"/escuta"'],
         )
+
+
+class VoiceCheckTests(unittest.TestCase):
+    def run_check(self, text, pcm=b"\x00\x04" * 3200, installed=True):
+        with (
+            patch("sys.stdin", io.StringIO('"/testevoz"\n')),
+            patch("sys.stdout", new_callable=io.StringIO) as out,
+            patch("camoes.call.record", return_value=pcm) as record,
+            patch("camoes.call.Path.is_file", return_value=installed),
+            patch("camoes.call.shutil.which", return_value="whisper-cli"),
+            patch("camoes.call.transcribe", return_value=text) as decode,
+            patch("camoes.hybrid.Hybrid.request") as request,
+            patch("camoes.hybrid.speak") as speak,
+        ):
+            worker()
+            record.assert_called_once_with("acer", 250, full=True)
+            request.assert_not_called()
+            speak.assert_not_called()
+            reply = json.loads(out.getvalue())
+            self.assertEqual(set(reply), {"message"})
+            self.assertIn("RMS", reply["message"])
+            self.assertEqual(decode.called, bool(text))
+            return reply["message"]
+
+    def test_success(self):
+        for phrase in ("Camões, lista de comandos.", "Ó Camões, listas de comandos!"):
+            self.assertIn("/escuta", self.run_check(phrase))
+
+    def test_signal_without_model(self):
+        self.assertIn("modelo", self.run_check(None, installed=False))
+
+    def test_silence_and_low_gain(self):
+        self.assertIn("digital", self.run_check(None, bytes(6400)))
+        self.assertIn("limiar", self.run_check(None, b"\x20\x00" * 3200))
+
+    def test_unrelated_audio_stays_private(self):
+        self.assertIn("/voz", self.run_check("lista de comandos"))
+        result = self.run_check("Camões, abre o YouTube")
+        self.assertIn("Reconheci o nome", result)
+        self.assertNotIn("YouTube", result)

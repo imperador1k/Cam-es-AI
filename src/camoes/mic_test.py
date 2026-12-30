@@ -8,7 +8,7 @@ from array import array
 from .voice import FRAME, RATE, NoSpeech, record, speech
 
 
-def measure(pcm, threshold=250):
+def measure(pcm, threshold=250, *, emit=print):
     if len(pcm) < FRAME or len(pcm) % 2:
         raise ValueError("Captação incompleta. Verifica a entrada ALSA.")
     frames = [pcm[i : i + FRAME] for i in range(0, len(pcm), FRAME)]
@@ -19,7 +19,7 @@ def measure(pcm, threshold=250):
         levels.append(math.sqrt(sum(x * x for x in samples) / len(samples)))
         peak = max(peak, max(map(abs, samples)))
     count = sum(x > threshold for x in levels)
-    print(
+    emit(
         f"Sinal · {len(pcm) / (2 * RATE):.1f} s · pico {peak}/32768 · RMS máximo {max(levels):.0f} · {count}/{len(frames)} blocos acima de {threshold}"
     )
     if not peak:
@@ -27,9 +27,9 @@ def measure(pcm, threshold=250):
     if not count:
         raise NoSpeech("Sinal abaixo do limiar. Confirma o ganho e testa mais perto.")
     if peak >= 32767:
-        print("Pico no limite. Pode haver saturação.")
+        emit("Pico no limite. Pode haver saturação.")
     if count == len(frames):
-        print("Sinal contínuo. Testa com a televisão em silêncio.")
+        emit("Sinal contínuo. Testa com a televisão em silêncio.")
     speech(frames, threshold)
     # O ensaio conserva a frase inteira mesmo que um ruído tenha surgido antes.
     return pcm

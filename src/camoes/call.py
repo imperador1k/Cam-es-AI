@@ -3,11 +3,13 @@
 import re
 import select
 import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
 
 from .language import normalize
+from .mic_test import measure
 from .voice import NoSpeech, record, transcribe
 
 PREFIX = re.compile(
@@ -56,10 +58,45 @@ def addressed(text):
     return command
 
 
-def listen_once(bot):
+def recognition_model():
     model = Path.home() / ".local/share/camoes/models/ggml-base-q5_1.bin"
     if not model.is_file() or not shutil.which("whisper-cli"):
         raise ValueError("Verifica whisper-cli e instala o modelo com ~/camoes modelo.")
+    return model
+
+
+def check_voice():
+    """Ensaio isolado. Nunca encaminha o texto para o assistente."""
+    report = []
+    try:
+        pcm = record("acer", 250, full=True)
+        measure(pcm, emit=report.append)
+        model = recognition_model()
+        start = time.monotonic()
+        text = transcribe(pcm, model, context="call", fast=True)
+        report.append(f"Whisper · {time.monotonic() - start:.1f} s")
+        command = addressed(text)
+        if not command:
+            report.append(
+                "Não reconheci «Camões» seguido de um pedido. Repete a frase ou usa /voz sem o nome."
+            )
+        elif normalize(command) in {"lista de comandos", "listas de comandos"}:
+            report.append(
+                "Reconheci «Camões, lista de comandos». Podes experimentar /escuta."
+            )
+        else:
+            report.append(
+                "Reconheci o nome, mas o pedido não corresponde a «lista de comandos»."
+            )
+    except ValueError as exc:
+        report.append(str(exc))
+    except (OSError, subprocess.SubprocessError):
+        report.append("Falha na transcrição." if report else "Falha na captação.")
+    return {"message": " ".join(report)}
+
+
+def listen_once(bot):
+    model = recognition_model()
     deadline = Deadline()
     heard = False
     while not deadline.is_set():
@@ -85,8 +122,8 @@ def listen_once(bot):
         reply["listen_again"] = "suggestion" not in reply
         return reply
     return {
-        "message": "Não reconheci «Camões» seguido de um pedido."
+        "message": "Não reconheci «Camões» seguido de um pedido. Experimenta /testevoz e diz «Camões, lista de comandos»."
         if heard
-        else "Sem voz suficiente. Experimenta ~/camoes acer para testar o microfone.",
+        else "Sem voz suficiente. Usa /testevoz e diz «Camões, lista de comandos».",
         "listen_again": True,
     }
