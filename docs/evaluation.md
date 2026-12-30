@@ -335,3 +335,9 @@ O painel empacotado devolveu as propostas RTP Play, rádio e RetroArch sem carre
 Passaram 188 testes do Camões com ecrã virtual e 11 de treino. O Ruff passou. Para repetir os sete testes de conversa, executa `python -m unittest discover -s tests -p test_game_dialogue.py -v`. A sequência com 20 entradas sintéticas bloqueia chamadas ao chat e ao classificador.
 
 Num ensaio separado do painel instalado com `--worker`, uma pasta temporária com 20 ficheiros de teste de 32 KiB simulou o inventário PS2. «Mais» avançou de 1–3 para 4–6. A pergunta pelo total devolveu 20 e o pedido seguinte avançou para 7–9. A última página manteve 19–20 quando se pediu mais. Nenhum jogo foi iniciado. A contagem da conta real depende do inventário local.
+
+## Alpha 24 · Referências a jogos
+
+Passaram 196 testes do Camões com ecrã virtual e 11 de treino. O Ruff passou. Para repetir os oito testes específicos, executa `python -m unittest discover -s tests -p test_game_details.py -v`. Incluem títulos repetidos em plataformas diferentes, filtros, mudança de página, expiração e perguntas após recomendações.
+
+Num ensaio do painel instalado com cinco entradas PS2 temporárias, a segunda tinha um intervalo de um a quatro jogadores. A consulta respondeu afirmativamente para dois e negativamente para cinco. Depois de «mais», «e o segundo?» identificou a quinta entrada e assinalou a falta de informação. Não houve pedidos de controlo. O ensaio usou texto e dados sintéticos.

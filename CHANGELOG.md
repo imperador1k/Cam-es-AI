@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a24
+
+- Pesquisa local de jogos por nome completo ou parcial.
+- Escolha de um título pela posição na página atual.
+- Perguntas sobre a plataforma e o número de jogadores após uma pesquisa ou recomendação.
+
 ## 0.8.0a23
 
 - O assistente interpreta «mais» e «anteriores» durante a consulta da biblioteca e conserva a posição quando perguntas pelo total.

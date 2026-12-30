@@ -1,4 +1,4 @@
-# Assistente local · Alpha 23
+# Assistente local · Alpha 24
 
 [Atualizar o atalho](atualizar.md) · [Configurar o ADEGA](televisao.md) · [Chat livre](chat.md)
 
@@ -24,6 +24,21 @@ O primeiro comando verifica o Qwen3 e o motor de inferência. O segundo abre a c
 | Explica-me o que é a gravidade | Resposta experimental do modelo local |
 
 **Enter cancela uma proposta.** Tens 30 segundos para escrever a opção indicada. «Sim» não autoriza ações neste modo. Na primeira ação confirmada, a conta pessoal verifica o certificado do ADEGA e pede uma conta admin ou owner disponível. Escreve a palavra-passe apenas no pedido oculto do terminal. Quando saíres, o cliente tenta terminar a sessão. O comando separado `~/camoes tv` mantém o procedimento anterior.
+
+## Perguntar por um jogo
+
+| Pedido | Como funciona |
+|---|---|
+| Temos o BombSquad? | Procura o título na conta do quiosque. |
+| Procura na biblioteca bomb | Mostra correspondências parciais a partir de três caracteres. |
+| E o segundo? | Escolhe o segundo jogo da página visível, mesmo depois de dizeres «mais». |
+| Dá para duas pessoas? | Consulta os dados de jogadores locais do jogo escolhido ou sugerido. |
+| Em que plataforma? | Indica a origem da entrada. |
+| Mostra a lista | Volta à primeira página da biblioteca após uma pesquisa. |
+
+Os títulos exatos têm prioridade. A pesquisa ignora diferenças de acentos, espaços, pontuação e maiúsculas. Se aparecerem várias entradas, escolhe pela posição visível. O contexto expira após 60 segundos de inatividade.
+
+O número de jogadores refere-se ao modo local. Quando os dados faltam, o Camões avisa. Podes completar a informação em `~/.config/camoes/jogadores.json` na conta do quiosque. Estas consultas funcionam sem Qwen e não iniciam jogos.
 
 ## Explorar os jogos
 
