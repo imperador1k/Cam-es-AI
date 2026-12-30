@@ -1,10 +1,10 @@
-# Assistente local · Alpha 17
+# Assistente local · Alpha 22
 
 [Atualizar o atalho](atualizar.md) · [Configurar o ADEGA](televisao.md) · [Chat livre](chat.md)
 
 ## Entrar pelo telemóvel
 
-Na conta SSH pessoal, reinstala o atalho da Alpha 17 uma vez. Depois executa
+Se já instalaste o atalho da Alpha 21, fecha o assistente com `/sair` e executa `~/camoes && ~/camoes assistente`. Para versões anteriores, [atualiza o atalho](atualizar.md) para incluir a correção TLS. Numa instalação nova, para acrescentar conversa livre, executa
 
 ```bash
 ~/camoes inteligencia
@@ -24,6 +24,19 @@ O primeiro comando verifica o Qwen3 e o motor de inferência. O segundo abre a c
 | Explica-me o que é a gravidade | Resposta experimental do modelo local |
 
 **Enter cancela uma proposta.** Tens 30 segundos para escrever a opção indicada. «Sim» não autoriza ações neste modo. Na primeira ação confirmada, a conta pessoal verifica o certificado do ADEGA e pede uma conta admin ou owner disponível. Escreve a palavra-passe apenas no pedido oculto do terminal. Quando saíres, o cliente tenta terminar a sessão. O comando separado `~/camoes tv` mantém o procedimento anterior.
+
+## Escolhas por nome, número ou posição
+
+| Primeiro pedido | Resposta possível | Próximo passo |
+|---|---|---|
+| Apetece-me ver um vídeo | A segunda | Propor a RTP Play |
+| Quero ouvir música | Rádio | Propor a rádio |
+| Bora jogar | Dois | Propor a Steam |
+| O que posso fazer agora? | Ouvir | Mostrar os leitores disponíveis no menu |
+
+Responde no turno seguinte, dentro de 60 segundos. A posição refere-se às opções visíveis, mesmo quando recusaste um tema. Podes dizer «nenhuma» ou «não abras o YouTube» para desistir antes da proposta. Se já aparece a confirmação escrita, carrega em Enter para cancelar. Uma recusa posterior não fecha uma aplicação já aberta.
+
+O menu apresenta sugestões fixas. A disponibilidade real de cada aplicação depende da instalação do ADEGA. Estas frases funcionam no assistente integrado sem carregar o Qwen.
 
 ## Voz
 

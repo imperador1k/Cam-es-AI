@@ -323,3 +323,9 @@ Passaram 174 testes do Camões com ecrã virtual e 11 de treino. O Ruff passou. 
 Com Python 3.12 e verificação X.509 estrita, o certificado sem Authority Key Identifier reproduziu o erro 85. O servidor local recebeu um único POST tanto com o certificado atual como com a identidade antiga validada. Recebeu zero pedidos HTTP quando faltava a cópia local antiga, quando o número de série divergia apesar da mesma chave ou quando o nome era incorreto.
 
 O ensaio da API ADEGA da Alpha 16 passou com os dois perfis de certificado e lançador simulado. No Acer, a Alpha 20 confirmou X11, Firefox e volume de 25%. A causa exata da falha TLS e a abertura da página na TV continuam por confirmar.
+
+## Alpha 22 · Escolhas em português
+
+Passaram 181 testes do Camões com ecrã virtual e 11 de treino. O Ruff passou. Os sete casos de `python -m unittest discover -s tests -p test_activities.py -v` cobrem os três menus, as posições após recusa, o cancelamento, o prazo de 60 segundos e os pedidos compostos. A voz foi testada com texto já transcrito.
+
+O painel empacotado devolveu as propostas RTP Play, rádio e RetroArch sem carregar o modelo. O ensaio da API com o servidor ADEGA e lançador simulado passou. Ainda falta validar o microfone, a ligação TLS e a abertura real das aplicações no Acer.

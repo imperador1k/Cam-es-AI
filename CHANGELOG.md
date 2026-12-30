@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a22
+
+- Escolha de vídeo, música e jogos por posição, número ou nome no assistente.
+- Recusas explícitas de abertura cancelam o menu pendente no assistente integrado.
+- Atualização pelo atalho da Alpha 21, sem reinstalar o modelo.
+
 ## 0.8.0a21
 
 - Compatibilidade com a identidade antiga do ADEGA mediante validação do certificado local.
