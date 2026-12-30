@@ -55,13 +55,83 @@ class Problem(Exception):
     pass
 
 
+def tls_error(exc):
+    code = getattr(exc, "verify_code", None)
+    reason = {
+        9: "Certificado ainda sem validade. Verifica a data do Acer.",
+        10: "Certificado expirado. Verifica a data e a renovação no ADEGA.",
+        20: "Autoridade desconhecida. Confirma o ca.pem da instalação ativa.",
+        21: "Cadeia de certificação incompleta.",
+        62: "O certificado não identifica adega.home.arpa.",
+        85: "Certificado antigo sem identificação da autoridade.",
+    }.get(code, "Falha na ligação segura ao ADEGA.")
+    return f"TLS {code if code is not None else '·'} · {reason}"
+
+
+def tls_context(**trust):
+    ctx = ssl.create_default_context(**trust)
+    ctx.hostname_checks_common_name = False
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    ctx.verify_flags |= ssl.VERIFY_X509_STRICT
+    return ctx
+
+
 class Client:
     def __init__(self):
         folder = Path.home() / ".adega-identity-tls"
-        self.context = ssl.create_default_context(cafile=str(folder / "ca.pem"))
-        self.context.hostname_checks_common_name = False
-        self.context.minimum_version = ssl.TLSVersion.TLSv1_2
+        self.ca = folder / "ca.pem"
+        self.context = tls_context(cafile=str(self.ca))
+        self.pin = None
         self.token = None
+
+    def legacy_identity(self):
+        # ADEGA Connect RC2. Verify the exact local leaf against the local CA
+        # before using it as an explicit trust anchor for strict TLS.
+        try:
+            pem = self.ca.with_name("server.pem").read_text("ascii")
+            der = ssl.PEM_cert_to_DER_cert(pem)
+            subprocess.run(
+                [
+                    "openssl",
+                    "verify",
+                    "-trusted",
+                    str(self.ca),
+                    "-purpose",
+                    "sslserver",
+                    "-verify_hostname",
+                    HOST,
+                ],
+                input=ssl.DER_cert_to_PEM_cert(der).encode("ascii"),
+                capture_output=True,
+                check=True,
+                timeout=3,
+            )
+            ctx = tls_context(cadata=der)
+            ctx.verify_flags |= ssl.VERIFY_X509_PARTIAL_CHAIN
+        except (OSError, ValueError, subprocess.SubprocessError, AttributeError):
+            raise Problem(
+                "TLS 85 · Não consegui validar server.pem com ca.pem. Confirma a identidade local do ADEGA e o OpenSSL."
+            ) from None
+        self.context, self.pin = ctx, der
+
+    def connect(self):
+        def handshake():
+            with socket.create_connection(("127.0.0.1", 9443), timeout=7) as raw:
+                return self.context.wrap_socket(raw, server_hostname=HOST)
+
+        try:
+            sock = handshake()
+        except ssl.SSLCertVerificationError as exc:
+            if getattr(exc, "verify_code", None) != 85 or self.pin is not None:
+                raise
+            self.legacy_identity()
+            sock = handshake()
+        if self.pin is not None and sock.getpeercert(binary_form=True) != self.pin:
+            sock.close()
+            raise Problem(
+                "TLS 85 · O certificado apresentado difere do server.pem local."
+            )
+        return sock
 
     def call(self, endpoint, data=None):
         headers = {"Host": HOST + ":9443", "Content-Type": "application/json"}
@@ -69,8 +139,8 @@ class Client:
             headers["Authorization"] = "Bearer " + self.token
         conn = http.client.HTTPConnection("127.0.0.1", 9443, timeout=7)
         try:
-            with socket.create_connection(("127.0.0.1", 9443), timeout=7) as raw:
-                conn.sock = self.context.wrap_socket(raw, server_hostname=HOST)
+            with self.connect() as transport:
+                conn.sock = transport
                 conn.auto_open = False
                 conn.request(
                     "GET" if data is None else "POST",
@@ -305,12 +375,14 @@ def diagnose():
     try:
         client = Client()
         client.check()
+        if client.pin:
+            print("TLS 85 · Identidade antiga confirmada pelo certificado local.")
         print("ADEGA · HTTPS verificado · modo real · ligação ao quiosque disponível")
     except FileNotFoundError:
         print("Falta ~/.adega-identity-tls/ca.pem na conta SSH.")
         ok = False
-    except ssl.SSLError:
-        print("Falha na validação TLS. Confirma o relógio e o certificado do ADEGA.")
+    except ssl.SSLError as exc:
+        print(tls_error(exc))
         ok = False
     except Problem as exc:
         print(str(exc))
@@ -426,6 +498,7 @@ def session(client, worker):
         if not selected:
             print("Cancelado. Nenhuma ação enviada.")
             continue
+        sending = False
         try:
             client.check()
             if not client.token:
@@ -436,7 +509,15 @@ def session(client, worker):
                 with warnings.catch_warnings():
                     warnings.simplefilter("error", getpass.GetPassWarning)
                     client.login(account, getpass.getpass("Palavra-passe ADEGA › "))
+            sending = True
             observed(client, selected)
+        except ssl.SSLError as exc:
+            print(tls_error(exc))
+            print(
+                "Verifica a TV antes de repetir."
+                if sending
+                else "Nenhuma ação enviada."
+            )
         except Problem as exc:
             print(str(exc))
         except FileNotFoundError:
@@ -508,10 +589,8 @@ def main():
         raise SystemExit(
             "Falta a autoridade local do ADEGA em ~/.adega-identity-tls/ca.pem."
         ) from None
-    except ssl.SSLError:
-        raise SystemExit(
-            "Certificado do ADEGA inválido. Verifica a identidade TLS do Acer."
-        ) from None
+    except ssl.SSLError as exc:
+        raise SystemExit(tls_error(exc)) from None
     except (
         OSError,
         http.client.HTTPException,
