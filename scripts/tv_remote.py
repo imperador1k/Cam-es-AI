@@ -187,11 +187,13 @@ class Client:
 
     def check(self):
         health = self.call("kiosk/health")
+        core = self.call("health")
+        self.steam_enabled = core.get("steam_game_v1") is True
         if (
             health.get("status") != "ok"
             or health.get("target") != "adega-kiosk"
             or health.get("bridge") is not True
-            or self.call("health").get("mode") != "linux-pilot"
+            or core.get("mode") != "linux-pilot"
         ):
             raise Problem("O ADEGA não confirmou o modo real e a ligação ao quiosque.")
 
@@ -400,6 +402,10 @@ def diagnose():
     try:
         client = Client()
         client.check()
+        print(
+            "Servidor · protocolo de jogos Steam ·",
+            "disponível" if client.steam_enabled else "indisponível",
+        )
         if client.pin:
             print("TLS 85 · Identidade antiga confirmada pelo certificado local.")
         print("ADEGA · HTTPS verificado · modo real · ligação ao quiosque disponível")
@@ -531,6 +537,11 @@ def session(client, worker):
         sending = False
         try:
             client.check()
+            if steam_game(selected) and not client.steam_enabled:
+                print(
+                    "Servidor sem extensão Steam. Nenhuma ação enviada. Podes pedir «abre o lançador»."
+                )
+                continue
             if not client.token:
                 account = input("Conta ADEGA (admin ou owner) › ").strip().lower()
                 if account not in ("admin", "owner"):
