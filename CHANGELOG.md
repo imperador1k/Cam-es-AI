@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0a21
+
+- Compatibilidade com a identidade antiga do ADEGA mediante validação do certificado local.
+- Diagnóstico do erro TLS por código no terminal e no assistente.
+- Migração do atalho da Alpha 20.
+
 ## 0.8.0a20
 
 - Novo diagnóstico por SSH e dentro do assistente.

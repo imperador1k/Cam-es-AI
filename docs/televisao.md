@@ -4,6 +4,20 @@
 
 A Alpha 16 acrescenta um comando pessoal por SSH. Usa o serviço do ADEGA já instalado. Funciona independentemente do cartão experimental em **Ouvir** e não exige trocar a versão da televisão.
 
+## Alpha 21 · Diagnóstico TLS
+
+Corre `~/camoes diagnostico && ~/camoes assistente` na conta pessoal. O assistente abre se o diagnóstico passar. Se surgir **HTTPS verificado**, podes experimentar um pedido. Se surgir um erro, partilha apenas a linha de diagnóstico, sem palavras-passe, chaves ou certificados.
+
+| Resultado | Significado |
+|---|---|
+| TLS 85 · Identidade antiga confirmada | O certificado antigo foi validado. Podes continuar. |
+| TLS 85 com falha | Confirma se existem OpenSSL, `~/.adega-identity-tls/ca.pem` e `server.pem` da mesma instalação. |
+| TLS 9 ou 10 | Confere a data do Acer e o período de validade do certificado. |
+| TLS 20 ou 21 | A cadeia de confiança não foi validada. Confirma a autoridade da instalação ativa. |
+| TLS 62 | O nome apresentado não corresponde a `adega.home.arpa`. |
+
+Apenas o erro 85, relativo à ausência de Authority Key Identifier, ativa a verificação adicional. O OpenSSL valida o certificado público local com a autoridade do ADEGA, a finalidade de servidor e o nome esperado. A segunda ligação TLS usa esse certificado como âncora explícita, mantém a verificação estrita e exige correspondência exata em cada ligação antes de transmitir HTTP. O cliente nunca lê `server.key` nem altera a configuração do ADEGA.
+
 ## Alpha 20 · Verificar pelo telemóvel
 
 Depois de atualizar o atalho, executa `~/camoes diagnostico` por SSH ou escreve `/diagnostico` no assistente. O atalho pode pedir a palavra-passe de sudo no Acer. A verificação consulta o certificado, o modo de execução e a ligação ao quiosque sem iniciar sessão no ADEGA. Também consulta o X11, os executáveis e o volume, sem ligar o microfone.
@@ -16,7 +30,7 @@ Depois de atualizar o atalho, executa `~/camoes diagnostico` por SSH ou escreve 
 
 ## Primeiro ensaio
 
-1. Reinstala o atalho da Alpha 20 na conta SSH pessoal do Acer. Fecha a aplicação ativa e volta ao menu do ADEGA.
+1. Reinstala o atalho da Alpha 21 na conta SSH pessoal do Acer. Fecha a aplicação ativa e volta ao menu do ADEGA.
 2. Executa `~/camoes tv` numa sessão interativa ou escreve `/tv` na conversa. Ao mudar para TV, a conversa anterior termina.
 3. Escreve **abre o YouTube**. O comando também aceita Spotify, Kodi, Rádio, Steam, Lutris, RetroArch e RTP Play.
 4. Escolhe uma conta ADEGA livre, **admin** ou **owner**. Introduz a palavra-passe apenas no pedido oculto do terminal. Não a envies no chat. Uma sessão existente com a mesma conta impede a entrada. O ADEGA regista um dispositivo a cada novo login.

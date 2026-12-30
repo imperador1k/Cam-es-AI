@@ -315,3 +315,11 @@ Passaram 169 testes com ecrã virtual e 11 testes de treino. O Ruff passou. Para
 O servidor HTTPS e o socket local processaram um lançamento confirmado, uma alteração de volume e um pedido de faixa seguinte. O lançador de teste criou uma janela Tk com classe Firefox ao lado do menu de teste. O painel detetou a nova janela em duas leituras sem divulgar o título. O volume de 25% para 20% foi simulado. O ensaio substitui a passagem entre utilizadores por uma chamada local ao painel.
 
 Neste ambiente, `wmctrl -lx` terminou com SIGSEGV. A leitura por `xprop` funcionou. A disponibilidade de um executável por si só não garante o seu funcionamento. Faltam validar o comando via sudo e systemd no Acer, a página real do YouTube e a saída de áudio.
+
+## Alpha 21 · Identidade TLS do ADEGA
+
+Passaram 174 testes do Camões com ecrã virtual e 11 de treino. O Ruff passou. Para repetir os cinco ensaios HTTPS com OpenSSL e certificados temporários, executa `python -m unittest discover -s tests -p test_tv_tls.py -v`.
+
+Com Python 3.12 e verificação X.509 estrita, o certificado sem Authority Key Identifier reproduziu o erro 85. O servidor local recebeu um único POST tanto com o certificado atual como com a identidade antiga validada. Recebeu zero pedidos HTTP quando faltava a cópia local antiga, quando o número de série divergia apesar da mesma chave ou quando o nome era incorreto.
+
+O ensaio da API ADEGA da Alpha 16 passou com os dois perfis de certificado e lançador simulado. No Acer, a Alpha 20 confirmou X11, Firefox e volume de 25%. A causa exata da falha TLS e a abertura da página na TV continuam por confirmar.
