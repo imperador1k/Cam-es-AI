@@ -502,9 +502,21 @@ def safe(text):
 
 
 def session(client, worker):
-    print("CAMÕES · Conversa e controlo · /voz para falar no Acer · /limpar · /sair")
+    print("CAMÕES · /voz · /escuta · /continuo · /limpar · /sair")
+    remaining = 0
     while True:
-        text = input("Tu › ").strip()
+        text = "/escuta" if remaining else input("Tu › ").strip()
+        if text == "/continuo":
+            print("Até 6 turnos. Diz «Camões, para de ouvir» ou usa Ctrl+C para sair.")
+            remaining = 6
+            text = "/escuta"
+        repeating = remaining > 0
+        if text == "/escuta":
+            remaining = max(0, remaining - 1)
+            print(
+                "Microfone do Acer ativo até 30 s. Diz «Camões» e o pedido na mesma frase. Ctrl+C termina.",
+                flush=True,
+            )
         if text == "/sair":
             return
         if not text:
@@ -528,6 +540,11 @@ def session(client, worker):
             ("Chat › " if reply.get("generated") else "Camões › ")
             + safe(reply.get("message"))
         )
+        if repeating:
+            if reply.get("listen_again") is not True or "suggestion" in reply:
+                remaining = 0
+            if not remaining:
+                print("Modo contínuo terminado.")
         if reply.get("generated") or "suggestion" not in reply:
             continue
         selected = manual_choice(reply["suggestion"])
